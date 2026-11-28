@@ -22,3 +22,5 @@ Ver spec: Implementation Decisions "Depoimentos" e ADR-0002.
 ## Comments
 
 **2026-12-02 (agente):** Convite implementado em `/convite`, testado com o Supabase simulado. As regras de acesso de `supabase/migrations/20261202000000_depoimentos.sql` foram conferidas num Postgres local (PGlite), ainda não num projeto Supabase real. Falta o item do Autor: criar o projeto, rodar a migração, informar `SUPABASE_URL` e `SUPABASE_CHAVE_PUBLICA` na Vercel (passo a passo no README), publicar e enviar um Depoimento de teste.
+
+**2026-12-02 (agente):** Com autorização do Autor, criado o projeto `dhufaz` no Supabase (`qrkjfjdoioxyrktdvbrv`, São Paulo, plano gratuito), aplicada a migração e informadas `SUPABASE_URL` e `SUPABASE_CHAVE_PUBLICA` na Vercel. Publicado em https://dhufaz.vercel.app/convite. Um envio real com foto foi salvo; com a chave pública, ler e apagar são negados. A linha de teste foi apagada; a foto de teste (`2115d39a-62a8-4862-813e-03e3586daca4.jpg`) continua no balde, para apagar pelo painel. Falta o Autor enviar o link aos Convidados.

@@ -89,7 +89,7 @@
 
     <div role="status">
       @if (envio() === 'salvo') {
-        <p class="confirmacao">
+        <p #aviso class="confirmacao">
           <strong>{{ textos.confirmacao.titulo }}</strong>
           {{ textos.confirmacao.texto }}
         </p>
@@ -97,9 +97,9 @@
     </div>
     <div role="alert">
       @if (envio() === 'falhou') {
-        <p class="falha">{{ textos.falhaNoEnvio }}</p>
+        <p #aviso class="falha">{{ textos.falhaNoEnvio }}</p>
       } @else if (envio() === 'foto-ilegivel') {
-        <p class="falha">{{ textos.fotoIlegivel }}</p>
+        <p #aviso class="falha">{{ textos.fotoIlegivel }}</p>
       }
     </div>
   </form>

@@ -159,6 +159,7 @@ button:disabled {
 
 .confirmacao,
 .falha {
+  scroll-margin-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
   margin: 1.5rem 0 0;
   text-align: center;
   line-height: 1.5;

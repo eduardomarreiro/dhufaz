@@ -5,6 +5,7 @@ import {
   ElementRef,
   afterNextRender,
   computed,
+  effect,
   inject,
   signal,
   viewChild,
@@ -32,6 +33,8 @@ export class Convite {
   protected readonly limiteDoTexto = LIMITE_DO_TEXTO;
   private readonly depoimentos = inject(DepoimentosNoSupabase);
 
+  /** A confirmação ou o aviso de erro, quando há um na página. */
+  private readonly aviso = viewChild<ElementRef<HTMLElement>>('aviso');
   private readonly campoDaFoto = viewChild.required<ElementRef<HTMLInputElement>>('campoDaFoto');
   private readonly campoDoNome = viewChild.required<ElementRef<HTMLInputElement>>('campoDoNome');
   private readonly campoDoTexto =
@@ -58,6 +61,8 @@ export class Convite {
 
   constructor() {
     afterNextRender(() => this.noNavegador.set(true));
+    // No celular o aviso nasce abaixo do botão, fora da tela: traz até o Convidado.
+    effect(() => this.aviso()?.nativeElement.scrollIntoView({ block: 'nearest' }));
     inject(DestroyRef).onDestroy(() => this.trocarAmostra(null));
   }
 
