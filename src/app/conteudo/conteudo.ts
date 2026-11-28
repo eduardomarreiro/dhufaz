@@ -12,6 +12,22 @@ export const conteudo: Conteudo = {
       'Escreva até 20/12.',
       'É surpresa: não conte nada para ela.',
     ],
+    rotulos: {
+      nome: 'Seu nome',
+      texto: 'Seu depoimento',
+      foto: 'Sua foto',
+      opcional: '(opcional)',
+      tirarFoto: 'Tirar a foto',
+    },
+    botao: {
+      enviar: 'Enviar',
+      enviando: 'Enviando…',
+      enviado: 'Enviado',
+      tentarDeNovo: 'Tentar de novo',
+    },
+    faltaNome: 'Escreva o seu nome.',
+    faltaTexto: 'Escreva o seu depoimento.',
+    fotoIlegivel: 'Não consegui abrir essa foto. Escolha outra ou envie sem foto.',
     confirmacao: {
       titulo: 'Depoimento salvo!',
       texto: 'Já está guardado, não precisa enviar de novo. E segredo, hein?',

@@ -12,6 +12,11 @@ export interface Conteudo {
     titulo: string;
     /** Parágrafos de abertura: para quem é, o prazo e que é surpresa. */
     apresentacao: string[];
+    rotulos: { nome: string; texto: string; foto: string; opcional: string; tirarFoto: string };
+    botao: { enviar: string; enviando: string; enviado: string; tentarDeNovo: string };
+    faltaNome: string;
+    faltaTexto: string;
+    fotoIlegivel: string;
     /** O que o Convidado lê depois que o Depoimento foi salvo. */
     confirmacao: { titulo: string; texto: string };
     /** Mensagem amigável quando o envio falha. */

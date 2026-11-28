@@ -107,7 +107,7 @@ input[type='file']::file-selector-button {
   font-size: 0.9rem;
 }
 
-.contador {
+.contagem {
   margin-left: auto;
   color: var(--texto-suave);
   font-variant-numeric: tabular-nums;
@@ -164,10 +164,9 @@ button:disabled {
   line-height: 1.5;
 }
 
-/* O verde é só dos momentos de Acerto: o Depoimento deu certo. */
 .confirmacao {
   padding: 1.25rem;
-  border: 1px solid var(--acerto);
+  border: 1px solid rgb(196 168 255 / 0.5);
   border-radius: 1rem;
 }
 
@@ -176,5 +175,4 @@ button:disabled {
   font-family: var(--fonte-display);
   font-weight: 400;
   font-size: 2rem;
-  color: var(--acerto);
 }

@@ -26,8 +26,6 @@
   --lcd-apagado: rgb(196 168 255 / 0.075);
   --texto: #efe6ff;
   --texto-suave: rgb(239 230 255 / 0.62);
-  /* Verde-limão: exclusivo para Acerto. */
-  --acerto: #b6ff3b;
   --alerta: #ffb4a8;
   --fonte-display: 'Instrument Serif', Georgia, serif;
   --fonte-lcd: 'DSEG7', ui-monospace, monospace;

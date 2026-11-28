@@ -48,7 +48,7 @@ test.describe('Convite', () => {
       expect(supabase.pedidos).toHaveLength(0);
     });
 
-    test('o contador mostra quantos caracteres já foram, e o texto para no limite', async ({
+    test('a contagem mostra quantos caracteres já foram, e o texto para no limite', async ({
       page,
     }) => {
       const texto = page.getByLabel('Seu depoimento');
@@ -57,7 +57,11 @@ test.describe('Convite', () => {
       await texto.fill('Parabéns!');
       await expect(page.getByText('9 / 800')).toBeVisible();
 
-      await expect(texto).toHaveAttribute('maxlength', '800');
+      await texto.fill('a'.repeat(799));
+      await texto.press('End');
+      await texto.pressSequentially('bcd');
+      await expect(texto).toHaveValue(`${'a'.repeat(799)}b`);
+      await expect(page.getByText('800 / 800')).toBeVisible();
     });
 
     test('um Depoimento sem foto é salvo e confirmado, sem login', async ({ page }) => {
@@ -75,6 +79,8 @@ test.describe('Convite', () => {
       });
       expect(supabase.pedidos[0].method()).toBe('POST');
       expect(await supabase.pedidos[0].headerValue('apikey')).toBe(CHAVE_SIMULADA);
+      // A chave publishable não é um JWT: não pode ir como Bearer.
+      expect(await supabase.pedidos[0].headerValue('authorization')).toBeNull();
     });
 
     test('depois de salvo, não dá para enviar de novo', async ({ page }) => {
@@ -210,6 +216,19 @@ test.describe('Convite', () => {
 
       await expect(page.getByRole('alert')).toContainText('Não consegui enviar agora');
       await expect(page.getByRole('button', { name: 'Tentar de novo' })).toBeEnabled();
+    });
+
+    test('se a foto já tinha subido numa tentativa anterior, o Depoimento é salvo', async ({
+      page,
+    }) => {
+      supabase.fotoJaExiste();
+      await preencher(page, 'Bia', 'Te amo!');
+      await page.getByLabel('Sua foto').setInputFiles(await fotoDe(page, 400, 400));
+
+      await enviar(page);
+
+      await expect(page.getByRole('status')).toContainText('Depoimento salvo!');
+      expect(supabase.depoimentos()).toHaveLength(1);
     });
 
     test('se a foto não sobe, o Depoimento não é salvo sem ela', async ({ page }) => {

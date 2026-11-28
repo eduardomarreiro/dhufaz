@@ -54,7 +54,7 @@ export class Convite {
   );
 
   /** Mantido entre tentativas do mesmo Depoimento; some quando o Convidado muda algo. */
-  private id: string | null = null;
+  private idDoDepoimento: string | null = null;
 
   constructor() {
     afterNextRender(() => this.noNavegador.set(true));
@@ -63,18 +63,18 @@ export class Convite {
 
   protected escreverNome(valor: string): void {
     this.nome.set(valor);
-    this.id = null;
+    this.idDoDepoimento = null;
   }
 
   protected escreverTexto(valor: string): void {
     this.texto.set(valor);
-    this.id = null;
+    this.idDoDepoimento = null;
   }
 
   protected escolherFoto(foto: File | null): void {
     this.foto.set(foto);
     this.trocarAmostra(foto);
-    this.id = null;
+    this.idDoDepoimento = null;
     if (this.envio() === 'foto-ilegivel') this.envio.set('parado');
   }
 
@@ -99,8 +99,8 @@ export class Convite {
     try {
       const arquivo = this.foto();
       const foto = arquivo ? await reduzirFoto(arquivo) : null;
-      this.id ??= crypto.randomUUID();
-      await this.depoimentos.enviar({ id: this.id, nome, texto, foto });
+      this.idDoDepoimento ??= crypto.randomUUID();
+      await this.depoimentos.enviar({ id: this.idDoDepoimento, nome, texto, foto });
       this.envio.set('salvo');
     } catch (erro) {
       console.error(erro);

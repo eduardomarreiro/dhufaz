@@ -42,11 +42,21 @@ export class DepoimentosNoSupabase {
     if (!url || !chavePublica) throw new Error('O Supabase não foi configurado neste build.');
     return fetch(url + caminho, {
       method: 'POST',
-      headers: { ...cabecalhos, apikey: chavePublica, authorization: `Bearer ${chavePublica}` },
+      headers: { ...cabecalhos, ...cabecalhosDaChave(chavePublica) },
       body: corpo,
       signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
     });
   }
+}
+
+/**
+ * A chave "publishable" vai só em `apikey`: não é um JWT. A "anon" antiga é um
+ * JWT e vai também em `authorization`.
+ */
+function cabecalhosDaChave(chave: string): Record<string, string> {
+  return chave.startsWith('eyJ')
+    ? { apikey: chave, authorization: `Bearer ${chave}` }
+    : { apikey: chave };
 }
 
 /** O Storage avisa de arquivo repetido com 409 no status ou só no corpo da resposta. */
