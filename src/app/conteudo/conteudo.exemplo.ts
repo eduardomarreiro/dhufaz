@@ -37,6 +37,19 @@ export const conteudo: Conteudo = {
     },
     falhaNoEnvio: 'Não consegui enviar agora. Confira a internet e tente de novo.',
   },
+  perfil: {
+    tituloDaPagina: 'Aquele em que a Dhu faz quase 23',
+    cartoesDeTitulo: {
+      intro: 'Aquele em que a Intro de exemplo começa',
+      contador: 'Aquele em que o Contador de exemplo gira',
+      quemSouEu: 'Aquele em que o Quem sou eu de exemplo aparece',
+      mural: 'Aquele em que o Mural de exemplo é colado',
+      player: 'Aquele em que o Player de exemplo toca',
+      depoimentos: 'Aquele em que os Depoimentos de exemplo chegam',
+      recado: 'Aquele em que o Recado de exemplo é lido',
+      creditos: 'Aquele em que os créditos de exemplo sobem',
+    },
+  },
   previa: {
     segredo: 'segredo-de-exemplo',
   },
