@@ -28,7 +28,11 @@
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "static"
+            "outputMode": "static",
+            "define": {
+              "SUPABASE_URL": "''",
+              "SUPABASE_CHAVE_PUBLICA": "''"
+            }
           },
           "configurations": {
             "production": {
@@ -53,6 +57,10 @@
             },
             "teste": {
               "outputPath": "dist/teste",
+              "define": {
+                "SUPABASE_URL": "'https://supabase.exemplo.test'",
+                "SUPABASE_CHAVE_PUBLICA": "'chave-publica-de-exemplo'"
+              },
               "fileReplacements": [
                 {
                   "replace": "src/app/conteudo/conteudo.ts",
