@@ -1,0 +1,19 @@
+<dhu-ceu />
+<main class="perfil" aria-labelledby="perfil-titulo">
+  <h1 id="perfil-titulo" class="so-para-leitores">{{ tituloDaPagina }}</h1>
+  @for (secao of secoes; track secao.id; let posicao = $index) {
+    @let idDoTitulo = secao.id + '-titulo';
+    <section
+      class="secao"
+      [class.lateral]="secao.lateral"
+      [id]="secao.id"
+      [attr.aria-labelledby]="idDoTitulo"
+    >
+      <dhu-cartao-de-titulo
+        [texto]="cartoes[secao.cartao]"
+        [idDoTitulo]="idDoTitulo"
+        [numero]="posicao + 1"
+      />
+    </section>
+  }
+</main>
