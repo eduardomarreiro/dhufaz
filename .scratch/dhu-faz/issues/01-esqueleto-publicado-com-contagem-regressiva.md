@@ -6,7 +6,7 @@ Ver spec: `.scratch/dhu-faz/spec.md` (Implementation Decisions: Arquitetura gera
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] App Angular (versão estável atual, standalone, signals) com todas as rotas pré-renderizadas como páginas estáticas, sem servidor de renderização
 - [x] Módulo de conteúdo único e tipado, fornecido por injeção de dependência; uma configuração de build de teste troca o conteúdo real por um conteúdo de exemplo
@@ -17,8 +17,10 @@ Ver spec: `.scratch/dhu-faz/spec.md` (Implementation Decisions: Arquitetura gera
 - [x] Playwright rodando sobre o site gerado, com WebKit em 440×956 como alvo principal e uma passada em viewport desktop; relógio controlado pela API de relógio do Playwright
 - [x] Testes cobrem: Contagem Regressiva antes da data, virada à meia-noite, prévia secreta liberando e sendo lembrada, `noindex` presente
 - [x] README curto explica como rodar, testar e trocar conteúdo
-- [ ] **Autor:** cria o repositório privado no GitHub e a conta na Vercel e conecta os dois; o site está publicado no subdomínio `vercel.app` definitivo, que não muda mais (o QR pode ser impresso)
+- [x] **Autor:** cria o repositório privado no GitHub e a conta na Vercel e conecta os dois; o site está publicado no subdomínio `vercel.app` definitivo, que não muda mais (o QR pode ser impresso)
 
 ## Comments
 
 **2026-12-02 (agente):** Implementado e publicado em https://dhufaz.vercel.app (projeto `dhufaz` na Vercel, repositório privado `eduardomarreiro/dhufaz`). Falta só o Autor ligar a conta do GitHub na Vercel (Account Settings → Authentication → Connect GitHub). Depois disso, `npx vercel git connect` liga o repositório e cada push na `main` passa a publicar sozinho. Até lá, publicar com `npx vercel deploy --prod`.
+
+**2026-12-02 (agente):** GitHub conectado na Vercel e repositório ligado com `vercel git connect`. Conferido: um push na `main` gerou sozinho um deploy de produção (Ready) em https://dhufaz.vercel.app. Ticket concluído.
