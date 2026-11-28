@@ -1,0 +1,17 @@
+<main class="palco">
+  <h1 class="titulo">{{ titulo }}</h1>
+  <div class="faltam" role="timer" [attr.aria-label]="descricao()">
+    <span class="preposicao" aria-hidden="true">em</span>
+    <div class="blocos" aria-hidden="true">
+      @for (bloco of blocos(); track bloco.rotulo) {
+        <span class="bloco">
+          <span class="lcd">
+            <span class="fantasma">{{ bloco.fantasma }}</span>
+            <span class="aceso">{{ bloco.valor }}</span>
+          </span>
+          <span class="rotulo">{{ bloco.rotulo }}</span>
+        </span>
+      }
+    </div>
+  </div>
+</main>

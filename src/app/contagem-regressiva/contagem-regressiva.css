@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.palco {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: calc(env(safe-area-inset-top) + 2rem) 1rem calc(env(safe-area-inset-bottom) + 2rem);
+  text-align: center;
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 15vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.faltam {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.preposicao {
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  color: var(--texto-suave);
+}
+
+.blocos {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.75rem, 4vw, 2rem);
+}
+
+.bloco {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.lcd {
+  position: relative;
+  font-family: var(--fonte-lcd);
+  font-size: clamp(3rem, 15vw, 7rem);
+  line-height: 1.1;
+}
+
+.fantasma {
+  color: var(--lcd-apagado);
+}
+
+.aceso {
+  position: absolute;
+  inset: 0;
+  color: var(--lcd-aceso);
+  text-shadow:
+    0 0 0.03em rgb(239 230 255 / 0.5),
+    0 0 0.14em rgb(180 140 255 / 0.35);
+}
+
+.rotulo {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
