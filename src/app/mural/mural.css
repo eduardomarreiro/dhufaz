@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+
+/*
+ * A colagem: duas colunas no celular, três no desktop. As fotos de destaque ocupam
+ * duas. Cada polaroide se inclina e se desloca do seu jeito (ver `colagem.ts`), e as
+ * linhas se encavalam para as fotos se sobreporem como num scrapbook. Sem `dense`: a
+ * ordem que a Dhu vê é a do conteúdo, a mesma do visor e do teclado.
+ */
+.colagem {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 2), minmax(0, 1fr));
+  gap: 0 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0.25rem 2rem;
+  list-style: none;
+}
+
+.colagem li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -12%;
+}
+
+.colagem li.destaque {
+  grid-column: span 2;
+}
+
+.colagem li.destaque:nth-child(odd of .destaque) {
+  justify-content: flex-start;
+}
+
+.colagem li.destaque:nth-child(even of .destaque) {
+  justify-content: flex-end;
+}
+
+.polaroide {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.45rem 1.6rem;
+  border: 0;
+  border-radius: 2px;
+  background: #fbf8f1;
+  box-shadow:
+    0 0.6rem 1.4rem rgb(0 0 0 / 0.45),
+    0 0.1rem 0.2rem rgb(0 0 0 / 0.3);
+  cursor: zoom-in;
+  transform: translate(var(--desvio-x), var(--desvio-y)) rotate(var(--giro));
+  transition: transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.destaque .polaroide {
+  width: 78%;
+  padding: 0.6rem 0.6rem 2.2rem;
+}
+
+.polaroide:focus-visible {
+  outline: 3px solid var(--cromo-claro);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .polaroide:hover {
+    transform: translate(var(--desvio-x), var(--desvio-y)) rotate(0deg) scale(1.04);
+  }
+
+  li:has(.polaroide:hover) {
+    z-index: 20 !important;
+  }
+}
+
+.polaroide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--noite-2);
+}
+
+@media (min-width: 64rem) {
+  .colagem {
+    --colunas: 3;
+    gap: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroide {
+    transition: none;
+  }
+}

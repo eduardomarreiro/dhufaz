@@ -108,6 +108,50 @@ export const conteudo: Conteudo = {
       corEase: 'power1.out',
     },
   },
+  mural: {
+    fotos: [
+      {
+        id: 'praia',
+        origem: 'https://images.unsplash.com/photo-exemplo-praia',
+        descricao: 'Foto de exemplo: a praia',
+        legenda: 'Legenda de exemplo da praia',
+        data: '2019-01-15',
+        credito: { autor: 'Fotógrafa de Exemplo', endereco: 'https://unsplash.com/@exemplo' },
+        destaque: true,
+      },
+      {
+        id: 'bolo',
+        origem: 'https://images.unsplash.com/photo-exemplo-bolo',
+        descricao: 'Foto de exemplo: o bolo',
+      },
+      {
+        id: 'show',
+        origem: 'https://images.unsplash.com/photo-exemplo-show',
+        descricao: 'Foto de exemplo: o show',
+        legenda: 'Legenda de exemplo do show',
+      },
+      {
+        id: 'formatura',
+        origem: 'https://images.unsplash.com/photo-exemplo-formatura',
+        descricao: 'Foto de exemplo: a formatura',
+        data: '2021-12-10',
+        destaque: true,
+      },
+      {
+        id: 'estrada',
+        origem: 'https://images.unsplash.com/photo-exemplo-estrada',
+        descricao: 'Foto de exemplo: a estrada',
+      },
+    ],
+    textos: {
+      visor: 'Visor de exemplo',
+      anterior: 'Anterior de exemplo',
+      proxima: 'Próxima de exemplo',
+      fechar: 'Fechar de exemplo',
+      creditoAntes: 'Foto de exemplo de',
+      creditoDepois: 'no Unsplash de exemplo',
+    },
+  },
   player: {
     playlist: [
       { video: 'video-um-01', titulo: 'Primeira de exemplo', artista: 'Banda A' },

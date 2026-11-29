@@ -45,6 +45,25 @@ test.describe('Fumaça com o conteúdo real', () => {
     await expect(page.locator('iframe')).toHaveCount(0);
   });
 
+  test('o Mural renderiza as fotos reais, e cada foto provisória tem crédito', async ({ page }) => {
+    await page.route('https://images.unsplash.com/**', (rota) => rota.abort());
+    await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
+
+    await page.getByRole('button', { name: conteudo.intro.entrar, exact: true }).click();
+
+    const fotos = conteudo.mural.fotos;
+    expect(fotos.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(fotos.map((foto) => foto.id)).size).toBe(fotos.length);
+    for (const foto of fotos.filter((foto) => foto.origem.includes('unsplash'))) {
+      expect(foto.credito?.autor, foto.id).toBeTruthy();
+    }
+    const mural = page.getByRole('region', { name: conteudo.perfil.cartoesDeTitulo.mural });
+    await expect(mural.getByTestId('polaroide')).toHaveCount(fotos.length);
+
+    await mural.getByTestId('polaroide').first().click();
+    await expect(page.getByRole('dialog', { name: conteudo.mural.textos.visor })).toBeVisible();
+  });
+
   test('a Intro leva ao Contador, que chega à frase final', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));

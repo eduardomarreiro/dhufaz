@@ -47,6 +47,20 @@ os lê direto no Node.
 O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplacements` em
 `angular.json`). Ao adicionar um campo ao modelo, preencha os dois arquivos.
 
+## Mural
+
+Cada foto é uma entrada em `mural.fotos`, no conteúdo, na ordem da colagem:
+
+- `id`: nome curto e único. A inclinação e o deslocamento da polaroide saem dele
+  (`src/app/mural/colagem.ts`), então a colagem é sempre a mesma e trocar uma foto não mexe nas
+  outras. Se não gostar de como uma caiu, troque o `id`.
+- `origem`: o endereço da imagem. Fotos de `images.unsplash.com` vão sem `?`: o site pede o tamanho
+  e o formato (AVIF/WebP) certos para cada aparelho.
+- `descricao`: o que a foto mostra, para leitores de tela.
+- `destaque: true` deixa a foto maior. `legenda` e `data` (`AAAA-MM-DD`, vira a data laranja da
+  câmera) são opcionais: sem elas, o visor não mostra nada no lugar.
+- `credito`: o fotógrafo de uma foto provisória do Unsplash. As fotos reais não precisam.
+
 ## Player e Playlist
 
 Cada Faixa é uma linha em `player.playlist`, no conteúdo: o id do vídeo no YouTube (o que vem

@@ -6,12 +6,12 @@ Ver spec: Implementation Decisions "Mural"; GLOSSARY (Mural, Legenda).
 
 **Blocked by:** 03 (Casca do Perfil: sistema visual, Céu e cartões de título)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Colagem determinística: rotação e deslocamento derivados do identificador da foto; fotos de destaque maiores; funciona bem com 10 a 20 fotos
-- [ ] Visor de câmera digital (lightbox) com contador "N/M", deslizar, setas do teclado e Esc
-- [ ] Legenda e data opcionais: ausentes não deixam espaço vazio nem rótulo
-- [ ] Imagens responsivas em formatos modernos e carregamento sob demanda
-- [ ] Fotos provisórias do Unsplash com crédito registrado no conteúdo
-- [ ] Trocar ou adicionar uma foto é editar uma entrada no conteúdo
-- [ ] Testes de ponta a ponta com conteúdo de exemplo: ordem, abrir o visor, navegar, contador correto, Legenda/data só quando existem, layout idêntico após recarregar
+- [x] Colagem determinística: rotação e deslocamento derivados do identificador da foto; fotos de destaque maiores; funciona bem com 10 a 20 fotos
+- [x] Visor de câmera digital (lightbox) com contador "N/M", deslizar, setas do teclado e Esc
+- [x] Legenda e data opcionais: ausentes não deixam espaço vazio nem rótulo
+- [x] Imagens responsivas em formatos modernos e carregamento sob demanda
+- [x] Fotos provisórias do Unsplash com crédito registrado no conteúdo
+- [x] Trocar ou adicionar uma foto é editar uma entrada no conteúdo
+- [x] Testes de ponta a ponta com conteúdo de exemplo: ordem, abrir o visor, navegar, contador correto, Legenda/data só quando existem, layout idêntico após recarregar

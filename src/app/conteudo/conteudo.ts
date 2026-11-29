@@ -105,6 +105,96 @@ export const conteudo: Conteudo = {
       corEase: 'power1.out',
     },
   },
+  mural: {
+    // Uma entrada por foto, na ordem da colagem. `destaque: true` sai maior; `legenda` e
+    // `data` (AAAA-MM-DD) são opcionais. Estas são provisórias, do Unsplash, com crédito.
+    fotos: [
+      {
+        id: 'amigos-rindo',
+        origem: 'https://images.unsplash.com/photo-1511988617509-a57c8a288659',
+        descricao: 'Quatro amigos rindo juntos ao ar livre durante o dia',
+        destaque: true,
+        credito: { autor: 'Helena Lopes', endereco: 'https://unsplash.com/@helenalopesph' },
+      },
+      {
+        id: 'bolo-de-chocolate',
+        origem: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a',
+        descricao: 'Bolo de chocolate com rosas de glacê e "Happy Birthday" escrito na cobertura',
+        credito: { autor: 'Stephen Wheeler', endereco: 'https://unsplash.com/@stephen2002' },
+      },
+      {
+        id: 'cafe-com-amigos',
+        origem: 'https://images.unsplash.com/photo-1582298538104-fe2e74c27f59',
+        descricao: 'Quatro amigos rindo e batendo as mãos sobre xícaras de café',
+        credito: { autor: 'Toa Heftiba', endereco: 'https://unsplash.com/@heftiba' },
+      },
+      {
+        id: 'baloes',
+        origem: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d',
+        descricao: 'Balões coloridos de festa em foco seletivo',
+        credito: { autor: 'Adi Goldstein', endereco: 'https://unsplash.com/@adigold1' },
+      },
+      {
+        id: 'danca-na-praia',
+        origem: 'https://images.unsplash.com/photo-1507539989371-99615e449486',
+        descricao: 'Silhuetas de quatro amigos dançando na areia à beira-mar ao pôr do sol',
+        destaque: true,
+        credito: { autor: 'Javier Allegue Barros', endereco: 'https://unsplash.com/@soymeraki' },
+      },
+      {
+        id: 'velas',
+        origem: 'https://images.unsplash.com/photo-1545696563-af8f6ec2295a',
+        descricao:
+          'Mão acendendo as velas de um bolo de aniversário com cobertura branca e frutas vermelhas',
+        credito: { autor: 'Aneta Pawlik', endereco: 'https://unsplash.com/@anetakpawlik' },
+      },
+      {
+        id: 'abraco-na-praia',
+        origem: 'https://images.unsplash.com/photo-1530047139082-5435ca3c4614',
+        descricao: 'Duas amigas se abraçando e sorrindo na praia',
+        credito: { autor: 'Omar Lopez', endereco: 'https://unsplash.com/@omarlopez1' },
+      },
+      {
+        id: 'show',
+        origem: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14',
+        descricao: 'Público de show voltado para um palco iluminado',
+        credito: { autor: 'ActionVance', endereco: 'https://unsplash.com/@actionvance' },
+      },
+      {
+        id: 'porta-malas',
+        origem: 'https://images.unsplash.com/photo-1529424601215-d2a3daf193ff',
+        descricao: 'Duas amigas sentadas no porta-malas aberto de um carro em viagem',
+        credito: { autor: 'Richard Jaimes', endereco: 'https://unsplash.com/@richardconr' },
+      },
+      {
+        id: 'confete',
+        origem: 'https://images.unsplash.com/photo-1513151233558-d860c5398176',
+        descricao: 'Confete colorido espalhado em close',
+        credito: { autor: 'Jason Leung', endereco: 'https://unsplash.com/@ninjason' },
+      },
+      {
+        id: 'por-do-sol',
+        origem: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+        descricao: 'Beira-mar com ondas suaves na hora dourada do pôr do sol',
+        destaque: true,
+        credito: { autor: 'Sean Oulashin', endereco: 'https://unsplash.com/@oulashin' },
+      },
+      {
+        id: 'fotos-instantaneas',
+        origem: 'https://images.unsplash.com/photo-1764072363099-01c9145a5371',
+        descricao: 'Várias fotos instantâneas de pessoas apoiadas numa mureta',
+        credito: { autor: 'Khanh Do', endereco: 'https://unsplash.com/@donguyenkhanhs' },
+      },
+    ],
+    textos: {
+      visor: 'Visor da câmera',
+      anterior: 'Foto anterior',
+      proxima: 'Próxima foto',
+      fechar: 'Desligar o visor',
+      creditoAntes: 'Foto de',
+      creditoDepois: 'no Unsplash',
+    },
+  },
   player: {
     // Uma linha por Faixa, na ordem em que tocam. Confira com `npm run faixas`.
     playlist: [

@@ -41,6 +41,7 @@ export interface Conteudo {
     rodape: string;
   };
   contador: ConteudoDoContador;
+  mural: ConteudoDoMural;
   player: ConteudoDoPlayer;
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
   som: { ligar: string; desligar: string };
@@ -63,6 +64,40 @@ export interface CartoesDeTitulo {
   depoimentos: string;
   recado: string;
   creditos: string;
+}
+
+/** O Mural: as polaroides coladas e o visor de câmera digital que amplia cada uma. */
+export interface ConteudoDoMural {
+  /** As fotos aparecem nesta ordem. A colagem se monta sozinha a partir dela. */
+  fotos: FotoDoMural[];
+  textos: {
+    /** O nome do visor de câmera digital, para leitores de tela. */
+    visor: string;
+    anterior: string;
+    proxima: string;
+    fechar: string;
+    /** Antes do nome do fotógrafo, no crédito de uma foto provisória: "Foto de". */
+    creditoAntes: string;
+    /** Depois do nome do fotógrafo: "no Unsplash". */
+    creditoDepois: string;
+  };
+}
+
+export interface FotoDoMural {
+  /** Nome curto e único da foto. A rotação e o deslocamento dela na colagem saem dele. */
+  id: string;
+  /** O endereço da imagem. Do Unsplash, sem `?`: o site pede o tamanho e o formato certos. */
+  origem: string;
+  /** O que a foto mostra, para leitores de tela. */
+  descricao: string;
+  /** Fotos de destaque saem maiores na colagem. */
+  destaque?: boolean;
+  /** A Legenda, escrita pelo Autor. Sem ela, o visor não mostra nada no lugar. */
+  legenda?: string;
+  /** Quando a foto foi tirada, `AAAA-MM-DD`. Só com ela aparece a data laranja. */
+  data?: string;
+  /** Quem fez a foto provisória. As fotos reais não têm crédito. */
+  credito?: { autor: string; endereco: string };
 }
 
 /** O Player: o MP4 de 2008 em cuja tela passam os clipes das Faixas. */

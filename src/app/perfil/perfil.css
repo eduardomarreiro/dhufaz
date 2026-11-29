@@ -14,12 +14,20 @@
   scroll-margin-top: env(safe-area-inset-top);
 }
 
-/* O brilho do Acerto e o 7 que cai não podem criar rolagem para os lados. */
-#contador {
+/*
+ * O brilho do Acerto, o 7 que cai e as polaroides inclinadas nas bordas não podem
+ * criar rolagem para os lados.
+ */
+#contador,
+#mural {
   overflow-x: clip;
 }
 
 #contador dhu-contador {
+  margin-top: 2.5rem;
+}
+
+#mural dhu-mural {
   margin-top: 2.5rem;
 }
 

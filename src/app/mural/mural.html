@@ -1,0 +1,39 @@
+<ul class="colagem">
+  @for (foto of fotos; track foto.id; let posicao = $index) {
+    <li
+      [class.destaque]="foto.destaque"
+      [style.--giro]="foto.naColagem.giro + 'deg'"
+      [style.--desvio-x]="foto.naColagem.desvioX + '%'"
+      [style.--desvio-y]="foto.naColagem.desvioY + '%'"
+      [style.z-index]="foto.naColagem.camada"
+    >
+      <button
+        #polaroide
+        type="button"
+        class="polaroide"
+        data-testid="polaroide"
+        (click)="abrir(posicao)"
+      >
+        <!-- As larguras de `sizes` acompanham as colunas de mural.css. -->
+        <img
+          [src]="foto.imagem.src"
+          [attr.srcset]="foto.imagem.srcset || null"
+          [attr.sizes]="
+            foto.destaque ? '(min-width: 64rem) 30rem, 75vw' : '(min-width: 64rem) 18rem, 45vw'
+          "
+          [alt]="foto.descricao"
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    </li>
+  }
+</ul>
+
+<dhu-visor
+  [fotos]="fotos"
+  [posicao]="aberta()"
+  [textos]="textos"
+  (navegar)="navegar($event)"
+  (fechar)="fechar()"
+/>

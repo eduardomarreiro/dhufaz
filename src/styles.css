@@ -120,6 +120,11 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Com um visor aberto (um `<dialog>` modal), a página atrás não rola. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Some da tela, mas continua para leitores de tela. */
 .so-para-leitores {
   position: absolute;

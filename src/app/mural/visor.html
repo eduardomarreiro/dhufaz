@@ -1,0 +1,78 @@
+<dialog
+  #dialogo
+  class="visor"
+  [attr.aria-label]="textos().visor"
+  (keydown)="teclar($event)"
+  (close)="fechar.emit()"
+>
+  @if (foto(); as foto) {
+    <div class="camera">
+      <div class="topo">
+        <span class="lente" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="desligar"
+          [attr.aria-label]="textos().fechar"
+          (click)="desligar()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v8M7.1 6.6a7 7 0 1 0 9.8 0" />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        class="tela"
+        data-testid="tela-do-visor"
+        (pointerdown)="encostar($event)"
+        (pointerup)="soltar($event)"
+        (pointercancel)="desistir()"
+      >
+        <img
+          [src]="foto.imagem.src"
+          [attr.srcset]="foto.imagem.srcset || null"
+          sizes="min(100vw, 40rem)"
+          [alt]="foto.descricao"
+          draggable="false"
+        />
+        <span class="numeracao" data-testid="numeracao-do-visor">{{ numeracao() }}</span>
+        @if (data()) {
+          <span class="data" data-testid="data-da-foto">{{ data() }}</span>
+        }
+      </div>
+
+      <div class="controles">
+        <button
+          type="button"
+          class="seta"
+          [attr.aria-label]="textos().anterior"
+          (click)="navegar.emit(-1)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7z" /></svg>
+        </button>
+        <span class="marca" aria-hidden="true">DIGITAL 7.1MP</span>
+        <button
+          type="button"
+          class="seta"
+          [attr.aria-label]="textos().proxima"
+          (click)="navegar.emit(1)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7z" /></svg>
+        </button>
+      </div>
+    </div>
+
+    @if (foto.legenda) {
+      <p class="legenda" data-testid="legenda-da-foto">{{ foto.legenda }}</p>
+    }
+    @if (foto.credito; as credito) {
+      <p class="credito">
+        {{ textos().creditoAntes }}
+        <a [href]="credito.endereco" target="_blank" rel="noopener noreferrer">{{
+          credito.autor
+        }}</a>
+        {{ textos().creditoDepois }}
+      </p>
+    }
+  }
+</dialog>
