@@ -108,6 +108,23 @@ export const conteudo: Conteudo = {
       corEase: 'power1.out',
     },
   },
+  quemSouEu: {
+    apelidos: ['Apelido A de exemplo', 'Apelido B de exemplo'],
+    signo: 'Capricórnio',
+    paixoes: [],
+    musicaDoMomento: '',
+    frase: 'Frase de exemplo do perfil',
+    humor: 'Humor de exemplo',
+    rotulos: {
+      apelidos: 'apelidos de exemplo',
+      signo: 'signo de exemplo',
+      paixoes: 'paixões de exemplo',
+      musicaDoMomento: 'música do momento de exemplo',
+      frase: 'frase do perfil de exemplo',
+      humor: 'humor de hoje de exemplo',
+    },
+    amostra: 'roxo de exemplo',
+  },
   mural: {
     fotos: [
       {
@@ -177,6 +194,18 @@ export const conteudo: Conteudo = {
       avisoDeAnuncios: 'O YouTube de exemplo pode mostrar anúncios.',
       adesivoDoSpotify: 'Playlist de exemplo no Spotify',
     },
+  },
+  recado: {
+    paragrafos: ['Primeiro parágrafo de exemplo do Recado.', 'Segundo parágrafo de exemplo.'],
+    assinatura: 'Assinatura de exemplo',
+    provisorio: 'Recado provisório de exemplo',
+  },
+  creditos: {
+    linhas: [
+      { funcao: 'Função A de exemplo', nomes: ['Nome A de exemplo'] },
+      { funcao: 'Função B de exemplo', nomes: ['Nome B de exemplo', 'Nome C de exemplo'] },
+    ],
+    fim: 'Isso é tudo.',
   },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },
   previa: {

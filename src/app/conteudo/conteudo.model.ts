@@ -41,8 +41,11 @@ export interface Conteudo {
     rodape: string;
   };
   contador: ConteudoDoContador;
+  quemSouEu: ConteudoDoQuemSouEu;
   mural: ConteudoDoMural;
   player: ConteudoDoPlayer;
+  recado: ConteudoDoRecado;
+  creditos: ConteudoDosCreditos;
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
   som: { ligar: string; desligar: string };
   previa: {
@@ -64,6 +67,47 @@ export interface CartoesDeTitulo {
   depoimentos: string;
   recado: string;
   creditos: string;
+}
+
+/** Os campos do "Quem sou eu". */
+export type CampoDoQuemSouEu =
+  'apelidos' | 'signo' | 'paixoes' | 'musicaDoMomento' | 'frase' | 'humor';
+
+/**
+ * O "Quem sou eu" do Perfil, como nas páginas pessoais de 2005. Todos os valores são
+ * escritos pelo Autor; um campo vazio (`''` ou `[]`) simplesmente não aparece.
+ */
+export interface ConteudoDoQuemSouEu {
+  apelidos: string[];
+  signo: string;
+  paixoes: string[];
+  musicaDoMomento: string;
+  frase: string;
+  humor: string;
+  /** O rótulo de cada campo, mostrado antes do valor. */
+  rotulos: Record<CampoDoQuemSouEu, string>;
+  /** O nome da amostra da cor roxa, ao lado do "Quem sou eu". */
+  amostra: string;
+}
+
+/** O Recado do Autor para a Dhu, no fim do Perfil. Existe exatamente um. */
+export interface ConteudoDoRecado {
+  /** Um item por parágrafo. */
+  paragrafos: string[];
+  assinatura: string;
+  /**
+   * A marca de texto provisório, mostrada bem à vista enquanto o Autor não escreve o
+   * Recado de verdade. Apague este campo quando o Recado for o definitivo.
+   */
+  provisorio?: string;
+}
+
+/** Os créditos do episódio, no fim do Perfil, como no fim de um episódio de Friends. */
+export interface ConteudoDosCreditos {
+  /** Cada linha: a função e quem a fez. */
+  linhas: { funcao: string; nomes: string[] }[];
+  /** A última frase da página: "Isso é tudo." */
+  fim: string;
 }
 
 /** O Mural: as polaroides coladas e o visor de câmera digital que amplia cada uma. */

@@ -27,7 +27,10 @@
   margin-top: 2.5rem;
 }
 
-#mural dhu-mural {
+#quem-sou-eu dhu-quem-sou-eu,
+#mural dhu-mural,
+#recado dhu-recado,
+#creditos dhu-creditos {
   margin-top: 2.5rem;
 }
 

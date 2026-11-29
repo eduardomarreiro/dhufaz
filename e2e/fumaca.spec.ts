@@ -72,4 +72,23 @@ test.describe('Fumaça com o conteúdo real', () => {
 
     await esperarFrase(page, 'Dhuzinhafazquase23');
   });
+
+  test('o Quem sou eu, o Recado e o "Isso é tudo." renderizam com o conteúdo real', async ({
+    page,
+  }) => {
+    await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
+
+    await page.getByRole('button', { name: conteudo.intro.entrar, exact: true }).click();
+
+    const { cartoesDeTitulo } = conteudo.perfil;
+    const quemSouEu = page.getByRole('region', { name: cartoesDeTitulo.quemSouEu });
+    await expect(quemSouEu.getByText(conteudo.quemSouEu.signo)).toBeAttached();
+    await expect(quemSouEu.getByRole('img', { name: conteudo.quemSouEu.amostra })).toBeAttached();
+
+    const recado = page.getByRole('region', { name: cartoesDeTitulo.recado });
+    for (const paragrafo of conteudo.recado.paragrafos) {
+      await expect(recado.getByText(paragrafo)).toBeAttached();
+    }
+    await expect(page.getByText(conteudo.creditos.fim, { exact: true })).toBeAttached();
+  });
 });

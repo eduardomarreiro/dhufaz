@@ -6,11 +6,11 @@ Ver spec: User Stories 36–39, 84–86; GLOSSARY (Recado, Autor).
 
 **Blocked by:** 03 (Casca do Perfil: sistema visual, Céu e cartões de título)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] "Quem sou eu" renderiza só os campos preenchidos no conteúdo, no tom de página pessoal de 2005 sem copiar nenhum site real
-- [ ] Amostra da cor roxa presente e identificável (alvo do Easter egg "Por que roxo?", ticket 11)
-- [ ] Recado vindo do conteúdo; texto provisório marcado como provisório
-- [ ] Créditos do episódio (Friends) e "Isso é tudo." fechando a página
-- [ ] Nenhum texto sobre a Dhu é inventado: o conteúdo de exemplo usa marcadores evidentes
-- [ ] Testes de ponta a ponta: campo vazio oculto, campos preenchidos visíveis, Recado e "Isso é tudo." como últimos elementos
+- [x] "Quem sou eu" renderiza só os campos preenchidos no conteúdo, no tom de página pessoal de 2005 sem copiar nenhum site real
+- [x] Amostra da cor roxa presente e identificável (alvo do Easter egg "Por que roxo?", ticket 11)
+- [x] Recado vindo do conteúdo; texto provisório marcado como provisório
+- [x] Créditos do episódio (Friends) e "Isso é tudo." fechando a página
+- [x] Nenhum texto sobre a Dhu é inventado: o conteúdo de exemplo usa marcadores evidentes
+- [x] Testes de ponta a ponta: campo vazio oculto, campos preenchidos visíveis, Recado e "Isso é tudo." como últimos elementos

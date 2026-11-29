@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Contador } from '../contador/contador';
+import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { Intro } from '../intro/intro';
 import { Mural } from '../mural/mural';
 import { Player } from '../player/player';
+import { QuemSouEu } from '../quem-sou-eu/quem-sou-eu';
+import { Recado } from '../recado/recado';
 import { BotaoDeSom } from '../som/botao-de-som';
 import { CartaoDeTitulo } from './cartao-de-titulo';
 import { Ceu } from './ceu';
@@ -17,7 +20,18 @@ import { SECOES } from './secoes';
 @Component({
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BotaoDeSom, CartaoDeTitulo, Ceu, Contador, Intro, Mural, Player],
+  imports: [
+    BotaoDeSom,
+    CartaoDeTitulo,
+    Ceu,
+    Contador,
+    Creditos,
+    Intro,
+    Mural,
+    Player,
+    QuemSouEu,
+    Recado,
+  ],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
   host: {

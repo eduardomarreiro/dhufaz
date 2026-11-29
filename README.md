@@ -47,6 +47,16 @@ os lê direto no Node.
 O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplacements` em
 `angular.json`). Ao adicionar um campo ao modelo, preencha os dois arquivos.
 
+## Quem sou eu, Recado e créditos
+
+- `quemSouEu`: os valores do "Quem sou eu" (apelidos, signo, paixões, música do momento, frase do
+  perfil, humor de hoje). Um campo vazio (`''` ou `[]`) não aparece no Perfil. `amostra` é o nome
+  da amostra roxa ao lado.
+- `recado`: o Recado, um item por parágrafo, e a `assinatura` (vazia, não aparece). Enquanto
+  existir o campo `provisorio`, o Recado aparece com essa marca à vista: apague-o quando escrever o
+  definitivo.
+- `creditos`: as linhas dos créditos do episódio e a frase final, "Isso é tudo.".
+
 ## Mural
 
 Cada foto é uma entrada em `mural.fotos`, no conteúdo, na ordem da colagem:

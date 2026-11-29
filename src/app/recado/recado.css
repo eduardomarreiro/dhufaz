@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+/* Uma folha pautada clara sobre a noite. */
+.folha {
+  position: relative;
+  max-width: 36rem;
+  padding: 2rem 1.5rem 1.75rem;
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.75rem - 1px),
+      rgb(74 31 140 / 0.12) calc(1.75rem - 1px),
+      rgb(74 31 140 / 0.12) 1.75rem
+    ),
+    var(--cromo-claro);
+  color: var(--noite-1);
+  box-shadow: 0 1.75rem 3.5rem -1.5rem rgb(0 0 0 / 0.7);
+  transform: rotate(-0.6deg);
+}
+
+.paragrafo {
+  margin: 0 0 1.75rem;
+  font-family: var(--fonte-display);
+  font-size: 1.3rem;
+  line-height: 1.75rem;
+  text-wrap: pretty;
+}
+
+.assinatura {
+  margin: 0;
+  text-align: right;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+}
+
+/* A marca de provisório: um carimbo que ninguém confunde com o Recado de verdade. */
+.provisorio {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 2px dashed var(--crepusculo-roxo);
+  border-radius: 0.2rem;
+  font: 700 0.72rem/1.3 var(--fonte-texto);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crepusculo-roxo);
+  transform: rotate(-2deg);
+}
+
+.provisoria .paragrafo {
+  opacity: 0.6;
+}
+
+@media (min-width: 64rem) {
+  .folha {
+    margin-left: 12%;
+    padding: 2.75rem 2.5rem 2.25rem;
+  }
+}

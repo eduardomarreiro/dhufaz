@@ -105,6 +105,24 @@ export const conteudo: Conteudo = {
       corEase: 'power1.out',
     },
   },
+  quemSouEu: {
+    // Os valores são do Autor. Campo vazio ('' ou []) não aparece no Perfil.
+    apelidos: [],
+    signo: 'Capricórnio',
+    paixoes: [],
+    musicaDoMomento: '',
+    frase: '',
+    humor: '',
+    rotulos: {
+      apelidos: 'apelidos',
+      signo: 'signo',
+      paixoes: 'paixões',
+      musicaDoMomento: 'música do momento',
+      frase: 'frase do perfil',
+      humor: 'humor de hoje',
+    },
+    amostra: 'roxo',
+  },
   mural: {
     // Uma entrada por foto, na ordem da colagem. `destaque: true` sai maior; `legenda` e
     // `data` (AAAA-MM-DD) são opcionais. Estas são provisórias, do Unsplash, com crédito.
@@ -233,6 +251,20 @@ export const conteudo: Conteudo = {
       avisoDeAnuncios: 'Os clipes vêm do YouTube, que pode mostrar anúncios.',
       adesivoDoSpotify: 'ouvir a playlist “Dhu Faz” no Spotify',
     },
+  },
+  recado: {
+    // Escreva o Recado aqui, um item por parágrafo, e apague `provisorio`.
+    paragrafos: ['Aqui vai o Recado do Autor para a Dhu.'],
+    assinatura: '',
+    provisorio: 'Texto provisório: o Autor ainda vai escrever o Recado.',
+  },
+  creditos: {
+    // Provisório: o Autor confere estas linhas (função e nomes) antes do dia.
+    linhas: [
+      { funcao: 'Estrelando', nomes: ['Dhu'] },
+      { funcao: 'Com a participação de', nomes: ['quem escreveu na agenda'] },
+    ],
+    fim: 'Isso é tudo.',
   },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },
   previa: {

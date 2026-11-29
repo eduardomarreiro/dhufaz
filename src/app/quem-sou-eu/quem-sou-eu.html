@@ -1,0 +1,12 @@
+<dl class="ficha">
+  @for (linha of linhas; track linha.campo) {
+    <div class="linha" [class]="linha.campo">
+      <dt>{{ linha.rotulo }}</dt>
+      <dd>{{ linha.valor }}</dd>
+    </div>
+  }
+</dl>
+<div class="amostra" role="img" [attr.aria-label]="amostra">
+  <span class="cor" aria-hidden="true"></span>
+  <span class="nome" aria-hidden="true">{{ amostra }}</span>
+</div>
