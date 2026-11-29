@@ -35,6 +35,6 @@ test.describe('Quem sou eu', () => {
       name: 'Aquele em que o Quem sou eu de exemplo aparece',
     });
 
-    await expect(quemSouEu.getByRole('img', { name: 'roxo de exemplo' })).toBeVisible();
+    await expect(quemSouEu.getByRole('button', { name: 'roxo de exemplo' })).toBeVisible();
   });
 });

@@ -239,6 +239,16 @@ export const conteudo: Conteudo = {
       },
     },
     teimosia: { repeticoes: 2, frase: 'tá bom, 27… confissão de exemplo', duracao: 3.5 },
+    lumos: {
+      frase: 'frase de exemplo do Lumos',
+      provisorio: 'marca provisória de exemplo do Lumos',
+      toqueLongo: 0.8,
+    },
+    meteoro: { pedido: 'pedido de exemplo' },
+    quartaRosa: { adesivo: 'adesivo de exemplo da quarta', duracao: 4 },
+    muitasHorasDepois: { cartao: 'muitas horas de exemplo depois…', minimoFora: 60 },
+    porQueRoxo: 'porquê de exemplo do roxo',
+    ohana: { dobra: 'ponta dobrada de exemplo', frase: 'ohana de exemplo' },
   },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },
   previa: {

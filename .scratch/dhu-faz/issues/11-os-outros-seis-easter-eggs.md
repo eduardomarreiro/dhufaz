@@ -13,13 +13,13 @@ Ver spec: User Stories 91–97; Implementation Decisions "Easter eggs" e "Céu".
 
 **Blocked by:** 07 (Quem sou eu, Recado e créditos), 08 (Depoimentos na agenda e comando de Congelamento), 10 (Registro de Easter eggs, placar, Regras e Teimosia)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Os seis Easter eggs usam o registro central do ticket 10
-- [ ] Lumos: duração do toque longo no conteúdo; frase do Autor no conteúdo (provisória marcada até lá)
-- [ ] Meteoro: alvo de toque ≥44 px apesar do movimento
-- [ ] Quarta rosa: automática às quartas no fuso do relógio; adesivo ativa temporariamente em qualquer dia; só o adesivo conta como encontrado em dias que não são quarta, e a quarta automática também conta
-- [ ] "Muitas horas depois…": usa a mudança de visibilidade da página com tempo mínimo fora vindo do conteúdo
-- [ ] Ohana escondido na seção de Depoimentos, sem depender de dados dos Convidados
-- [ ] Nenhuma imagem de personagem, logo ou trecho de áudio/vídeo de terceiros
-- [ ] Testes de ponta a ponta com relógio controlado: cada Easter egg encontrado soma no placar; quarta-feira deixa rosa automaticamente; adesivo funciona em outro dia; placar chega a 7/7 com o ticket 10
+- [x] Os seis Easter eggs usam o registro central do ticket 10
+- [x] Lumos: duração do toque longo no conteúdo; frase do Autor no conteúdo (provisória marcada até lá)
+- [x] Meteoro: alvo de toque ≥44 px apesar do movimento
+- [x] Quarta rosa: automática às quartas no fuso do relógio; adesivo ativa temporariamente em qualquer dia; só o adesivo conta como encontrado em dias que não são quarta, e a quarta automática também conta
+- [x] "Muitas horas depois…": usa a mudança de visibilidade da página com tempo mínimo fora vindo do conteúdo
+- [x] Ohana escondido na seção de Depoimentos, sem depender de dados dos Convidados
+- [x] Nenhuma imagem de personagem, logo ou trecho de áudio/vídeo de terceiros
+- [x] Testes de ponta a ponta com relógio controlado: cada Easter egg encontrado soma no placar; quarta-feira deixa rosa automaticamente; adesivo funciona em outro dia; placar chega a 7/7 com o ticket 10

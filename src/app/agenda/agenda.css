@@ -173,6 +173,43 @@
   color: var(--texto-suave);
 }
 
+/* A ponta dobrada da capa, no canto de cima: desdobrada, mostra o "Ohana". */
+.dobra {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 0 0.6rem 0 0;
+  background: linear-gradient(225deg, var(--noite-1) 0 50%, #e9e2fb 50% 62%, #c9bfe6 100%);
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.dobra:focus-visible {
+  outline: 2px solid var(--cromo-claro);
+  outline-offset: -2px;
+}
+
+.dobra.desdobrada {
+  transform: scale(0.55);
+  transform-origin: top right;
+}
+
+.ohana {
+  margin: 1.25rem 0 0;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--cromo-claro);
+  transform: rotate(-2deg);
+}
+
+.ohana:empty {
+  display: none;
+}
+
 .adesivo {
   position: absolute;
   right: 1.25rem;

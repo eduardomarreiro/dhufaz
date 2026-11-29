@@ -2,6 +2,16 @@
   display: block;
 }
 
+/* A Quarta rosa: o Céu e a noite trocam o roxo pelo rosa, a cor reservada à Quarta. */
+:host(.rosa) {
+  --noite-0: #1e0617;
+  --noite-1: #3a0b2d;
+  --noite-2: #5c1046;
+  --crepusculo-roxo: #9c1f6e;
+  --crepusculo-malva: var(--quarta);
+  --crepusculo-ambar: #ffb08c;
+}
+
 /* Celular primeiro (alvo: 440×956). Nada encosta na Dynamic Island nem na barra inferior. */
 .perfil {
   padding: calc(env(safe-area-inset-top) + 1.5rem) max(1.25rem, env(safe-area-inset-right))

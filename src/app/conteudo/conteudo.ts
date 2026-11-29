@@ -299,6 +299,17 @@ export const conteudo: Conteudo = {
       },
     },
     teimosia: { repeticoes: 2, frase: 'tá bom, 27… mas fica entre nós', duracao: 3.5 },
+    lumos: {
+      // Escreva aqui a frase escondida do Lumos e apague `provisorio`.
+      frase: 'Aqui vai a frase escondida do Autor.',
+      provisorio: 'Texto provisório: o Autor ainda vai escrever a frase do Lumos.',
+      toqueLongo: 0.8,
+    },
+    meteoro: { pedido: 'faça um pedido' },
+    quartaRosa: { adesivo: 'nas quartas usamos rosa', duracao: 8 },
+    muitasHorasDepois: { cartao: 'Muitas horas depois…', minimoFora: 20 * 60 },
+    porQueRoxo: 'roxo também é a cor favorita do Justin Bieber. Ele tem bom gosto.',
+    ohana: { dobra: 'Uma ponta dobrada da capa', frase: 'Ohana quer dizer família.' },
   },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },
   previa: {

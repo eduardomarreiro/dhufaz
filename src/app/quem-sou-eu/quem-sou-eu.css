@@ -55,15 +55,46 @@ dd {
   line-height: 1.15;
 }
 
-/* A amostra de cor, como um cartão de tinta. */
+/* A amostra de cor, como um cartão de tinta. Tocar nela pergunta "por que roxo?". */
 .amostra {
+  display: block;
   width: 4.5rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
   margin-top: -1.25rem;
   padding: 0.35rem 0.35rem 0.5rem;
   border-radius: 0.3rem;
   background: var(--cromo-claro);
   box-shadow: 0 0.8rem 1.6rem -0.6rem rgb(0 0 0 / 0.55);
   transform: rotate(4deg);
+  transition: transform 0.2s ease;
+}
+
+.amostra:hover,
+.amostra[aria-expanded='true'] {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.amostra:focus-visible {
+  outline: 2px solid var(--cromo-claro);
+  outline-offset: 3px;
+}
+
+/* A resposta do roxo, escrita embaixo da ficha como um recado a lápis. */
+.por-que-roxo {
+  grid-column: 1 / -1;
+  margin: 0.9rem 0 0;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+.por-que-roxo:empty {
+  display: none;
 }
 
 .cor {

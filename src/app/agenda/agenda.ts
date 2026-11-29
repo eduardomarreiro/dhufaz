@@ -9,6 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO, DEPOIMENTOS_CONGELADOS } from '../conteudo/conteudo.token';
+import { RegistroDeEasterEggs } from '../easter-eggs/registro';
+import { Sons } from '../som/sons';
 
 /** Quanto o dedo precisa andar na horizontal, em px, para virar a página. */
 const DESLIZE_MINIMO_PX = 40;
@@ -19,6 +21,9 @@ const DESLIZE_MINIMO_PX = 40;
  * o nome assinado. No celular cabe uma página por vez, folheada com o dedo; no desktop,
  * as páginas ficam abertas lado a lado. Quantas cabem por vez é decidido pelo CSS
  * (`--por-vez`); as que estão fora de vista ficam inertes.
+ *
+ * A ponta dobrada da capa esconde o Easter egg "Ohana". Ele não depende dos
+ * Depoimentos: está lá mesmo com a agenda em branco.
  */
 @Component({
   selector: 'dhu-agenda',
@@ -32,6 +37,10 @@ const DESLIZE_MINIMO_PX = 40;
 export class Agenda {
   protected readonly textos = inject(CONTEUDO).depoimentos;
   protected readonly depoimentos = inject(DEPOIMENTOS_CONGELADOS);
+  protected readonly ohana = inject(CONTEUDO).easterEggs.ohana;
+  protected readonly ohanaAberto = signal(false);
+  private readonly registro = inject(RegistroDeEasterEggs);
+  private readonly sons = inject(Sons);
 
   private readonly folhas = viewChild.required<ElementRef<HTMLElement>>('folhas');
 
@@ -56,6 +65,12 @@ export class Agenda {
 
   protected inicial(nome: string): string {
     return Array.from(nome.trim())[0]?.toLocaleUpperCase('pt-BR') ?? '';
+  }
+
+  protected desdobrar(): void {
+    this.sons.clicar();
+    this.ohanaAberto.set(true);
+    this.registro.encontrar('ohana');
   }
 
   protected folhear(sentido: 1 | -1): void {

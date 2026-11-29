@@ -68,6 +68,26 @@ O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplace
 - No celular, "Juro solenemente…" some enquanto a tela do Player passa por baixo dele, para nada
   ficar por cima do vídeo (ADR-0001). A tela do Player é marcada com `data-nada-por-cima`.
 
+## Easter eggs
+
+Tudo em `easterEggs`, no conteúdo: o placar, as dicas das `regras` e os textos e limiares de cada
+Easter egg.
+
+- `teimosia`: quantas repetições do Contador antes de ele se cansar, a frase e quanto tempo ela fica.
+- `lumos`: a `frase` escondida que a luz da varinha revela e o `toqueLongo` (segundos com o dedo no
+  Céu). Enquanto existir o campo `provisorio`, a frase aparece com essa marca à vista: apague-o
+  quando escrever a definitiva.
+- `meteoro`: o `pedido` ("faça um pedido") que aparece quando a Dhu toca no meteoro.
+- `quartaRosa`: o texto do `adesivo` "nas quartas usamos rosa" e por quantos segundos (`duracao`)
+  ele deixa o site rosa. Às quartas (em Brasília) o site já fica rosa sozinho.
+- `porQueRoxo`: o que a amostra roxa do "Quem sou eu" conta quando a Dhu toca nela.
+- `muitasHorasDepois`: o texto do `cartao` e o `minimoFora` (segundos fora do site, em segundo
+  plano) para ele aparecer na volta.
+- `ohana`: o nome da ponta dobrada da capa da agenda e a `frase` escondida embaixo dela.
+
+O meteoro, a luz do Lumos e os cartões desviam do vídeo do Player (`src/app/perfil/nada-por-cima.ts`),
+como manda o ADR-0001.
+
 ## Mural
 
 Cada foto é uma entrada em `mural.fotos`, no conteúdo, na ordem da colagem:

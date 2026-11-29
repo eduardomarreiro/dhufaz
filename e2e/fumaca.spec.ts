@@ -83,7 +83,9 @@ test.describe('Fumaça com o conteúdo real', () => {
     const { cartoesDeTitulo } = conteudo.perfil;
     const quemSouEu = page.getByRole('region', { name: cartoesDeTitulo.quemSouEu });
     await expect(quemSouEu.getByText(conteudo.quemSouEu.signo)).toBeAttached();
-    await expect(quemSouEu.getByRole('img', { name: conteudo.quemSouEu.amostra })).toBeAttached();
+    await expect(
+      quemSouEu.getByRole('button', { name: conteudo.quemSouEu.amostra }),
+    ).toBeAttached();
 
     const recado = page.getByRole('region', { name: cartoesDeTitulo.recado });
     for (const paragrafo of conteudo.recado.paragrafos) {

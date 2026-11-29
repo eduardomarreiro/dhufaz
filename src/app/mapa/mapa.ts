@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
+import { cobreOQueNadaPodeCobrir } from '../perfil/nada-por-cima';
 
 /** Um lugar do Mapa: uma seção do Perfil, com o título e o número do seu cartão. */
 export interface LugarDoMapa {
@@ -23,12 +24,6 @@ export interface LugarDoMapa {
 
 /** A mesma largura em que o Perfil passa a ter duas colunas (ver `perfil.css`). */
 const DESKTOP = '(min-width: 64rem)';
-
-/**
- * O que nada pode cobrir: a tela do Player, onde mora o vídeo do YouTube (ADR-0001).
- * Quem fica fixo por cima da página se esconde enquanto cruza uma delas.
- */
-const NADA_POR_CIMA = '[data-nada-por-cima]';
 
 /** A seção atual é a última cujo topo já passou desta altura da tela (em fração da altura). */
 const LINHA_DE_LEITURA = 0.4;
@@ -126,17 +121,9 @@ export class Mapa {
     secao.scrollIntoView({ behavior: reduzir ? 'instant' : 'smooth', block: 'start' });
   }
 
+  /** O gatilho se esconde enquanto cruza a tela do Player (ADR-0001). */
   private gatilhoSobreOVideo(): boolean {
-    const gatilho = this.gatilho().nativeElement.getBoundingClientRect();
-    return Array.from(document.querySelectorAll(NADA_POR_CIMA)).some((elemento) => {
-      const tela = elemento.getBoundingClientRect();
-      return (
-        gatilho.left < tela.right &&
-        tela.left < gatilho.right &&
-        gatilho.top < tela.bottom &&
-        tela.top < gatilho.bottom
-      );
-    });
+    return cobreOQueNadaPodeCobrir(this.gatilho().nativeElement.getBoundingClientRect());
   }
 
   private secaoAtual(): string | undefined {

@@ -95,6 +95,46 @@ export interface ConteudoDosEasterEggs {
     /** Por quantos segundos a frase fica antes de ele voltar ao "quase 23". */
     duracao: number;
   };
+  /** A luz da varinha: segurar o dedo no Céu revela uma frase escondida do Autor. */
+  lumos: {
+    /** A frase escondida, escrita pelo Autor. */
+    frase: string;
+    /**
+     * A marca de texto provisório, mostrada junto da frase enquanto o Autor não escreve a
+     * definitiva. Apague este campo quando a frase for a de verdade.
+     */
+    provisorio?: string;
+    /** Por quantos segundos o dedo precisa ficar no Céu para a varinha acender. */
+    toqueLongo: number;
+  };
+  /** O meteoro que cruza o Céu de vez em quando e pode ser tocado. */
+  meteoro: {
+    /** O que aparece quando a Dhu toca nele: "faça um pedido". */
+    pedido: string;
+  };
+  /** O site rosa: sozinho às quartas, ou por um momento com o adesivo, em qualquer dia. */
+  quartaRosa: {
+    /** O que está escrito no adesivo: "nas quartas usamos rosa". */
+    adesivo: string;
+    /** Por quantos segundos o adesivo deixa o site rosa. */
+    duracao: number;
+  };
+  /** O cartão de passagem de tempo, quando a Dhu volta ao site depois de sair dele. */
+  muitasHorasDepois: {
+    /** O que o cartão diz: "Muitas horas depois…". */
+    cartao: string;
+    /** Quantos segundos fora do site, no mínimo, para o cartão aparecer na volta. */
+    minimoFora: number;
+  };
+  /** O que a amostra roxa do "Quem sou eu" conta quando a Dhu toca nela. */
+  porQueRoxo: string;
+  /** O "Ohana", escondido sob a ponta dobrada da capa da agenda dos Depoimentos. */
+  ohana: {
+    /** O nome da ponta dobrada, para leitores de tela. */
+    dobra: string;
+    /** O que está escrito embaixo dela: "Ohana quer dizer família". */
+    frase: string;
+  };
 }
 
 /** Um texto por seção do Perfil. A ordem das seções fica em `perfil/secoes.ts`. */

@@ -6,7 +6,19 @@
     </div>
   }
 </dl>
-<div class="amostra" role="img" [attr.aria-label]="amostra">
+<button
+  type="button"
+  class="amostra"
+  [attr.aria-label]="amostra"
+  [attr.aria-expanded]="porQueRoxoAberto()"
+  aria-controls="por-que-roxo"
+  (click)="perguntarAoRoxo()"
+>
   <span class="cor" aria-hidden="true"></span>
   <span class="nome" aria-hidden="true">{{ amostra }}</span>
-</div>
+</button>
+<p id="por-que-roxo" class="por-que-roxo" aria-live="polite">
+  @if (porQueRoxoAberto()) {
+    {{ porQueRoxo }}
+  }
+</p>

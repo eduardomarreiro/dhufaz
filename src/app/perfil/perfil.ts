@@ -1,10 +1,23 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  afterNextRender,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Agenda } from '../agenda/agenda';
 import { Contador } from '../contador/contador';
 import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { AnuncioDoAcerto } from '../easter-eggs/anuncio-do-acerto';
+import { Lumos } from '../easter-eggs/lumos';
+import { MeteoroTocavel } from '../easter-eggs/meteoro-tocavel';
+import { MuitasHorasDepois } from '../easter-eggs/muitas-horas-depois';
+import { QuartaRosa } from '../easter-eggs/quarta-rosa';
 import { Regras } from '../easter-eggs/regras';
 import { Intro } from '../intro/intro';
 import { LugarDoMapa, Mapa } from '../mapa/mapa';
@@ -33,7 +46,10 @@ import { SECOES } from './secoes';
     Contador,
     Creditos,
     Intro,
+    Lumos,
     Mapa,
+    MeteoroTocavel,
+    MuitasHorasDepois,
     Mural,
     Player,
     QuemSouEu,
@@ -44,10 +60,13 @@ import { SECOES } from './secoes';
   styleUrl: './perfil.css',
   host: {
     '[style.--secoes-na-coluna-principal]': 'secoesNaColunaPrincipal',
+    '[class.rosa]': 'quartaRosa.ativa()',
   },
 })
 export class Perfil {
   private readonly conteudoDoPerfil = inject(CONTEUDO).perfil;
+  protected readonly quartaRosa = inject(QuartaRosa);
+  private readonly injector = inject(Injector);
 
   protected readonly tituloDaPagina = this.conteudoDoPerfil.tituloDaPagina;
   protected readonly cartoes = this.conteudoDoPerfil.cartoesDeTitulo;
@@ -66,6 +85,14 @@ export class Perfil {
 
   constructor() {
     inject(Title).setTitle(this.tituloDaPagina);
+    // A quarta conta ao entrar e também se virar quarta com a Dhu no Perfil. Espera a
+    // tela renderizar, para o anúncio do Acerto já existir.
+    effect(() => {
+      if (!this.entrou() || !this.quartaRosa.ehQuarta()) return;
+      untracked(() =>
+        afterNextRender(() => this.quartaRosa.conferirAQuarta(), { injector: this.injector }),
+      );
+    });
   }
 
   protected entrar(): void {

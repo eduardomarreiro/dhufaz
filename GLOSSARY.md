@@ -59,6 +59,24 @@ _Avoid_: segredo, surpresa
 **Placar**:
 A contagem discreta "segredos encontrados: X/7" no cartão de Regras; cada Easter egg só conta uma vez, e a contagem fica salva no aparelho.
 
+**Lumos**:
+O Easter egg da varinha: segurar o dedo no Céu acende uma luz que revela uma frase escondida do Autor.
+
+**Meteoro (Easter egg)**:
+O meteoro maior e mais lento que cruza o Céu de vez em quando; tocar nele mostra "faça um pedido". Não confundir com os meteoros ocasionais do Céu nem com a Faixa *Meteoro*.
+
+**Muitas horas depois…**:
+O Easter egg do Bob Esponja: um cartão de passagem de tempo quando a Dhu volta ao site depois de um tempo mínimo fora.
+
+**Ohana**:
+O Easter egg de Lilo & Stitch: "Ohana quer dizer família", escondido sob a ponta dobrada da capa da agenda dos Depoimentos.
+
+**Por que roxo?**:
+O Easter egg da amostra roxa do "Quem sou eu": tocar nela conta que roxo é a cor favorita do Justin Bieber também.
+
+**Quarta rosa**:
+O Easter egg de Meninas Malvadas: o site fica rosa sozinho às quartas, ou por um momento com o adesivo "nas quartas usamos rosa".
+
 **Teimosia**:
 O Easter egg do Contador: depois de duas repetições, o terceiro toque no número faz o Contador se cansar, admitir "tá bom, 27… mas fica entre nós" e voltar ao "quase 23".
 
