@@ -276,6 +276,12 @@ export const conteudo: Conteudo = {
     ],
     fim: 'Isso é tudo.',
   },
+  mapa: {
+    abrir: 'Juro solenemente não fazer nada de bom',
+    fechar: 'Malfeito feito',
+    titulo: 'O Mapa do Maroto',
+    pegadas: 'Dhulyanne',
+  },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },
   previa: {
     segredo: 'hrQ0l5Swsk9K',

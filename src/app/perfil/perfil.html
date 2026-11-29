@@ -6,6 +6,7 @@
     <dhu-intro [cartao]="cartoes.intro" (entrar)="entrar()" />
   </main>
 } @else {
+  <dhu-mapa [lugares]="lugares" />
   <main class="perfil" aria-labelledby="perfil-titulo">
     @for (secao of secoes; track secao.id; let posicao = $index) {
       @let idDoTitulo = secao.id + '-titulo';

@@ -5,6 +5,7 @@ import { Contador } from '../contador/contador';
 import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { Intro } from '../intro/intro';
+import { LugarDoMapa, Mapa } from '../mapa/mapa';
 import { Mural } from '../mural/mural';
 import { Player } from '../player/player';
 import { QuemSouEu } from '../quem-sou-eu/quem-sou-eu';
@@ -29,6 +30,7 @@ import { SECOES } from './secoes';
     Contador,
     Creditos,
     Intro,
+    Mapa,
     Mural,
     Player,
     QuemSouEu,
@@ -46,6 +48,13 @@ export class Perfil {
   protected readonly tituloDaPagina = this.conteudoDoPerfil.tituloDaPagina;
   protected readonly cartoes = this.conteudoDoPerfil.cartoesDeTitulo;
   protected readonly secoes = SECOES;
+  /** Os lugares do Mapa: as seções, com o título e o número dos seus cartões. */
+  protected readonly lugares: readonly LugarDoMapa[] = SECOES.map((secao, posicao) => ({
+    id: secao.id,
+    nome: this.cartoes[secao.cartao],
+    numero: String(posicao + 2).padStart(2, '0'),
+    lateral: secao.lateral,
+  }));
   protected readonly secoesNaColunaPrincipal = SECOES.filter((secao) => !secao.lateral).length;
 
   /** A Intro aparece a cada visita: é o toque nela que libera os sons. */

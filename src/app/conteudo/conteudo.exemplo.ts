@@ -216,6 +216,12 @@ export const conteudo: Conteudo = {
     ],
     fim: 'Isso é tudo.',
   },
+  mapa: {
+    abrir: 'Juro de exemplo não fazer nada de bom',
+    fechar: 'Malfeito de exemplo feito',
+    titulo: 'Mapa de exemplo',
+    pegadas: 'Dhulyanne de exemplo',
+  },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },
   previa: {
     segredo: 'segredo-de-exemplo',

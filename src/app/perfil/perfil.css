@@ -50,7 +50,8 @@
 
 /*
  * Desktop: composição editorial em duas colunas assimétricas. A coluna lateral fica
- * reservada ao Player (fixo enquanto a página rola) e, mais tarde, ao Mapa.
+ * reservada ao Player (fixo enquanto a página rola). O Mapa abre num painel do lado
+ * oposto, para não cobrir o vídeo (ADR-0001).
  */
 @media (min-width: 64rem) {
   .perfil {

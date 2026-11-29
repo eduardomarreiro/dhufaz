@@ -1,0 +1,256 @@
+:host {
+  /* O pergaminho do Mapa: papel envelhecido e tinta marrom, a única parte "de papel" do Céu. */
+  --papel: #efe2c4;
+  --papel-escuro: #d9c49b;
+  --tinta: #4a2c14;
+  --tinta-suave: rgb(74 44 20 / 0.62);
+}
+
+/*
+ * O gatilho, sempre alcançável no canto oposto ao botão de som. Com o Mapa aberto ele
+ * continua ali, coberto pela camada (celular) ou pelo painel (desktop), para o foco voltar
+ * a ele quando o Mapa fecha.
+ */
+.gatilho {
+  position: fixed;
+  left: calc(env(safe-area-inset-left) + 0.75rem);
+  bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+  z-index: 10;
+  max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 5rem);
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--papel-escuro);
+  border-radius: 0.35rem;
+  background: linear-gradient(170deg, var(--papel), var(--papel-escuro));
+  box-shadow: 0 0.4rem 1.2rem rgb(11 6 32 / 0.45);
+  color: var(--tinta);
+  font: italic 400 1.05rem/1.15 var(--fonte-display);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Celular: o Mapa cobre a tela inteira. */
+.mapa {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  overscroll-behavior: contain;
+}
+
+.mapa::backdrop {
+  background: rgb(11 6 32 / 0.6);
+}
+
+.pergaminho {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: center;
+  min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 2rem) max(1.5rem, env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + 1.5rem) max(1.5rem, env(safe-area-inset-left));
+  background:
+    radial-gradient(120% 80% at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(90% 60% at 90% 100%, rgb(120 80 30 / 0.18), transparent 70%), var(--papel);
+  box-shadow: inset 0 0 4rem rgb(120 80 30 / 0.35);
+  outline: none;
+}
+
+.titulo {
+  margin: 0;
+  font: 600 0.75rem/1 var(--fonte-texto);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.lugares {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+}
+
+/* A trilha tracejada que liga os lugares, como os corredores do Mapa. */
+.lugares::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.3rem;
+  border-left: 2px dashed var(--tinta-suave);
+  transform-origin: top;
+}
+
+.lugar {
+  position: relative;
+}
+
+.lugar a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+/* O ponto do lugar na trilha. */
+.lugar a::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 1.05rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--papel);
+}
+
+.lugar.atual a::before {
+  background: var(--tinta);
+}
+
+.numero {
+  flex: none;
+  min-width: 1.4rem;
+  font: 600 0.75rem/1 var(--fonte-texto);
+  letter-spacing: 0.12em;
+  color: var(--tinta-suave);
+}
+
+.nome {
+  font: italic 400 1.35rem/1.1 var(--fonte-display);
+}
+
+.lugar a:hover .nome,
+.lugar a:focus-visible .nome {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* As pegadas da Dhu, com o nome escrito ao lado, como no Mapa do Maroto. */
+.pegadas {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.2rem 0 0.4rem 2.1rem;
+  font: italic 400 1rem/1 var(--fonte-display);
+}
+
+.pegadas svg {
+  width: 2.6rem;
+  height: 1.75rem;
+  fill: var(--tinta);
+}
+
+.assinatura {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--tinta);
+  border-radius: 0.2rem;
+}
+
+.fechar {
+  align-self: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--tinta);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--tinta);
+  font: italic 400 1.2rem/1 var(--fonte-display);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Desktop: um painel lateral que deixa o Perfil à vista (e rolando) ao lado. */
+@media (min-width: 64rem) {
+  .gatilho {
+    /* Cabe inteiro atrás do painel aberto. */
+    max-width: calc(min(24rem, 32vw) - 1.5rem);
+  }
+
+  .mapa {
+    inset: 0 auto 0 0;
+    width: min(24rem, 32vw);
+    z-index: 20;
+    overflow-y: auto;
+    box-shadow: 0.5rem 0 2rem rgb(11 6 32 / 0.55);
+  }
+
+  .pergaminho {
+    padding: 2.5rem 2rem 2rem;
+  }
+
+  .nome {
+    font-size: 1.25rem;
+  }
+}
+
+/* A tinta se desenhando: o pergaminho se abre, a trilha corre e os lugares aparecem. */
+@media (prefers-reduced-motion: no-preference) {
+  .mapa[open] .pergaminho {
+    animation: abrir-pergaminho 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .mapa[open] .lugares::before {
+    animation: correr-trilha 0.9s 0.25s ease-out both;
+  }
+
+  .mapa[open] .lugar {
+    animation: tinta 0.6s calc(0.35s + var(--posicao) * 0.08s) ease-out both;
+  }
+
+  .mapa[open] .pe {
+    animation: passo 1.2s steps(1, end) infinite;
+  }
+
+  .mapa[open] .pe.direito {
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes abrir-pergaminho {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes correr-trilha {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes tinta {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes passo {
+  50% {
+    opacity: 0.15;
+  }
+}

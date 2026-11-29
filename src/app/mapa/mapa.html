@@ -1,0 +1,54 @@
+<button
+  #gatilho
+  type="button"
+  class="gatilho"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="aberto()"
+  (click)="abrir()"
+>
+  {{ textos.abrir }}
+</button>
+
+<dialog #dialogo class="mapa" aria-labelledby="mapa-titulo" (close)="fechou()">
+  <!-- O foco entra no pergaminho, e não no primeiro lugar, para nenhum lugar parecer escolhido. -->
+  <div class="pergaminho" tabindex="-1" autofocus>
+    <p id="mapa-titulo" class="titulo">{{ textos.titulo }}</p>
+    <nav aria-labelledby="mapa-titulo">
+      <ol class="lugares">
+        @for (lugar of lugares(); track lugar.id; let posicao = $index) {
+          @let aqui = atual() === lugar.id;
+          <li class="lugar" [class.atual]="aqui" [style.--posicao]="posicao">
+            <a
+              [href]="'#' + lugar.id"
+              [attr.aria-current]="aqui ? 'location' : null"
+              (click)="irPara($event, lugar)"
+            >
+              <span class="numero" aria-hidden="true">{{ lugar.numero }}</span>
+              <span class="nome">{{ lugar.nome }}</span>
+            </a>
+            @if (aqui) {
+              <span class="pegadas" data-testid="pegadas">
+                <svg viewBox="0 0 36 24" aria-hidden="true">
+                  <g class="pe esquerdo" transform="rotate(-14 8 15)">
+                    <ellipse cx="8" cy="16" rx="3.4" ry="6" />
+                    <circle cx="5.2" cy="8" r="1.1" />
+                    <circle cx="7.4" cy="7" r="1.2" />
+                    <circle cx="9.8" cy="7.4" r="1.1" />
+                  </g>
+                  <g class="pe direito" transform="rotate(10 25 11)">
+                    <ellipse cx="25" cy="12" rx="3.4" ry="6" />
+                    <circle cx="22.4" cy="4.4" r="1.1" />
+                    <circle cx="24.8" cy="3.2" r="1.2" />
+                    <circle cx="27.4" cy="3.6" r="1.1" />
+                  </g>
+                </svg>
+                <span class="assinatura">{{ textos.pegadas }}</span>
+              </span>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+    <button type="button" class="fechar" (click)="fechar()">{{ textos.fechar }}</button>
+  </div>
+</dialog>

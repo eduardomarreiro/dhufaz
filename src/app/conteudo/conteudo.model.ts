@@ -47,6 +47,17 @@ export interface Conteudo {
   depoimentos: ConteudoDosDepoimentos;
   recado: ConteudoDoRecado;
   creditos: ConteudoDosCreditos;
+  /** O Mapa do Maroto, que navega entre as seções do Perfil. */
+  mapa: {
+    /** O gatilho que abre o Mapa: "Juro solenemente não fazer nada de bom". */
+    abrir: string;
+    /** O botão que fecha o Mapa: "Malfeito feito". */
+    fechar: string;
+    /** O nome do Mapa, para leitores de tela. */
+    titulo: string;
+    /** O nome escrito ao lado das pegadas, na seção onde a Dhu está. */
+    pegadas: string;
+  };
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
   som: { ligar: string; desligar: string };
   previa: {

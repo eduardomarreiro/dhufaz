@@ -120,8 +120,8 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Com um visor aberto (um `<dialog>` modal), a página atrás não rola. */
-html:has(dialog[open]) {
+/* Com um `<dialog>` modal aberto (o visor, o Mapa no celular), a página atrás não rola. */
+html:has(dialog:modal) {
   overflow: hidden;
 }
 
