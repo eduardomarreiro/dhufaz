@@ -1,4 +1,4 @@
-import { Conteudo } from './conteudo.model';
+import type { Conteudo } from './conteudo.model';
 
 /**
  * Conteúdo de exemplo usado pelo build de teste (`npm run build:teste`), que o
@@ -106,6 +106,32 @@ export const conteudo: Conteudo = {
       quaseEscalonamentoFracao: 0.05,
       retornoCorDuracao: 0.5,
       corEase: 'power1.out',
+    },
+  },
+  player: {
+    playlist: [
+      { video: 'video-um-01', titulo: 'Primeira de exemplo', artista: 'Banda A' },
+      { video: 'video-dois1', titulo: 'Segunda de exemplo', artista: 'Banda B' },
+      { video: 'video-tres1', titulo: 'Terceira de exemplo', artista: 'Banda C' },
+      { video: 'video-quatro', titulo: 'Quarta de exemplo', artista: 'Banda D' },
+    ],
+    spotify: 'https://open.spotify.com/playlist/exemplo',
+    textos: {
+      marca: 'MP4 de exemplo',
+      fachada: 'aperte o play de exemplo',
+      carregando: 'carregando de exemplo…',
+      tocar: 'Tocar de exemplo',
+      pausar: 'Pausar de exemplo',
+      anterior: 'Anterior de exemplo',
+      proxima: 'Próxima de exemplo',
+      aleatorio: 'Que a sorte de exemplo esteja a seu favor',
+      progresso: 'Progresso de exemplo',
+      playlist: 'Playlist de exemplo',
+      indisponivel: 'indisponível de exemplo',
+      nenhumaDisponivel: 'Nenhuma Faixa de exemplo toca aqui.',
+      semYouTube: 'O YouTube de exemplo não respondeu.',
+      avisoDeAnuncios: 'O YouTube de exemplo pode mostrar anúncios.',
+      adesivoDoSpotify: 'Playlist de exemplo no Spotify',
     },
   },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },

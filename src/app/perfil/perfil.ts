@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { Contador } from '../contador/contador';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { Intro } from '../intro/intro';
+import { Player } from '../player/player';
 import { BotaoDeSom } from '../som/botao-de-som';
 import { CartaoDeTitulo } from './cartao-de-titulo';
 import { Ceu } from './ceu';
@@ -15,7 +16,7 @@ import { SECOES } from './secoes';
 @Component({
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BotaoDeSom, CartaoDeTitulo, Ceu, Contador, Intro],
+  imports: [BotaoDeSom, CartaoDeTitulo, Ceu, Contador, Intro, Player],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
   host: {

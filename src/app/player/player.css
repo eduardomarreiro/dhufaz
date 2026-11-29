@@ -1,0 +1,249 @@
+/*
+ * No celular, o aparelho é estreito o bastante para a tela nunca passar por baixo do
+ * botão de som, fixo no canto: nada pode ficar por cima do vídeo.
+ */
+:host {
+  --altura-da-tela: 15rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(22rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.aparelho {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 0;
+  padding: 0.55rem 0.9rem 0.9rem;
+  border: 1px solid rgb(244 241 255 / 0.5);
+  border-radius: 1.75rem;
+  background: var(--cromado);
+  color: var(--noite-0);
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.45);
+}
+
+.marca {
+  align-self: center;
+  font: 700 0.65rem/1 var(--fonte-texto);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.tela {
+  position: relative;
+  flex: none;
+  height: var(--altura-da-tela);
+  overflow: hidden;
+  border: 3px solid var(--noite-0);
+  border-radius: 0.5rem;
+  background: var(--noite-0);
+  box-sizing: content-box;
+}
+
+.fachada,
+.video {
+  position: absolute;
+  inset: 0;
+}
+
+.fachada {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(
+    155deg,
+    var(--crepusculo-roxo),
+    var(--crepusculo-malva) 55%,
+    var(--crepusculo-ambar)
+  );
+  color: var(--cromo-claro);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Vazia, a camada do vídeo deixa o toque chegar à fachada. */
+.video:empty {
+  pointer-events: none;
+}
+
+.nota {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.faixa {
+  display: grid;
+  margin: 0;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.faixa strong,
+.faixa span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.faixa span {
+  font-size: 0.8rem;
+}
+
+.progresso {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tempo {
+  font: 0.65rem/1 var(--fonte-lcd);
+}
+
+.barra {
+  flex: 1;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgb(11 6 32 / 0.25);
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--noite-2);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+button {
+  border: 1px solid rgb(11 6 32 / 0.35);
+  color: var(--noite-0);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.botao-lateral,
+.redondo {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff, var(--cromo-claro) 45%, #b9b3d6);
+}
+
+.botao-lateral {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.redondo {
+  width: 3.75rem;
+  height: 3.75rem;
+  box-shadow:
+    0 0 0 0.25rem rgb(11 6 32 / 0.18),
+    0 0.3rem 0.6rem rgb(11 6 32 / 0.35);
+}
+
+svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+.sorte {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+  background: var(--holografico);
+  font: italic 1rem/1.1 var(--fonte-display);
+}
+
+.aviso-de-falha {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.aviso-de-falha:empty {
+  position: absolute;
+}
+
+dhu-playlist {
+  flex: 0 1 auto;
+  min-height: 4.5rem;
+}
+
+footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.anuncios {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+}
+
+.adesivo {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border: 3px solid var(--cromo-claro);
+  border-radius: 0.8rem;
+  background: var(--holografico);
+  color: var(--noite-0);
+  font: 700 0.8rem/1.2 var(--fonte-texto);
+  text-decoration: none;
+  rotate: -3deg;
+  box-shadow: 0 0.35rem 0.8rem rgb(0 0 0 / 0.4);
+}
+
+/* Desktop: o aparelho inteiro cabe na coluna fixa; quem cede espaço é a Playlist. */
+@media (min-width: 64rem) {
+  :host {
+    width: min(22rem, 100%);
+    min-height: 0;
+    gap: 0.5rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 56rem) {
+  :host {
+    --altura-da-tela: 12.75rem;
+  }
+
+  .aparelho {
+    gap: 0.35rem;
+  }
+
+  .redondo {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .sorte {
+    min-height: 2.25rem;
+  }
+
+  footer {
+    gap: 0.4rem;
+  }
+}

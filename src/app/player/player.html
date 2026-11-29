@@ -1,0 +1,98 @@
+<div class="aparelho">
+  <span class="marca" aria-hidden="true">{{ textos.marca }}</span>
+
+  <!-- A tela: depois do primeiro uso, só o vídeo do YouTube mora aqui. Nada vai por cima. -->
+  <div class="tela" data-testid="tela-do-player">
+    @if (estadoDaTela() === 'fachada') {
+      <div class="fachada" aria-hidden="true" (click)="alternar()">
+        <span class="nota">♫</span>
+        <span>{{ textos.fachada }}</span>
+      </div>
+    } @else if (estadoDaTela() === 'abrindo') {
+      <div class="fachada">{{ textos.carregando }}</div>
+    }
+    <div #tela class="video"></div>
+  </div>
+
+  <p class="faixa" data-testid="faixa-atual">
+    <strong>{{ faixa().titulo }}</strong>&ngsp;<span>{{ faixa().artista }}</span>
+  </p>
+
+  <div class="progresso">
+    <span class="tempo" data-testid="tempo-decorrido">{{ tempoDecorrido() }}</span>
+    <div
+      class="barra"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-label]="textos.progresso"
+      [attr.aria-valuenow]="porcentagem()"
+      [attr.aria-valuetext]="tempoDecorrido() + ' / ' + tempoTotal()"
+    >
+      <span [style.width.%]="porcentagem()"></span>
+    </div>
+    <span class="tempo" data-testid="tempo-total">{{ tempoTotal() }}</span>
+  </div>
+
+  <div class="controles">
+    <button
+      type="button"
+      class="botao-lateral"
+      [attr.aria-label]="textos.anterior"
+      [disabled]="nenhumaDisponivel()"
+      (click)="pular(-1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-9-6zM6 6h2.5v12H6z" /></svg>
+    </button>
+    <button
+      type="button"
+      class="redondo"
+      [attr.aria-label]="tocando() ? textos.pausar : textos.tocar"
+      [disabled]="nenhumaDisponivel()"
+      (click)="alternar()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @if (tocando()) {
+          <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+        } @else {
+          <path d="M8 5v14l11-7z" />
+        }
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="botao-lateral"
+      [attr.aria-label]="textos.proxima"
+      [disabled]="nenhumaDisponivel()"
+      (click)="pular(1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 9 6-9 6zM15.5 6H18v12h-2.5z" />
+      </svg>
+    </button>
+  </div>
+
+  <button type="button" class="sorte" [disabled]="nenhumaDisponivel()" (click)="sortear()">
+    {{ textos.aleatorio }}
+  </button>
+
+  <p class="aviso-de-falha" role="status">{{ aviso() }}</p>
+
+  <dhu-playlist
+    [rotulo]="textos.playlist"
+    [rotuloDeIndisponivel]="textos.indisponivel"
+    [faixas]="faixas"
+    [atual]="posicaoNaPlaylist()"
+    [disponiveis]="disponiveis()"
+    (escolher)="tocar($event)"
+  />
+</div>
+
+<footer>
+  <p class="anuncios">{{ textos.avisoDeAnuncios }}</p>
+  @if (spotify) {
+    <a class="adesivo" [href]="spotify" target="_blank" rel="noopener noreferrer">
+      {{ textos.adesivoDoSpotify }}
+    </a>
+  }
+</footer>

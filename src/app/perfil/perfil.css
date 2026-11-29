@@ -23,6 +23,10 @@
   margin-top: 2.5rem;
 }
 
+#player dhu-player {
+  margin-top: 2rem;
+}
+
 /* Assimetria já no celular: os cartões alternam o lado em que respiram. */
 .secao:nth-of-type(odd) dhu-cartao-de-titulo {
   margin-right: 8%;
@@ -67,9 +71,20 @@
     grid-row: 1 / span var(--secoes-na-coluna-principal);
     align-self: start;
     position: sticky;
-    top: 2.5rem;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
     min-height: 0;
-    padding-block: 5rem 0;
+    padding-block: 1.5rem 1rem;
+    /* Só em telas muito baixas a coluna precisa da própria rolagem. */
+    overflow-y: auto;
+  }
+
+  .secao.lateral dhu-player {
+    flex: 0 1 auto;
+    min-height: 0;
+    margin-top: 1rem;
   }
 
   .secao.lateral dhu-cartao-de-titulo {

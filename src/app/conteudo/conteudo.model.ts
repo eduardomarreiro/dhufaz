@@ -41,6 +41,7 @@ export interface Conteudo {
     rodape: string;
   };
   contador: ConteudoDoContador;
+  player: ConteudoDoPlayer;
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
   som: { ligar: string; desligar: string };
   previa: {
@@ -62,6 +63,43 @@ export interface CartoesDeTitulo {
   depoimentos: string;
   recado: string;
   creditos: string;
+}
+
+/** O Player: o MP4 de 2008 em cuja tela passam os clipes das Faixas. */
+export interface ConteudoDoPlayer {
+  /** A Playlist: as Faixas aparecem e tocam nesta ordem. */
+  playlist: Faixa[];
+  /** O endereço da playlist "Dhu Faz" no Spotify. Vazio, o adesivo não aparece. */
+  spotify: string;
+  textos: {
+    /** A marca impressa no corpo do aparelho. */
+    marca: string;
+    /** O que a tela mostra antes do primeiro play. */
+    fachada: string;
+    carregando: string;
+    tocar: string;
+    pausar: string;
+    anterior: string;
+    proxima: string;
+    /** O botão que sorteia uma Faixa. */
+    aleatorio: string;
+    progresso: string;
+    playlist: string;
+    /** A marca ao lado de uma Faixa cujo vídeo não pode ser incorporado. */
+    indisponivel: string;
+    nenhumaDisponivel: string;
+    semYouTube: string;
+    /** O aviso honesto de que o YouTube pode mostrar anúncios. */
+    avisoDeAnuncios: string;
+    adesivoDoSpotify: string;
+  };
+}
+
+export interface Faixa {
+  /** O id do vídeo no YouTube: o que vem depois de `watch?v=`. */
+  video: string;
+  titulo: string;
+  artista: string;
 }
 
 /**

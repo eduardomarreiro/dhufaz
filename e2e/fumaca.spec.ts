@@ -32,6 +32,19 @@ test.describe('Fumaça com o conteúdo real', () => {
     await expect(tituloDoPerfil(page)).toBeVisible();
   });
 
+  test('o Player renderiza a Playlist real, com Meteoro primeiro e sem iframe', async ({
+    page,
+  }) => {
+    await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
+
+    await page.getByRole('button', { name: conteudo.intro.entrar, exact: true }).click();
+
+    const faixas = page.getByRole('list', { name: conteudo.player.textos.playlist });
+    await expect(faixas.getByRole('listitem')).toHaveCount(conteudo.player.playlist.length);
+    await expect(faixas.getByRole('listitem').first()).toHaveText('Meteoro Luan Santana');
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+
   test('a Intro leva ao Contador, que chega à frase final', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));

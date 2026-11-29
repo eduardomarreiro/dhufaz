@@ -31,6 +31,8 @@ npm test                        # Playwright: gera os builds e roda tudo
 - **build real** (`npm run build`, em `dist/dhufaz`): só os testes de fumaça (`e2e/fumaca.spec.ts`,
   projeto `fumaca`), para garantir que o conteúdo real renderiza.
 
+O projeto `comandos` testa o `npm run faixas` contra um oEmbed falso, sem navegador.
+
 O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja `e2e/apoio.ts`.
 
 ## Trocar conteúdo
@@ -39,8 +41,26 @@ Todo texto e valor que o Autor personaliza fica em **`src/app/conteudo/conteudo.
 definido em `conteudo.model.ts`. Os componentes leem o conteúdo pelo token `CONTEUDO`, nunca
 direto do arquivo.
 
+Os dois arquivos de conteúdo só podem ter importações de tipo (`import type`): o `npm run faixas`
+os lê direto no Node.
+
 O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplacements` em
 `angular.json`). Ao adicionar um campo ao modelo, preencha os dois arquivos.
+
+## Player e Playlist
+
+Cada Faixa é uma linha em `player.playlist`, no conteúdo: o id do vídeo no YouTube (o que vem
+depois de `watch?v=`), o título e o artista, na ordem em que tocam. O adesivo do Spotify aparece
+quando `player.spotify` recebe o endereço da playlist.
+
+Depois de trocar uma Faixa, e de novo antes do aniversário, rode:
+
+```sh
+npm run faixas     # pergunta ao YouTube se cada vídeo pode ser incorporado
+```
+
+Algumas gravadoras só bloqueiam na hora de tocar (erros 101/150). O Player pula essas Faixas
+sozinho, mas vale ouvir a Playlist inteira no Player antes de publicar.
 
 ## Convite e Supabase
 
@@ -75,6 +95,8 @@ Para esconder um Depoimento, desmarque `visivel` na tabela `depoimentos`, no pai
   visual, não é segurança.
 - **Sons** (`src/app/som/`): os efeitos são sintetizados com Web Audio (partituras em `efeitos.ts`),
   sem arquivos de áudio. O toque na Intro libera o áudio, e a escolha de desligar fica no aparelho.
+- **Player** (`src/app/player/`): todo o contato com o YouTube passa por `youtube.ts`, o adaptador
+  da IFrame API (ver `docs/adr/0001`). Nos testes, `e2e/youtube-simulado.ts` faz o papel dele.
 - **Contador** (`src/app/contador/`): `maquina.ts` decide a fase, `animacao.ts` só desenha (GSAP).
   Os tempos e as curvas ficam em `contador.tempos`, no conteúdo.
 

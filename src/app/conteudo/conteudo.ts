@@ -1,4 +1,4 @@
-import { Conteudo } from './conteudo.model';
+import type { Conteudo } from './conteudo.model';
 
 /** Conteúdo real do site. Os testes usam `conteudo.exemplo.ts` no lugar deste. */
 export const conteudo: Conteudo = {
@@ -103,6 +103,45 @@ export const conteudo: Conteudo = {
       quaseEscalonamentoFracao: 0.05,
       retornoCorDuracao: 0.5,
       corEase: 'power1.out',
+    },
+  },
+  player: {
+    // Uma linha por Faixa, na ordem em que tocam. Confira com `npm run faixas`.
+    playlist: [
+      { video: 'MKY9bmNrSP0', titulo: 'Meteoro', artista: 'Luan Santana' },
+      { video: 'CG1s-5ZsZQk', titulo: 'Você Não Sabe o Que É Amor', artista: 'Luan Santana' },
+      { video: 'CHVhwcOg6y8', titulo: 'One Time', artista: 'Justin Bieber' },
+      { video: 'kffacxfA7G4', titulo: 'Baby', artista: 'Justin Bieber' },
+      { video: 'ZB4RFVAlNFw', titulo: 'Rebelde', artista: 'RBD' },
+      { video: 'RoayB0pLRC0', titulo: 'Sálvame', artista: 'RBD' },
+      { video: 'Wh2AEwOtFHA', titulo: 'Suddenly I See', artista: 'KT Tunstall' },
+      { video: 'RvnkAtWcKYg', titulo: 'Decode', artista: 'Paramore' },
+      { video: 'Xsp3_a-PMTw', titulo: 'Supermassive Black Hole', artista: 'Muse' },
+      { video: 'Bg59q4puhmg', titulo: 'Girlfriend', artista: 'Avril Lavigne' },
+      { video: 'M11SvDtPBhA', titulo: 'Party in the U.S.A.', artista: 'Miley Cyrus' },
+      { video: '8xg3vE8Ie_E', titulo: 'Love Story', artista: 'Taylor Swift' },
+      { video: 'oyikMlvYTC8', titulo: 'Ragatanga', artista: 'Rouge' },
+      { video: '1pGh-wLu1pA', titulo: 'Levo Comigo', artista: 'Restart' },
+      { video: 'NSq30B-kuMc', titulo: 'Razões e Emoções', artista: 'NX Zero' },
+    ],
+    // Cole aqui o endereço da playlist "Dhu Faz" para o adesivo aparecer.
+    spotify: '',
+    textos: {
+      marca: 'MP4',
+      fachada: 'aperte o play',
+      carregando: 'carregando…',
+      tocar: 'Tocar',
+      pausar: 'Pausar',
+      anterior: 'Faixa anterior',
+      proxima: 'Próxima Faixa',
+      aleatorio: 'Que a sorte esteja sempre a seu favor',
+      progresso: 'Progresso da Faixa',
+      playlist: 'Playlist',
+      indisponivel: 'indisponível',
+      nenhumaDisponivel: 'Nenhuma Faixa pode tocar aqui agora.',
+      semYouTube: 'O YouTube não respondeu. Confira a internet e aperte o play de novo.',
+      avisoDeAnuncios: 'Os clipes vêm do YouTube, que pode mostrar anúncios.',
+      adesivoDoSpotify: 'ouvir a playlist “Dhu Faz” no Spotify',
     },
   },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },

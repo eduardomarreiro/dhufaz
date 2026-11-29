@@ -5,9 +5,11 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * - `iphone` e `desktop` rodam sobre o build de teste (conteúdo de exemplo).
  * - `fumaca` roda só os testes de fumaça sobre o build real (conteúdo real).
+ * - `comandos` roda os comandos do Autor, sem navegador.
  */
 const PORTA_TESTE = 4310;
 const PORTA_REAL = 4311;
+const COMANDOS = /verificar-faixas\.spec\.ts/;
 const IPHONE_16_PRO_MAX = {
   ...devices['iPhone 16 Pro Max'],
   viewport: { width: 440, height: 956 },
@@ -23,9 +25,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
+    { name: 'comandos', testMatch: COMANDOS },
     {
       name: 'iphone',
-      testIgnore: /fumaca\.spec\.ts/,
+      testIgnore: [/fumaca\.spec\.ts/, COMANDOS],
       use: {
         ...IPHONE_16_PRO_MAX,
         baseURL: `http://localhost:${PORTA_TESTE}`,
@@ -33,7 +36,7 @@ export default defineConfig({
     },
     {
       name: 'desktop',
-      testIgnore: /fumaca\.spec\.ts/,
+      testIgnore: [/fumaca\.spec\.ts/, COMANDOS],
       use: {
         ...devices['Desktop Safari'],
         baseURL: `http://localhost:${PORTA_TESTE}`,
