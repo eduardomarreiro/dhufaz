@@ -1,18 +1,21 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { Contador } from '../contador/contador';
 import { CONTEUDO } from '../conteudo/conteudo.token';
+import { Intro } from '../intro/intro';
+import { BotaoDeSom } from '../som/botao-de-som';
 import { CartaoDeTitulo } from './cartao-de-titulo';
 import { Ceu } from './ceu';
 import { SECOES } from './secoes';
 
 /**
- * O Perfil da Dhu: o Céu ao fundo e as seções na ordem combinada, cada uma aberta
- * pelo seu cartão de título. Por enquanto as seções ainda estão vazias.
+ * O Perfil da Dhu: o Céu ao fundo, a Intro como porta de entrada e depois as seções
+ * na ordem combinada, cada uma aberta pelo seu cartão de título.
  */
 @Component({
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CartaoDeTitulo, Ceu],
+  imports: [BotaoDeSom, CartaoDeTitulo, Ceu, Contador, Intro],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
   host: {
@@ -27,7 +30,15 @@ export class Perfil {
   protected readonly secoes = SECOES;
   protected readonly secoesNaColunaPrincipal = SECOES.filter((secao) => !secao.lateral).length;
 
+  /** A Intro aparece a cada visita: é o toque nela que libera os sons. */
+  protected readonly entrou = signal(false);
+
   constructor() {
     inject(Title).setTitle(this.tituloDaPagina);
+  }
+
+  protected entrar(): void {
+    this.entrou.set(true);
+    scrollTo(0, 0);
   }
 }

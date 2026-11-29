@@ -28,6 +28,21 @@ export interface Conteudo {
     /** O cartão de título, no estilo "Aquele em que…", que abre cada seção do Perfil. */
     cartoesDeTitulo: CartoesDeTitulo;
   };
+  /** A tela de entrada no estilo das intros em Flash de 2005. */
+  intro: {
+    selo: string;
+    nome: string;
+    carregado: string;
+    /** O botão que leva ao Perfil. */
+    entrar: string;
+    /** A piada: um "pular intro" que dá no mesmo lugar. */
+    pularIntro: string;
+    piada: string;
+    rodape: string;
+  };
+  contador: ConteudoDoContador;
+  /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
+  som: { ligar: string; desligar: string };
   previa: {
     /**
      * Valor do parâmetro `?previa=` que libera o Perfil antes da data.
@@ -47,4 +62,81 @@ export interface CartoesDeTitulo {
   depoimentos: string;
   recado: string;
   creditos: string;
+}
+
+/**
+ * O Contador: "Dhuzinha faz 27" que vira "Dhuzinha faz quase 23". As duas idades
+ * têm dois dígitos e a mesma dezena, porque só o último dígito se mexe.
+ */
+export interface ConteudoDoContador {
+  nome: string;
+  verbo: string;
+  quase: string;
+  /** A idade em que o Giro trava. */
+  idadeDoGiro: number;
+  /** A idade depois da Correção. */
+  idadeCorrigida: number;
+  /** O nome, para leitores de tela, do toque no número que repete a sequência. */
+  repetir: string;
+  tempos: TemposDoContador;
+}
+
+/**
+ * O ritmo da sequência do Contador. Durações e pausas em segundos; os campos com
+ * "Fracao" são frações da duração da troca 7→3. As curvas usam os nomes do GSAP.
+ */
+export interface TemposDoContador {
+  entradaDuracao: number;
+  entradaEase: string;
+  /** Intervalo entre uma palavra e outra, como fração da duração da entrada. */
+  entradaEscalonamentoFracao: number;
+  /** Quanto o número demora a entrar depois da primeira palavra. */
+  entradaNumeroAtraso: number;
+  atrasoGiro: number;
+  giroDuracao: number;
+  /** Voltas completas (0 a 9) antes de travar. */
+  voltas: number;
+  giroEase: string;
+  /** Intensidade do desfoque de movimento do rolo (0 desliga). */
+  giroDesfoque: number;
+  pausaTrava: number;
+  acendeDuracao: number;
+  acendeEase: string;
+  /** Quanto o número cresce no pulo do Acerto (0.07 = 7%). */
+  puloEscala: number;
+  puloDuracao: number;
+  puloEase: string;
+  brilhoDuracao: number;
+  brilhoEase: string;
+  piscadas: number;
+  piscadaDuracao: number;
+  /** Fração de cada piscada em que o número fica aceso antes de apagar. */
+  piscadaAcesaFracao: number;
+  /** Fração de cada piscada gasta ao apagar e ao reacender: pequena, para ser seco. */
+  piscadaCorteFracao: number;
+  pausaTroca: number;
+  trocaDuracao: number;
+  /** O 7 balança para trás. */
+  balancoFracao: number;
+  balancoEase: string;
+  /** O 7 cai. */
+  quedaFracao: number;
+  quedaEase: string;
+  /** Quando o 7 começa a sumir, e quanto leva. */
+  sumicoAtrasoFracao: number;
+  sumicoFracao: number;
+  /** Quando o 3 começa a subir. */
+  subidaAtrasoFracao: number;
+  subidaFracao: number;
+  subidaEase: string;
+  /** Quando o "quase" começa a entrar. */
+  quaseAtrasoFracao: number;
+  quaseDuracao: number;
+  quaseEase: string;
+  /** Duração de cada letra do "quase" e intervalo entre elas, como frações de `quaseDuracao`. */
+  quaseLetraFracao: number;
+  quaseEscalonamentoFracao: number;
+  retornoCorDuracao: number;
+  /** A curva das mudanças de cor e do sumiço do 7. */
+  corEase: string;
 }

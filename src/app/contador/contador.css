@@ -1,0 +1,149 @@
+:host {
+  --tamanho-do-digito: min(34vw, 10.5rem);
+
+  display: block;
+  text-align: center;
+}
+
+.frase {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.linha {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(3rem, 15vw, 4.75rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.palavra {
+  display: inline-block;
+  font-style: italic;
+}
+
+.verbo {
+  font-style: normal;
+}
+
+.numero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.janela-do-quase {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.quase {
+  display: inline-block;
+  padding: 0 0.3em calc(var(--tamanho-do-digito) * 0.1) 0;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: calc(var(--tamanho-do-digito) * 0.42);
+  line-height: 1.15;
+}
+
+.quase span {
+  display: inline-block;
+  visibility: hidden;
+}
+
+.lcd {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  font-family: var(--fonte-lcd);
+  font-size: var(--tamanho-do-digito);
+  line-height: 1.1;
+}
+
+.digito {
+  position: relative;
+  display: inline-block;
+  height: 1.1em;
+}
+
+/* O "8" apagado atrás de cada dígito, como num LCD de verdade. */
+.digito::before {
+  content: '8';
+  color: var(--fantasma, var(--lcd-apagado));
+}
+
+.aceso,
+.janela {
+  position: absolute;
+  inset: 0;
+}
+
+.aceso {
+  color: var(--lcd-aceso);
+  text-shadow:
+    0 0 0.03em var(--lcd-halo),
+    0 0 0.14em var(--lcd-halo),
+    0 0 0.45em var(--lcd-halo-externo);
+}
+
+/* O rolo e o 3 ficam recortados no dígito; o 7 solto fica fora, para cair pela tela. */
+.janela {
+  overflow: hidden;
+}
+
+.travada,
+.corrigida {
+  visibility: hidden;
+}
+
+.travada {
+  transform-origin: 20% 90%;
+}
+
+.rolo {
+  display: flex;
+  flex-direction: column;
+  color: var(--lcd-aceso);
+  will-change: transform;
+}
+
+.rolo span {
+  display: block;
+  height: 1.1em;
+}
+
+.rolo span::before {
+  content: attr(data-digito);
+}
+
+.brilho {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 2.4em;
+  height: 2.4em;
+  margin: -1.2em 0 0 -1.2em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--acerto) 38%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { lembrado, lembrar } from '../aparelho/armazenamento';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 
 /** Nome do parâmetro de URL que carrega o segredo da prévia. */
@@ -24,25 +25,9 @@ export class Previa {
   verificar(segredoRecebido: string | null): void {
     if (segredoRecebido === this.segredo) {
       this.liberadaAqui.set(true);
-      gravarNoAparelho();
+      lembrar(CHAVE_NO_APARELHO, 'sim');
       return;
     }
-    this.liberadaAqui.set(lerDoAparelho());
-  }
-}
-
-function gravarNoAparelho(): void {
-  try {
-    localStorage.setItem(CHAVE_NO_APARELHO, 'sim');
-  } catch {
-    // Sem armazenamento (modo privado antigo, cota cheia): vale só nesta visita.
-  }
-}
-
-function lerDoAparelho(): boolean {
-  try {
-    return localStorage.getItem(CHAVE_NO_APARELHO) === 'sim';
-  } catch {
-    return false;
+    this.liberadaAqui.set(lembrado(CHAVE_NO_APARELHO) === 'sim');
   }
 }

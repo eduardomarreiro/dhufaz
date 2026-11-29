@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { conteudo } from '../src/app/conteudo/conteudo';
-import { abrirEm, emBrasilia, tituloDoPerfil } from './apoio';
+import { abrirEm, emBrasilia, esperarFrase, tituloDoPerfil } from './apoio';
 
 /** Roda sobre o build real, para garantir que o conteúdo real renderiza. */
 test.describe('Fumaça com o conteúdo real', () => {
@@ -30,5 +30,14 @@ test.describe('Fumaça com o conteúdo real', () => {
     await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
 
     await expect(tituloDoPerfil(page)).toBeVisible();
+  });
+
+  test('a Intro leva ao Contador, que chega à frase final', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
+
+    await page.getByRole('button', { name: conteudo.intro.entrar, exact: true }).click();
+
+    await esperarFrase(page, 'Dhuzinhafazquase23');
   });
 });

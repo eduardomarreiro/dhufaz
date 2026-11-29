@@ -1,0 +1,35 @@
+<p class="so-para-leitores">{{ fraseFinal }}</p>
+<div class="frase" data-testid="frase-do-contador">
+  <p class="linha" aria-hidden="true">
+    <span class="palavra">{{ textos.nome }}</span>&ngsp;
+    <span class="palavra verbo">{{ textos.verbo }}</span>
+  </p>
+  <button type="button" class="numero" [attr.aria-label]="textos.repetir" (click)="tocarNoNumero()">
+    <span class="janela-do-quase">
+      <span class="quase">
+        @for (letra of letrasDoQuase; track $index) {
+          <span>{{ letra }}</span>
+        }
+      </span>
+    </span>
+    <span class="lcd">
+      <span class="brilho"></span>
+      <span class="digito">
+        <span class="aceso dezena" data-testid="dezena-do-contador">{{ dezena }}</span>
+      </span>
+      <span class="digito">
+        <span class="janela janela-do-rolo">
+          <span class="rolo">
+            @for (digito of digitos; track $index) {
+              <span [attr.data-digito]="digito"></span>
+            }
+          </span>
+        </span>
+        <span class="aceso travada">{{ digitoDoGiro }}</span>
+        <span class="janela"
+          ><span class="aceso corrigida">{{ digitoCorrigido }}</span></span
+        >
+      </span>
+    </span>
+  </button>
+</div>

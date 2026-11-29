@@ -8,9 +8,11 @@ export interface Secao {
   lateral?: boolean;
 }
 
-/** As seções do Perfil, na ordem em que a Dhu as encontra rolando a página. */
+/**
+ * As seções do Perfil, na ordem em que a Dhu as encontra rolando a página. A Intro
+ * não está aqui: ela é a tela de entrada, vista antes delas.
+ */
 export const SECOES: readonly Secao[] = [
-  { id: 'intro', cartao: 'intro' },
   { id: 'contador', cartao: 'contador' },
   { id: 'quem-sou-eu', cartao: 'quemSouEu' },
   { id: 'mural', cartao: 'mural' },

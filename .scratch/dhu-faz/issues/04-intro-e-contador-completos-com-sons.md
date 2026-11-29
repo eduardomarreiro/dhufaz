@@ -6,7 +6,7 @@ Ver spec: Implementation Decisions "Contador" (inclui a decisão validada em pro
 
 **Blocked by:** 03 (Casca do Perfil: sistema visual, Céu e cartões de título)
 
-**Status:** ready-for-agent
+**Status:** done
 
 Tempos padrão validados no protótipo (devem morar no conteúdo, ajustáveis):
 
@@ -18,12 +18,12 @@ trocaDuracao 0.9 (7 balança 14%, cai 75% com power2.in; 3 sobe a partir de 42%,
 quaseAtraso 0.45 (fração da troca) · quaseDuracao 0.6 · quaseEase power3.out · retornoCorDuracao 0.5
 ```
 
-- [ ] Intro com um único toque para entrar; o toque destrava o áudio (Web Audio) e inicia o Contador
-- [ ] Contador implementado como máquina de estados explícita (Giro → Trava em 27 → Acerto → Correção → Final), separada da camada de animação (GSAP)
-- [ ] Correção "A · Gravidade" como no protótipo; o 2 volta à cor normal enquanto o 3 sobe
-- [ ] Tocar no número no estado Final repete a sequência inteira (a Teimosia fica para o ticket 10, mas a máquina de estados já conta as repetições)
-- [ ] `prefers-reduced-motion`: Contador mostra direto o estado Final
-- [ ] Texto acessível sempre "Dhuzinha faz quase 23"
-- [ ] Efeitos sonoros originais (clique, abertura da Intro, Acerto); botão de som com preferência salva no aparelho
-- [ ] Todos os tempos e curvas vêm do conteúdo
-- [ ] Testes de ponta a ponta com relógio controlado: Intro leva ao Contador; ao fim da sequência a frase é "Dhuzinha faz quase 23"; toque repete; com reduzir movimento o estado final aparece de imediato; preferência de som persiste após recarregar
+- [x] Intro com um único toque para entrar; o toque destrava o áudio (Web Audio) e inicia o Contador
+- [x] Contador implementado como máquina de estados explícita (Giro → Trava em 27 → Acerto → Correção → Final), separada da camada de animação (GSAP)
+- [x] Correção "A · Gravidade" como no protótipo; o 2 volta à cor normal enquanto o 3 sobe
+- [x] Tocar no número no estado Final repete a sequência inteira (a Teimosia fica para o ticket 10, mas a máquina de estados já conta as repetições)
+- [x] `prefers-reduced-motion`: Contador mostra direto o estado Final
+- [x] Texto acessível sempre "Dhuzinha faz quase 23"
+- [x] Efeitos sonoros originais (clique, abertura da Intro, Acerto); botão de som com preferência salva no aparelho
+- [x] Todos os tempos e curvas vêm do conteúdo
+- [x] Testes de ponta a ponta com relógio controlado: Intro leva ao Contador; ao fim da sequência a frase é "Dhuzinha faz quase 23"; toque repete; com reduzir movimento o estado final aparece de imediato; preferência de som persiste após recarregar

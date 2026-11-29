@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.intro {
+  --tamanho-do-titulo: clamp(1.75rem, 8vw, 2.75rem);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 100svh;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: calc(env(safe-area-inset-top) + 1.5rem) max(1.25rem, env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + 4.5rem) max(1.25rem, env(safe-area-inset-left));
+}
+
+/* O "palco" do Flash: moldura cromada e linhas de varredura. */
+.palco {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  background:
+    repeating-linear-gradient(rgb(255 255 255 / 0.04) 0 1px, transparent 1px 4px) padding-box,
+    linear-gradient(var(--noite-1), var(--noite-0)) padding-box,
+    var(--cromado) border-box;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
+  text-align: center;
+}
+
+p {
+  margin: 0;
+}
+
+.selo,
+.miudo {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.nome {
+  padding-inline: 0.15em;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: clamp(4rem, 22vw, 7rem);
+  line-height: 1;
+  background: var(--holografico);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.carregador {
+  width: min(100%, 14rem);
+  height: 0.6rem;
+  padding: 2px;
+  border: 1px solid var(--cromo-escuro);
+  border-radius: 999px;
+}
+
+.barra {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--holografico);
+  transform-origin: left;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.entrar {
+  min-width: 12rem;
+  min-height: 3.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cromado);
+  box-shadow: 0 0 1.5rem rgb(196 168 255 / 0.45);
+  color: var(--noite-0);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pular {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.pular button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barra {
+    animation: carregar 1.4s steps(14) both;
+  }
+
+  /* O brilho pulsa, mas o botão não se mexe: dá para tocar de primeira. */
+  .entrar {
+    animation: pulsar 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes carregar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pulsar {
+  to {
+    box-shadow: 0 0 2.75rem rgb(215 184 255 / 0.85);
+  }
+}

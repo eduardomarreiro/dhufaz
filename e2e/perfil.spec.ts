@@ -1,5 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
-import { abrirEm, emBrasilia, tituloDoPerfil } from './apoio';
+import { abrirEm, emBrasilia, entrarPelaIntro, tituloDoPerfil } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 
@@ -9,6 +9,11 @@ test.describe('Perfil', () => {
 
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'Aquele em que a Intro de exemplo começa',
+    ]);
+
+    await entrarPelaIntro(page);
+
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'Aquele em que o Contador de exemplo gira',
       'Aquele em que o Quem sou eu de exemplo aparece',
       'Aquele em que o Mural de exemplo é colado',
@@ -29,7 +34,9 @@ test.describe('Perfil', () => {
   test('a página não rola para os lados, do topo ao fim', async ({ page }) => {
     await abrirEm(page, NO_DIA);
     await expect(tituloDoPerfil(page)).toBeAttached();
+    expect(await larguraQueSobra(page)).toBe(0);
 
+    await entrarPelaIntro(page);
     expect(await larguraQueSobra(page)).toBe(0);
 
     await page
@@ -59,16 +66,17 @@ test.describe('Perfil', () => {
   }) => {
     test.skip(isMobile, 'só no desktop');
     await abrirEm(page, NO_DIA);
+    await entrarPelaIntro(page);
 
     const player = await page
       .getByRole('region', { name: 'Aquele em que o Player de exemplo toca' })
       .boundingBox();
-    const intro = await page
-      .getByRole('region', { name: 'Aquele em que a Intro de exemplo começa' })
+    const contador = await page
+      .getByRole('region', { name: 'Aquele em que o Contador de exemplo gira' })
       .boundingBox();
 
-    expect(player!.x).toBeGreaterThanOrEqual(intro!.x + intro!.width);
-    expect(player!.y).toBeLessThan(intro!.y + intro!.height);
+    expect(player!.x).toBeGreaterThanOrEqual(contador!.x + contador!.width);
+    expect(player!.y).toBeLessThan(contador!.y + contador!.height);
   });
 
   test('no celular, as seções ficam numa coluna só, o Player entre o Mural e os Depoimentos', async ({
@@ -77,6 +85,7 @@ test.describe('Perfil', () => {
   }) => {
     test.skip(!isMobile, 'só no celular');
     await abrirEm(page, NO_DIA);
+    await entrarPelaIntro(page);
 
     const mural = await page
       .getByRole('region', { name: 'Aquele em que o Mural de exemplo é colado' })

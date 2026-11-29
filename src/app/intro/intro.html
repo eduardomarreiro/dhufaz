@@ -1,0 +1,17 @@
+<section class="intro" id="intro" aria-labelledby="intro-titulo">
+  <dhu-cartao-de-titulo [texto]="cartao()" idDoTitulo="intro-titulo" [numero]="1" />
+
+  <div class="palco">
+    <p class="selo">{{ textos.selo }}</p>
+    <p class="nome">{{ textos.nome }}</p>
+    <div class="carregador" aria-hidden="true"><span class="barra"></span></div>
+    <p class="miudo">{{ textos.carregado }}</p>
+    <button type="button" class="entrar" (click)="tocarParaEntrar()">{{ textos.entrar }}</button>
+  </div>
+
+  <div class="pular">
+    <button type="button" (click)="tocarParaEntrar()">{{ textos.pularIntro }}</button>
+    <span>{{ textos.piada }}</span>
+  </div>
+  <p class="miudo">{{ textos.rodape }}</p>
+</section>

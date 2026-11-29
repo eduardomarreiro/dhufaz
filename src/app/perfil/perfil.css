@@ -14,6 +14,15 @@
   scroll-margin-top: env(safe-area-inset-top);
 }
 
+/* O brilho do Acerto e o 7 que cai não podem criar rolagem para os lados. */
+#contador {
+  overflow-x: clip;
+}
+
+#contador dhu-contador {
+  margin-top: 2.5rem;
+}
+
 /* Assimetria já no celular: os cartões alternam o lado em que respiram. */
 .secao:nth-of-type(odd) dhu-cartao-de-titulo {
   margin-right: 8%;

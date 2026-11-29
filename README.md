@@ -73,6 +73,10 @@ Para esconder um Depoimento, desmarque `visivel` na tabela `depoimentos`, no pai
   (UTC−3) e o instante de abertura do Perfil.
 - **Prévia** (`src/app/previa/previa.ts`): o parâmetro secreto lembrado no aparelho. É só uma trava
   visual, não é segurança.
+- **Sons** (`src/app/som/`): os efeitos são sintetizados com Web Audio (partituras em `efeitos.ts`),
+  sem arquivos de áudio. O toque na Intro libera o áudio, e a escolha de desligar fica no aparelho.
+- **Contador** (`src/app/contador/`): `maquina.ts` decide a fase, `animacao.ts` só desenha (GSAP).
+  Os tempos e as curvas ficam em `contador.tempos`, no conteúdo.
 
 ## Publicação
 

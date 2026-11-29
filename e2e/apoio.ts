@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { conteudo as conteudoDeExemplo } from '../src/app/conteudo/conteudo.exemplo';
 import { FUSO_DO_SITE } from '../src/app/relogio/calendario';
 
@@ -19,3 +19,30 @@ export function tituloDoPerfil(page: Page): Locator {
 }
 
 export const SEGREDO_DE_EXEMPLO = conteudoDeExemplo.previa.segredo;
+
+/** Quanto o relógio anda entre abrir a página e parar, para o Angular terminar de renderizar. */
+const FOLGA_DE_ABERTURA_MS = 2000;
+
+/** Como `abrirEm`, mas o relógio fica parado: o tempo só anda com `passar`. */
+export async function abrirParado(page: Page, instante: Date, caminho = '/'): Promise<void> {
+  await page.clock.install({ time: new Date(instante.getTime() - FOLGA_DE_ABERTURA_MS) });
+  await page.goto(caminho);
+  await page.clock.pauseAt(instante);
+}
+
+/** Faz o relógio parado andar, rodando quadro a quadro as animações do caminho. */
+export async function passar(page: Page, milissegundos: number): Promise<void> {
+  await page.clock.runFor(milissegundos);
+}
+
+/** O único toque da Intro. Funciona com o relógio parado ou andando. */
+export async function entrarPelaIntro(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'entrar de exemplo' }).click();
+  await page.clock.runFor(100);
+}
+
+/** Espera a frase que está à vista no Contador (sem espaços, como o olho a lê). */
+export async function esperarFrase(page: Page, frase: string): Promise<void> {
+  const contador = page.getByTestId('frase-do-contador');
+  await expect.poll(async () => (await contador.innerText()).replace(/\s/g, '')).toBe(frase);
+}

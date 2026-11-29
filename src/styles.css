@@ -74,9 +74,14 @@
 
   /* Cores reservadas: o verde só num Acerto, o rosa só na Quarta. */
   --acerto: #c6ff3a;
+  /* Os segmentos apagados do LCD enquanto o Acerto está aceso. */
+  --acerto-apagado: rgba(198, 255, 58, 0.11);
+  --acerto-halo: rgba(198, 255, 58, 0.45);
   --quarta: #ff4fa8;
 
   --lcd-aceso: #efe6ff;
+  --lcd-halo: rgba(180, 140, 255, 0.4);
+  --lcd-halo-externo: rgba(180, 140, 255, 0);
   --lcd-apagado: rgb(196 168 255 / 0.075);
   --texto: #efe6ff;
   --texto-suave: rgb(239 230 255 / 0.62);
