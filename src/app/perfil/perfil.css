@@ -27,6 +27,12 @@
   margin-top: 2.5rem;
 }
 
+/* As Regras ficam logo depois da piada do Contador, avisando que há Easter eggs. */
+#contador dhu-regras {
+  max-width: 34rem;
+  margin: 3rem auto 0;
+}
+
 #quem-sou-eu dhu-quem-sou-eu,
 #mural dhu-mural,
 #depoimentos dhu-agenda,

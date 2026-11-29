@@ -1,3 +1,5 @@
+import type { EasterEgg } from '../easter-eggs/easter-eggs';
+
 /**
  * Tudo o que o Autor personaliza no site. Os componentes nunca têm texto pessoal
  * escrito neles: leem daqui, via o token `CONTEUDO`.
@@ -58,6 +60,7 @@ export interface Conteudo {
     /** O nome escrito ao lado das pegadas, na seção onde a Dhu está. */
     pegadas: string;
   };
+  easterEggs: ConteudoDosEasterEggs;
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
   som: { ligar: string; desligar: string };
   previa: {
@@ -66,6 +69,31 @@ export interface Conteudo {
      * Não é segurança: só evita que a Dhu veja a surpresa por acaso.
      */
     segredo: string;
+  };
+}
+
+/** Os Easter eggs: o placar, o cartão de Regras e os limiares de cada um. */
+export interface ConteudoDosEasterEggs {
+  /** Antes do placar: "segredos encontrados" (o site completa com o placar, ": X/7"). */
+  placar: string;
+  /** O anúncio verde do Acerto quando a Dhu encontra um Easter egg. */
+  encontrado: string;
+  /** O cartão de Regras, no tom de Meninas Malvadas. */
+  regras: {
+    titulo: string;
+    /** Antes do número de cada regra: "Regra nº". */
+    regra: string;
+    /** Uma dica por Easter egg. A ordem das regras fica em `easter-eggs/easter-eggs.ts`. */
+    dicas: Record<EasterEgg, string>;
+  };
+  /** O Contador que se cansa de repetir. */
+  teimosia: {
+    /** Quantas repetições normais antes de o Contador se cansar (a spec sugere 2). */
+    repeticoes: number;
+    /** O que ele admite: "tá bom, 27… mas fica entre nós". */
+    frase: string;
+    /** Por quantos segundos a frase fica antes de ele voltar ao "quase 23". */
+    duracao: number;
   };
 }
 

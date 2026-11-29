@@ -222,6 +222,24 @@ export const conteudo: Conteudo = {
     titulo: 'Mapa de exemplo',
     pegadas: 'Dhulyanne de exemplo',
   },
+  easterEggs: {
+    placar: 'segredos de exemplo encontrados',
+    encontrado: 'Segredo de exemplo encontrado!',
+    regras: {
+      titulo: 'Regras de exemplo',
+      regra: 'Regra de exemplo nº',
+      dicas: {
+        teimosia: 'dica de exemplo da Teimosia',
+        quartaRosa: 'dica de exemplo da Quarta rosa',
+        lumos: 'dica de exemplo do Lumos',
+        meteoro: 'dica de exemplo do Meteoro',
+        porQueRoxo: 'dica de exemplo do roxo',
+        muitasHorasDepois: 'dica de exemplo de Muitas horas depois',
+        ohana: 'dica de exemplo do Ohana',
+      },
+    },
+    teimosia: { repeticoes: 2, frase: 'tá bom, 27… confissão de exemplo', duracao: 3.5 },
+  },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },
   previa: {
     segredo: 'segredo-de-exemplo',

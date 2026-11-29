@@ -282,6 +282,24 @@ export const conteudo: Conteudo = {
     titulo: 'O Mapa do Maroto',
     pegadas: 'Dhulyanne',
   },
+  easterEggs: {
+    placar: 'segredos encontrados',
+    encontrado: 'Segredo encontrado!',
+    regras: {
+      titulo: 'As Regras',
+      regra: 'Regra nº',
+      dicas: {
+        teimosia: 'pedir uma vez é charme. Pedir três vezes é teimosia, e teimosia funciona.',
+        quartaRosa: 'às quartas, a gente usa rosa.',
+        lumos: 'às vezes vale segurar o dedo no céu.',
+        meteoro: 'se alguma coisa cruzar o céu, toque antes que ela vá embora.',
+        porQueRoxo: 'toda cor favorita tem um porquê. Pergunte ao roxo.',
+        muitasHorasDepois: 'sair do site também faz parte. Volte depois de um tempo.',
+        ohana: 'leia a agenda com atenção: a família sempre deixa um recado.',
+      },
+    },
+    teimosia: { repeticoes: 2, frase: 'tá bom, 27… mas fica entre nós', duracao: 3.5 },
+  },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },
   previa: {
     segredo: 'hrQ0l5Swsk9K',

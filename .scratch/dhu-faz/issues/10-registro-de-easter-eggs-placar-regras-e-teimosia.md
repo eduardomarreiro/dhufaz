@@ -6,11 +6,11 @@ Ver spec: Implementation Decisions "Easter eggs" e "Contador" (regra da Teimosia
 
 **Blocked by:** 04 (Intro e Contador completos, com sons)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Registro central de Easter eggs (7 identificadores conhecidos), persistido no armazenamento local, expondo placar e disparando Acerto (verde + som)
-- [ ] Placar "segredos encontrados: X/7" discreto e consistente com a identidade
-- [ ] Cartão de Regras com uma dica por Easter egg, textos no conteúdo
-- [ ] Teimosia: 2 repetições normais (valor no conteúdo), no 3º toque admite e volta ao Final; contagem zera após a Teimosia ou ao recarregar
-- [ ] Encontrar o mesmo Easter egg de novo não soma de novo
-- [ ] Testes de ponta a ponta: Teimosia no 3º toque, placar 1/7, placar persiste após recarregar, repetir a Teimosia não soma
+- [x] Registro central de Easter eggs (7 identificadores conhecidos), persistido no armazenamento local, expondo placar e disparando Acerto (verde + som)
+- [x] Placar "segredos encontrados: X/7" discreto e consistente com a identidade
+- [x] Cartão de Regras com uma dica por Easter egg, textos no conteúdo
+- [x] Teimosia: 2 repetições normais (valor no conteúdo), no 3º toque admite e volta ao Final; contagem zera após a Teimosia ou ao recarregar
+- [x] Encontrar o mesmo Easter egg de novo não soma de novo
+- [x] Testes de ponta a ponta: Teimosia no 3º toque, placar 1/7, placar persiste após recarregar, repetir a Teimosia não soma

@@ -4,6 +4,8 @@ import { Agenda } from '../agenda/agenda';
 import { Contador } from '../contador/contador';
 import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
+import { AnuncioDoAcerto } from '../easter-eggs/anuncio-do-acerto';
+import { Regras } from '../easter-eggs/regras';
 import { Intro } from '../intro/intro';
 import { LugarDoMapa, Mapa } from '../mapa/mapa';
 import { Mural } from '../mural/mural';
@@ -24,6 +26,7 @@ import { SECOES } from './secoes';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     Agenda,
+    AnuncioDoAcerto,
     BotaoDeSom,
     CartaoDeTitulo,
     Ceu,
@@ -35,6 +38,7 @@ import { SECOES } from './secoes';
     Player,
     QuemSouEu,
     Recado,
+    Regras,
   ],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',

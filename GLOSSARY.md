@@ -56,6 +56,12 @@ Qualquer momento em que algo "dá certo" para a Dhu: o 27 travado, um Easter egg
 Uma surpresa escondida que a Dhu descobre ao interagir; cada uma existe por um motivo.
 _Avoid_: segredo, surpresa
 
+**Placar**:
+A contagem discreta "segredos encontrados: X/7" no cartão de Regras; cada Easter egg só conta uma vez, e a contagem fica salva no aparelho.
+
+**Teimosia**:
+O Easter egg do Contador: depois de duas repetições, o terceiro toque no número faz o Contador se cansar, admitir "tá bom, 27… mas fica entre nós" e voltar ao "quase 23".
+
 ## Conteúdo
 
 **Referência**:
