@@ -121,6 +121,28 @@ test.describe('Mapa', () => {
     await expect(gatilho(page)).toBeFocused();
   });
 
+  test('"Juro solenemente…" some enquanto a tela do Player passa por baixo dele', async ({
+    page,
+  }) => {
+    const tela = page.getByTestId('tela-do-player');
+
+    // O pior caso: a tela do Player encostada no pé da tela do aparelho, atrás do gatilho.
+    await tela.evaluate((no) => no.scrollIntoView({ block: 'end' }));
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    await expect.poll(() => seCruzam(page)).toBe(false);
+
+    // Rolando aos poucos, o gatilho nunca fica visível por cima da tela.
+    for (let passo = 0; passo < 12; passo++) {
+      await page.evaluate(() => scrollBy(0, -60));
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      expect(await seCruzam(page)).toBe(false);
+    }
+
+    // Longe do Player, ele volta.
+    await rolarAte(page, 'recado');
+    await expect(gatilho(page)).toBeVisible();
+  });
+
   test('os alvos de toque do Mapa têm pelo menos 44 px', async ({ page }) => {
     const gatilhoCaixa = (await gatilho(page).boundingBox())!;
     expect(gatilhoCaixa.height).toBeGreaterThanOrEqual(44);
@@ -164,6 +186,17 @@ async function rolarAte(page: Page, id: string): Promise<void> {
   await page.evaluate((id) => document.getElementById(id)!.scrollIntoView(), id);
   // O acompanhamento da rolagem roda no quadro seguinte.
   await page.evaluate(() => new Promise(requestAnimationFrame));
+}
+
+/** Se o gatilho está visível e cruza a tela do Player. */
+async function seCruzam(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const gatilho = document.querySelector('.gatilho')!;
+    if (getComputedStyle(gatilho).visibility === 'hidden') return false;
+    const a = gatilho.getBoundingClientRect();
+    const b = document.querySelector('[data-testid="tela-do-player"]')!.getBoundingClientRect();
+    return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  });
 }
 
 async function animacoesNoMapa(page: Page): Promise<number> {

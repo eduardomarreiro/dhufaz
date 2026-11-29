@@ -65,6 +65,8 @@ O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplace
   `fechar`, "Malfeito feito"), o `titulo` lido por leitores de tela e o nome das `pegadas`.
 - Os lugares do Mapa saem sozinhos das seções do Perfil (`src/app/perfil/secoes.ts`) e dos seus
   cartões de título: uma seção nova aparece no Mapa sem mexer nele.
+- No celular, "Juro solenemente…" some enquanto a tela do Player passa por baixo dele, para nada
+  ficar por cima do vídeo (ADR-0001). A tela do Player é marcada com `data-nada-por-cima`.
 
 ## Mural
 

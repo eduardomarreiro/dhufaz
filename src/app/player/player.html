@@ -2,7 +2,7 @@
   <span class="marca" aria-hidden="true">{{ textos.marca }}</span>
 
   <!-- A tela: depois do primeiro uso, só o vídeo do YouTube mora aqui. Nada vai por cima. -->
-  <div class="tela" data-testid="tela-do-player">
+  <div class="tela" data-testid="tela-do-player" data-nada-por-cima>
     @if (estadoDaTela() === 'fachada') {
       <div class="fachada" aria-hidden="true" (click)="alternar()">
         <span class="nota">♫</span>

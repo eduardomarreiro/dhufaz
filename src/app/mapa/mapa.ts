@@ -24,6 +24,12 @@ export interface LugarDoMapa {
 /** A mesma largura em que o Perfil passa a ter duas colunas (ver `perfil.css`). */
 const DESKTOP = '(min-width: 64rem)';
 
+/**
+ * O que nada pode cobrir: a tela do Player, onde mora o vídeo do YouTube (ADR-0001).
+ * Quem fica fixo por cima da página se esconde enquanto cruza uma delas.
+ */
+const NADA_POR_CIMA = '[data-nada-por-cima]';
+
 /** A seção atual é a última cujo topo já passou desta altura da tela (em fração da altura). */
 const LINHA_DE_LEITURA = 0.4;
 
@@ -49,6 +55,8 @@ export class Mapa {
   protected readonly aberto = signal(false);
   /** O id da seção onde a Dhu está, acompanhado pela rolagem. */
   protected readonly atual = signal<string | undefined>(undefined);
+  /** O gatilho cruza a tela do Player e some, para nada ficar por cima do vídeo. */
+  protected readonly sobreOVideo = signal(false);
 
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
   private readonly gatilho = viewChild.required<ElementRef<HTMLButtonElement>>('gatilho');
@@ -59,9 +67,13 @@ export class Mapa {
       let quadro = 0;
       const acompanhar = () => {
         cancelAnimationFrame(quadro);
-        quadro = requestAnimationFrame(() => this.atual.set(this.secaoAtual()));
+        quadro = requestAnimationFrame(acompanharAgora);
       };
-      this.atual.set(this.secaoAtual());
+      const acompanharAgora = () => {
+        this.atual.set(this.secaoAtual());
+        this.sobreOVideo.set(this.gatilhoSobreOVideo());
+      };
+      acompanharAgora();
       addEventListener('scroll', acompanhar, { passive: true });
       addEventListener('resize', acompanhar);
       destroyRef.onDestroy(() => {
@@ -112,6 +124,19 @@ export class Mapa {
     if (!secao) return;
     const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     secao.scrollIntoView({ behavior: reduzir ? 'instant' : 'smooth', block: 'start' });
+  }
+
+  private gatilhoSobreOVideo(): boolean {
+    const gatilho = this.gatilho().nativeElement.getBoundingClientRect();
+    return Array.from(document.querySelectorAll(NADA_POR_CIMA)).some((elemento) => {
+      const tela = elemento.getBoundingClientRect();
+      return (
+        gatilho.left < tela.right &&
+        tela.left < gatilho.right &&
+        gatilho.top < tela.bottom &&
+        tela.top < gatilho.bottom
+      );
+    });
   }
 
   private secaoAtual(): string | undefined {

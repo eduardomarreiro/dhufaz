@@ -2,6 +2,7 @@
   #gatilho
   type="button"
   class="gatilho"
+  [class.escondido]="sobreOVideo()"
   aria-haspopup="dialog"
   [attr.aria-expanded]="aberto()"
   (click)="abrir()"

@@ -30,6 +30,11 @@
   touch-action: manipulation;
 }
 
+/* Enquanto cruza a tela do Player, o gatilho some: nada fica por cima do vídeo (ADR-0001). */
+.gatilho.escondido {
+  visibility: hidden;
+}
+
 /* Celular: o Mapa cobre a tela inteira. */
 .mapa {
   position: fixed;
