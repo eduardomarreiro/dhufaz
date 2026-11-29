@@ -195,6 +195,15 @@ export const conteudo: Conteudo = {
       adesivoDoSpotify: 'Playlist de exemplo no Spotify',
     },
   },
+  depoimentos: {
+    agenda: 'Agenda de exemplo',
+    capa: 'Capa de exemplo',
+    adesivo: 'Adesivo de exemplo do sofá',
+    emBranco: 'Agenda de exemplo em branco.',
+    anterior: 'Página de exemplo anterior',
+    proxima: 'Próxima página de exemplo',
+    fotoDe: 'Foto de exemplo de',
+  },
   recado: {
     paragrafos: ['Primeiro parágrafo de exemplo do Recado.', 'Segundo parágrafo de exemplo.'],
     assinatura: 'Assinatura de exemplo',

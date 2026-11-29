@@ -65,6 +65,10 @@
                 {
                   "replace": "src/app/conteudo/conteudo.ts",
                   "with": "src/app/conteudo/conteudo.exemplo.ts"
+                },
+                {
+                  "replace": "src/app/conteudo/depoimentos-congelados.ts",
+                  "with": "src/app/conteudo/depoimentos-congelados.exemplo.ts"
                 }
               ]
             }

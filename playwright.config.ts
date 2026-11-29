@@ -5,11 +5,11 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * - `iphone` e `desktop` rodam sobre o build de teste (conteúdo de exemplo).
  * - `fumaca` roda só os testes de fumaça sobre o build real (conteúdo real).
- * - `comandos` roda os comandos do Autor, sem navegador.
+ * - `comandos` roda os comandos do Autor (Faixas e Congelamento), sem navegador.
  */
 const PORTA_TESTE = 4310;
 const PORTA_REAL = 4311;
-const COMANDOS = /verificar-faixas\.spec\.ts/;
+const COMANDOS = /(verificar-faixas|congelamento)\.spec\.ts/;
 const IPHONE_16_PRO_MAX = {
   ...devices['iPhone 16 Pro Max'],
   viewport: { width: 440, height: 956 },

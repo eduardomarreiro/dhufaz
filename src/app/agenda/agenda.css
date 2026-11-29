@@ -1,0 +1,240 @@
+:host {
+  display: block;
+}
+
+/*
+ * As folhas correm num trilho: só as que cabem (`--por-vez`) ficam à vista. O recorte é
+ * só para os lados, para a sombra do papel e a fita da 3×4 respirarem em cima e embaixo.
+ * `pan-y`: o dedo na vertical continua rolando a página; na horizontal, folheia.
+ */
+.folhas {
+  --por-vez: 1;
+  overflow-x: clip;
+  padding-block: 1rem 2rem;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.trilho {
+  display: flex;
+  transform: translateX(calc(var(--pagina, 0) * -100% / var(--por-vez)));
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.folha {
+  display: flex;
+  flex: 0 0 calc(100% / var(--por-vez));
+  padding-inline: 0.4rem;
+  transition: opacity 0.4s ease;
+}
+
+.folha[inert] {
+  opacity: 0.35;
+}
+
+/* Uma folha pautada de agenda, com a margem vermelha e os furos da espiral. */
+.papel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 30rem;
+  padding: 1.75rem 1.25rem 2.25rem 2.6rem;
+  border-radius: 0.2rem 0.6rem 0.6rem 0.2rem;
+  background:
+    radial-gradient(circle at 0.85rem 50%, var(--noite-1) 0.3rem, transparent 0.34rem) 0 0 / 100%
+      1.75rem repeat-y,
+    linear-gradient(
+      to right,
+      transparent 1.95rem,
+      rgb(214 66 92 / 0.45) 1.95rem 2.05rem,
+      transparent 2.05rem
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.75rem - 1px),
+      rgb(74 31 140 / 0.14) calc(1.75rem - 1px),
+      rgb(74 31 140 / 0.14) 1.75rem
+    ),
+    #fbf8f1;
+  color: var(--noite-1);
+  box-shadow: 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.7);
+}
+
+/* O texto contorna a 3×4 e segue as pautas. */
+.corpo {
+  flex: 1;
+}
+
+/* A 3×4 colada no canto, torta, presa por um pedaço de fita. */
+.retrato {
+  position: relative;
+  float: right;
+  width: 6.25rem;
+  aspect-ratio: 3 / 4;
+  margin: -0.5rem 0 0.75rem 1rem;
+  padding: 0.3rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 0.8rem rgb(0 0 0 / 0.25);
+  transform: rotate(3deg);
+}
+
+.retrato::after {
+  content: '';
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 3.4rem;
+  height: 1.1rem;
+  background: rgb(255 246 196 / 0.72);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.retrato img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Quem não mandou foto ganha a inicial, desenhada como numa capa de caderno. */
+.inicial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--holografico);
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--crepusculo-roxo);
+}
+
+.texto {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.assinatura {
+  margin: 1.25rem 0 0;
+  text-align: right;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.75rem;
+  color: var(--crepusculo-roxo);
+}
+
+.assinatura::before {
+  content: '— ';
+}
+
+.numero {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.6rem;
+  font: 600 0.7rem/1 var(--fonte-texto);
+  color: var(--cromo-escuro);
+}
+
+/* A capa: roxa, com o título cromado e o adesivo do sofá. */
+.capa {
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 2rem;
+  background:
+    var(--holografico) 0 0 / 0.9rem 100% no-repeat,
+    linear-gradient(150deg, var(--crepusculo-roxo), var(--noite-2));
+  color: var(--cromo-claro);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  line-height: 1;
+  background: var(--cromado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.em-branco {
+  margin: 1rem 0 0;
+  color: var(--texto-suave);
+}
+
+.adesivo {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  width: 5.5rem;
+  padding: 0.35rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 0.3rem 0.7rem rgb(0 0 0 / 0.35);
+  transform: rotate(-9deg);
+}
+
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.controles button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(244 241 255 / 0.35);
+  border-radius: 50%;
+  background: rgb(23 11 61 / 0.6);
+  color: var(--cromo-claro);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.controles button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.controles button:focus-visible {
+  outline: 2px solid var(--cromo-claro);
+  outline-offset: 3px;
+}
+
+/* Desktop: a agenda aberta, duas páginas lado a lado. */
+@media (min-width: 64rem) {
+  .folhas {
+    --por-vez: 2;
+  }
+
+  .folha {
+    padding-inline: 0;
+  }
+
+  .folha:nth-child(odd) .papel {
+    border-radius: 0.2rem 0 0 0.2rem;
+  }
+
+  .folha:nth-child(even) .papel {
+    border-radius: 0 0.2rem 0.2rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilho,
+  .folha {
+    transition: none;
+  }
+}

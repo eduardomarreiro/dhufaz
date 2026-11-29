@@ -31,7 +31,8 @@ npm test                        # Playwright: gera os builds e roda tudo
 - **build real** (`npm run build`, em `dist/dhufaz`): só os testes de fumaça (`e2e/fumaca.spec.ts`,
   projeto `fumaca`), para garantir que o conteúdo real renderiza.
 
-O projeto `comandos` testa o `npm run faixas` contra um oEmbed falso, sem navegador.
+O projeto `comandos` testa, sem navegador, o `npm run faixas` contra um oEmbed falso e o
+`npm run congelar` contra um Supabase falso.
 
 O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja `e2e/apoio.ts`.
 
@@ -39,7 +40,8 @@ O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja
 
 Todo texto e valor que o Autor personaliza fica em **`src/app/conteudo/conteudo.ts`**, com o tipo
 definido em `conteudo.model.ts`. Os componentes leem o conteúdo pelo token `CONTEUDO`, nunca
-direto do arquivo.
+direto do arquivo. A exceção são os Depoimentos congelados, que o Congelamento gera em
+`depoimentos-congelados.ts`: eles chegam pelo token `DEPOIMENTOS_CONGELADOS`.
 
 Os dois arquivos de conteúdo só podem ter importações de tipo (`import type`): o `npm run faixas`
 os lê direto no Node.
@@ -110,6 +112,33 @@ Elas são gravadas no site durante o build (`scripts/ng-com-supabase.mjs`), que 
 privada. **A chave privada nunca vai para o repositório nem para essas variáveis.**
 
 Para esconder um Depoimento, desmarque `visivel` na tabela `depoimentos`, no painel do Supabase.
+
+## Congelamento e publicação
+
+O Perfil nunca consulta o Supabase: ele só mostra os Depoimentos **congelados** dentro do site.
+Antes do aniversário (e de novo se chegar um Depoimento atrasado):
+
+1. No `.env.local`, ao lado das variáveis do Convite, ponha a chave privada:
+
+   | Variável | Valor (em **Settings → API** no Supabase) |
+   |---|---|
+   | `SUPABASE_CHAVE_PRIVADA` | a chave **secret** (ou a `service_role`) |
+
+   Ela fica só nesta máquina: nunca no git, nunca na Vercel.
+2. Rode:
+
+   ```sh
+   npm run congelar
+   ```
+
+   O comando lê só os Depoimentos com `visivel` marcado, na ordem em que chegaram, baixa as fotos
+   para `public/depoimentos/` e gera `src/app/conteudo/depoimentos-congelados.ts` (não edite à
+   mão). Rodar de novo substitui os dois por inteiro: um Depoimento escondido depois sai, e nada se
+   duplica. Tudo é baixado antes de gravar: se algum pedido ao Supabase falhar, nada muda.
+3. Confira a agenda com `npm start` e publique com um push na `main`, com os arquivos gerados.
+
+Os textos da agenda (capa, botões, adesivo do sofá) ficam em `depoimentos`, no conteúdo. O build
+de teste troca os Depoimentos congelados pelos de `depoimentos-congelados.exemplo.ts`.
 
 ## Peças compartilhadas
 

@@ -53,3 +53,7 @@ Thumbs.db
 .vercel
 .env*
 .claude/settings.local.json
+
+# Congelamento interrompido no meio
+/public/depoimentos.novo
+/src/app/conteudo/depoimentos-congelados.ts.novo

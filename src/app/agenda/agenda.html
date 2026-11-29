@@ -1,0 +1,72 @@
+<div class="agenda" role="region" [attr.aria-label]="textos.agenda" (keydown)="teclar($event)">
+  <div
+    #folhas
+    class="folhas"
+    data-testid="folhas"
+    (pointerdown)="encostar($event)"
+    (pointerup)="soltar($event)"
+    (pointercancel)="desistir()"
+  >
+    <div class="trilho" [style.--pagina]="pagina()">
+      <div class="folha" data-testid="capa" [inert]="!aberta(0)">
+        <div class="papel capa">
+          <p class="titulo">{{ textos.capa }}</p>
+          @if (!depoimentos.length) {
+            <p class="em-branco">{{ textos.emBranco }}</p>
+          }
+          <svg class="adesivo" viewBox="0 0 120 72" role="img" [attr.aria-label]="textos.adesivo">
+            <rect x="12" y="6" width="96" height="36" rx="11" fill="#e2702b" />
+            <rect x="2" y="22" width="22" height="36" rx="9" fill="#cf5d1d" />
+            <rect x="96" y="22" width="22" height="36" rx="9" fill="#cf5d1d" />
+            <rect x="20" y="34" width="80" height="22" rx="6" fill="#f08a3c" />
+            <path d="M60 35v20M40 35v20M80 35v20" stroke="#c4561a" stroke-width="2" />
+            <rect x="9" y="57" width="6" height="10" rx="1" fill="#4b2e1c" />
+            <rect x="105" y="57" width="6" height="10" rx="1" fill="#4b2e1c" />
+          </svg>
+        </div>
+      </div>
+      @for (depoimento of depoimentos; track depoimento.id; let posicao = $index) {
+        @let idDaAssinatura = 'assinatura-' + depoimento.id;
+        <article
+          class="folha"
+          [attr.aria-labelledby]="idDaAssinatura"
+          [inert]="!aberta(posicao + 1)"
+        >
+          <div class="papel">
+            <div class="corpo">
+              <div class="retrato">
+                @if (depoimento.foto) {
+                  <img
+                    [src]="depoimento.foto"
+                    [alt]="textos.fotoDe + ' ' + depoimento.nome"
+                    width="300"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                } @else {
+                  <span class="inicial" data-testid="inicial" aria-hidden="true">{{
+                    inicial(depoimento.nome)
+                  }}</span>
+                }
+              </div>
+              <p class="texto">{{ depoimento.texto }}</p>
+            </div>
+            <p class="assinatura" [id]="idDaAssinatura">{{ depoimento.nome }}</p>
+            <span class="numero" aria-hidden="true">{{ posicao + 1 }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+  <div class="controles">
+    <button type="button" [disabled]="pagina() === 0" (click)="folhear(-1)">
+      <span aria-hidden="true">‹</span>
+      <span class="so-para-leitores">{{ textos.anterior }}</span>
+    </button>
+    <button type="button" [disabled]="pagina() >= ultima()" (click)="folhear(1)">
+      <span aria-hidden="true">›</span>
+      <span class="so-para-leitores">{{ textos.proxima }}</span>
+    </button>
+  </div>
+</div>

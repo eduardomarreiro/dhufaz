@@ -44,6 +44,7 @@ export interface Conteudo {
   quemSouEu: ConteudoDoQuemSouEu;
   mural: ConteudoDoMural;
   player: ConteudoDoPlayer;
+  depoimentos: ConteudoDosDepoimentos;
   recado: ConteudoDoRecado;
   creditos: ConteudoDosCreditos;
   /** Os nomes, para leitores de tela, do botão que liga e desliga os efeitos sonoros. */
@@ -88,6 +89,34 @@ export interface ConteudoDoQuemSouEu {
   rotulos: Record<CampoDoQuemSouEu, string>;
   /** O nome da amostra da cor roxa, ao lado do "Quem sou eu". */
   amostra: string;
+}
+
+/**
+ * Os textos da agenda da escola onde a Dhu lê os Depoimentos. Os Depoimentos em si não
+ * ficam aqui: o Congelamento os gera em `depoimentos-congelados.ts`.
+ */
+export interface ConteudoDosDepoimentos {
+  /** O nome da agenda, para leitores de tela. */
+  agenda: string;
+  /** O que vem escrito na capa. */
+  capa: string;
+  /** O nome do adesivo do sofá laranja, para leitores de tela. */
+  adesivo: string;
+  /** A capa avisa isto enquanto nenhum Depoimento foi congelado. */
+  emBranco: string;
+  anterior: string;
+  proxima: string;
+  /** Antes do nome, no texto alternativo da 3×4: "Foto de". */
+  fotoDe: string;
+}
+
+/** Um Depoimento como o Congelamento o grava dentro do site. */
+export interface DepoimentoCongelado {
+  id: string;
+  nome: string;
+  texto: string;
+  /** O endereço da 3×4 dentro do site. Sem foto, a agenda mostra a inicial do nome. */
+  foto?: string;
 }
 
 /** O Recado do Autor para a Dhu, no fim do Perfil. Existe exatamente um. */

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { Agenda } from '../agenda/agenda';
 import { Contador } from '../contador/contador';
 import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
@@ -21,6 +22,7 @@ import { SECOES } from './secoes';
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    Agenda,
     BotaoDeSom,
     CartaoDeTitulo,
     Ceu,

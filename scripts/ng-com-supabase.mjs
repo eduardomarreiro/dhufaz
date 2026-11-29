@@ -4,6 +4,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { ehChavePrivada } from './chaves-do-supabase.mjs';
 
 const VARIAVEIS = ['SUPABASE_URL', 'SUPABASE_CHAVE_PUBLICA'];
 
@@ -35,15 +36,3 @@ const { status } = spawnSync(
   { stdio: 'inherit' },
 );
 process.exit(status ?? 1);
-
-/** As chaves privadas começam com `sb_secret_` ou são um JWT com o papel `service_role`. */
-function ehChavePrivada(chave) {
-  if (chave.startsWith('sb_secret_')) return true;
-  const corpo = chave.split('.')[1];
-  if (!corpo) return false;
-  try {
-    return JSON.parse(Buffer.from(corpo, 'base64url').toString()).role === 'service_role';
-  } catch {
-    return false;
-  }
-}

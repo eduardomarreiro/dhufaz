@@ -93,6 +93,10 @@ _Avoid_: formulário
 O momento, antes do aniversário, em que os Depoimentos coletados passam a fazer parte do próprio site e deixam de depender de qualquer serviço externo.
 _Avoid_: export, backup, sync
 
+**Agenda**:
+A seção do Perfil onde a Dhu lê os Depoimentos congelados, como páginas de uma agenda da escola: a capa com o adesivo do sofá e uma página por Depoimento, com a 3×4 do Convidado (ou a inicial dele) e o nome assinado.
+_Avoid_: mural de recados, livro de visitas
+
 **Regras**:
 O cartão no tom de Meninas Malvadas ("Regra nº 3: …") que dá à Dhu dicas para encontrar os Easter eggs.
 _Avoid_: dicas, tutorial, ajuda

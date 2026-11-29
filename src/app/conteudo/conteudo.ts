@@ -252,6 +252,16 @@ export const conteudo: Conteudo = {
       adesivoDoSpotify: 'ouvir a playlist “Dhu Faz” no Spotify',
     },
   },
+  depoimentos: {
+    // Os Depoimentos vêm do Congelamento (`npm run congelar`). Aqui ficam só os textos da agenda.
+    agenda: 'Agenda dos Depoimentos',
+    capa: 'Agenda 2026',
+    adesivo: 'Adesivo de um sofá laranja',
+    emBranco: 'Ainda em branco.',
+    anterior: 'Folhear para trás',
+    proxima: 'Folhear para a frente',
+    fotoDe: 'Foto de',
+  },
   recado: {
     // Escreva o Recado aqui, um item por parágrafo, e apague `provisorio`.
     paragrafos: ['Aqui vai o Recado do Autor para a Dhu.'],

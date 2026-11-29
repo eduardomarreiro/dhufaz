@@ -6,14 +6,14 @@ Ver spec: Implementation Decisions "Depoimentos", "Congelamento", "Agenda dos De
 
 **Blocked by:** 02 (Convite salvando Depoimentos no Supabase), 03 (Casca do Perfil: sistema visual, Céu e cartões de título)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Comando de Congelamento (Node) usando a chave privada via variável de ambiente, nunca commitada
-- [ ] Só Depoimentos com visível = verdadeiro entram; fotos baixadas para os arquivos estáticos; conteúdo congelado gerado e nunca editado à mão
-- [ ] Idempotente: segunda execução substitui a anterior sem duplicar
-- [ ] Agenda: página por Depoimento com 3×4 e fita, inicial estilizada sem foto, nome assinado; adesivo do sofá na capa
-- [ ] Gesto de folhear no celular; páginas lado a lado no desktop
-- [ ] O Perfil não faz nenhuma requisição ao Supabase
-- [ ] Testes do Congelamento contra Supabase simulado: visível com foto, visível sem foto, escondido excluído, segunda execução idempotente
-- [ ] Testes de ponta a ponta: Depoimentos congelados de exemplo renderizados com e sem foto, folhear, nenhuma requisição ao Supabase no Perfil
-- [ ] README explica como rodar o Congelamento e publicar
+- [x] Comando de Congelamento (Node) usando a chave privada via variável de ambiente, nunca commitada
+- [x] Só Depoimentos com visível = verdadeiro entram; fotos baixadas para os arquivos estáticos; conteúdo congelado gerado e nunca editado à mão
+- [x] Idempotente: segunda execução substitui a anterior sem duplicar
+- [x] Agenda: página por Depoimento com 3×4 e fita, inicial estilizada sem foto, nome assinado; adesivo do sofá na capa
+- [x] Gesto de folhear no celular; páginas lado a lado no desktop
+- [x] O Perfil não faz nenhuma requisição ao Supabase
+- [x] Testes do Congelamento contra Supabase simulado: visível com foto, visível sem foto, escondido excluído, segunda execução idempotente
+- [x] Testes de ponta a ponta: Depoimentos congelados de exemplo renderizados com e sem foto, folhear, nenhuma requisição ao Supabase no Perfil
+- [x] README explica como rodar o Congelamento e publicar
