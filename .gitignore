@@ -49,6 +49,7 @@ Thumbs.db
 /blob-report/
 /playwright/.cache/
 
-# Vercel
+# Vercel (link local do projeto e tokens)
 .vercel
+.env*
 .claude/settings.local.json
