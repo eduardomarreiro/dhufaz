@@ -1,23 +1,33 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { CONTEUDO } from '../conteudo/conteudo.token';
+import { CartaoDeTitulo } from './cartao-de-titulo';
+import { Ceu } from './ceu';
+import { SECOES } from './secoes';
 
-/** O Perfil da Dhu. Por enquanto, só a casca. */
+/**
+ * O Perfil da Dhu: o Céu ao fundo e as seções na ordem combinada, cada uma aberta
+ * pelo seu cartão de título. Por enquanto as seções ainda estão vazias.
+ */
 @Component({
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<main class="perfil"><h1>Perfil</h1></main>`,
-  styles: `
-    .perfil {
-      min-height: 100svh;
-      display: grid;
-      place-content: center;
-      padding: env(safe-area-inset-top) 1rem env(safe-area-inset-bottom);
-    }
-    h1 {
-      margin: 0;
-      font-family: var(--fonte-display);
-      font-weight: 400;
-      font-size: clamp(3rem, 15vw, 5.5rem);
-    }
-  `,
+  imports: [CartaoDeTitulo, Ceu],
+  templateUrl: './perfil.html',
+  styleUrl: './perfil.css',
+  host: {
+    '[style.--secoes-na-coluna-principal]': 'secoesNaColunaPrincipal',
+  },
 })
-export class Perfil {}
+export class Perfil {
+  private readonly conteudoDoPerfil = inject(CONTEUDO).perfil;
+
+  protected readonly tituloDaPagina = this.conteudoDoPerfil.tituloDaPagina;
+  protected readonly cartoes = this.conteudoDoPerfil.cartoesDeTitulo;
+  protected readonly secoes = SECOES;
+  protected readonly secoesNaColunaPrincipal = SECOES.filter((secao) => !secao.lateral).length;
+
+  constructor() {
+    inject(Title).setTitle(this.tituloDaPagina);
+  }
+}

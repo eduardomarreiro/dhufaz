@@ -34,6 +34,19 @@ export const conteudo: Conteudo = {
     },
     falhaNoEnvio: 'Não consegui enviar agora. Confira a internet e tente de novo.',
   },
+  perfil: {
+    tituloDaPagina: 'Aquele em que a Dhu faz quase 23',
+    cartoesDeTitulo: {
+      intro: 'Aquele em que tudo começa',
+      contador: 'Aquele em que a conta não fecha',
+      quemSouEu: 'Aquele em que a Dhu se apresenta',
+      mural: 'Aquele em que as fotos viram polaroides',
+      player: 'Aquele em que a trilha sonora toca',
+      depoimentos: 'Aquele em que todo mundo escreve na agenda',
+      recado: 'Aquele em que fica um recado',
+      creditos: 'Aquele em que sobem os créditos',
+    },
+  },
   previa: {
     segredo: 'hrQ0l5Swsk9K',
   },

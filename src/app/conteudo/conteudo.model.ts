@@ -22,6 +22,12 @@ export interface Conteudo {
     /** Mensagem amigável quando o envio falha. */
     falhaNoEnvio: string;
   };
+  perfil: {
+    /** O título da aba do navegador quando o Perfil está aberto. */
+    tituloDaPagina: string;
+    /** O cartão de título, no estilo "Aquele em que…", que abre cada seção do Perfil. */
+    cartoesDeTitulo: CartoesDeTitulo;
+  };
   previa: {
     /**
      * Valor do parâmetro `?previa=` que libera o Perfil antes da data.
@@ -29,4 +35,16 @@ export interface Conteudo {
      */
     segredo: string;
   };
+}
+
+/** Um texto por seção do Perfil. A ordem das seções fica em `perfil/secoes.ts`. */
+export interface CartoesDeTitulo {
+  intro: string;
+  contador: string;
+  quemSouEu: string;
+  mural: string;
+  player: string;
+  depoimentos: string;
+  recado: string;
+  creditos: string;
 }
