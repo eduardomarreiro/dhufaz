@@ -1,0 +1,27 @@
+import { expect, test } from '@playwright/test';
+import { conteudo } from '../src/app/conteudo/conteudo';
+import { abrirEm, emBrasilia, tituloDoPerfil } from './apoio';
+
+/** Roda sobre o build real, para garantir que o conteúdo real renderiza. */
+test.describe('Fumaça com o conteúdo real', () => {
+  test('a Contagem Regressiva renderiza antes da data', async ({ page }) => {
+    await abrirEm(page, emBrasilia('2026-12-06T10:00:00'));
+
+    await expect(
+      page.getByRole('heading', { name: conteudo.contagemRegressiva.titulo }),
+    ).toBeVisible();
+    await expect(page.getByRole('timer')).toHaveAccessibleName('em 20 dias, 14 horas e 0 minutos');
+  });
+
+  test('o segredo real libera o Perfil', async ({ page }) => {
+    await abrirEm(page, emBrasilia('2026-12-06T10:00:00'), `/?previa=${conteudo.previa.segredo}`);
+
+    await expect(tituloDoPerfil(page)).toBeVisible();
+  });
+
+  test('o Perfil renderiza no dia', async ({ page }) => {
+    await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
+
+    await expect(tituloDoPerfil(page)).toBeVisible();
+  });
+});
