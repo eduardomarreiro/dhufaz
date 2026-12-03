@@ -9,7 +9,7 @@
   <form novalidate (submit)="enviar($event)">
     <fieldset [disabled]="travado()">
       <div class="campo">
-        <label for="nome">Seu nome</label>
+        <label for="nome">{{ textos.rotulos.nome }}</label>
         <input
           #campoDoNome
           id="nome"
@@ -23,12 +23,12 @@
           [attr.aria-describedby]="faltaNome() ? 'falta-nome' : null"
         />
         @if (faltaNome()) {
-          <p class="problema" id="falta-nome">Escreva o seu nome.</p>
+          <p class="problema" id="falta-nome">{{ textos.faltaNome }}</p>
         }
       </div>
 
       <div class="campo">
-        <label for="texto">Seu depoimento</label>
+        <label for="texto">{{ textos.rotulos.texto }}</label>
         <textarea
           #campoDoTexto
           id="texto"
@@ -38,18 +38,20 @@
           [value]="texto()"
           (input)="escreverTexto(campoDoTexto.value)"
           [attr.aria-invalid]="faltaTexto()"
-          [attr.aria-describedby]="faltaTexto() ? 'falta-texto contador' : 'contador'"
+          [attr.aria-describedby]="faltaTexto() ? 'falta-texto contagem' : 'contagem'"
         ></textarea>
         <div class="rodape-do-campo">
           @if (faltaTexto()) {
-            <p class="problema" id="falta-texto">Escreva o seu depoimento.</p>
+            <p class="problema" id="falta-texto">{{ textos.faltaTexto }}</p>
           }
-          <p class="contador" id="contador">{{ texto().length }} / {{ limiteDoTexto }}</p>
+          <p class="contagem" id="contagem">{{ texto().length }} / {{ limiteDoTexto }}</p>
         </div>
       </div>
 
       <div class="campo">
-        <label for="foto">Sua foto <span class="opcional">(opcional)</span></label>
+        <label for="foto">
+          {{ textos.rotulos.foto }} <span class="opcional">{{ textos.rotulos.opcional }}</span>
+        </label>
         <input
           #campoDaFoto
           id="foto"
@@ -60,7 +62,9 @@
         @if (amostraDaFoto(); as amostra) {
           <div class="amostra">
             <img [src]="amostra" alt="Foto escolhida" />
-            <button type="button" class="discreto" (click)="tirarFoto()">Tirar a foto</button>
+            <button type="button" class="discreto" (click)="tirarFoto()">
+              {{ textos.rotulos.tirarFoto }}
+            </button>
           </div>
         }
       </div>
@@ -68,16 +72,16 @@
       <button type="submit" class="enviar">
         @switch (envio()) {
           @case ('enviando') {
-            Enviando…
+            {{ textos.botao.enviando }}
           }
           @case ('salvo') {
-            Enviado
+            {{ textos.botao.enviado }}
           }
           @case ('falhou') {
-            Tentar de novo
+            {{ textos.botao.tentarDeNovo }}
           }
           @default {
-            Enviar
+            {{ textos.botao.enviar }}
           }
         }
       </button>
@@ -95,7 +99,7 @@
       @if (envio() === 'falhou') {
         <p class="falha">{{ textos.falhaNoEnvio }}</p>
       } @else if (envio() === 'foto-ilegivel') {
-        <p class="falha">Não consegui abrir essa foto. Escolha outra ou envie sem foto.</p>
+        <p class="falha">{{ textos.fotoIlegivel }}</p>
       }
     </div>
   </form>
