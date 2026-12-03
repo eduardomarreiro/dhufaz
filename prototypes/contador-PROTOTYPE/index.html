@@ -1,0 +1,573 @@
+<!doctype html>
+<!--
+  PROTÓTIPO DESCARTÁVEL — não é código de produto. Jogar fora depois de decidir.
+
+  Pergunta: a sequência do Contador (Giro → Acerto → Correção) tem timing e impacto
+  suficientes para ser o "uau" da primeira tela num iPhone 16 Pro Max?
+
+  Plano: 3 variantes de Correção na mesma página, trocadas por ?variant=A|B|C
+  (barra flutuante embaixo, ou setas ← → do teclado):
+    A · Gravidade — o 7 cai, o 3 sobe do chão
+    B · Glitch    — o 7 falha e vira 3
+    C · Caneta    — o 7 é riscado e o 3 é escrito à mão por cima
+  Tempos e curvas: objeto CONFIG_PADRAO abaixo, ajustáveis ao vivo no painel ⚙.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0620">
+<title>PROTÓTIPO · Contador · Dhu Faz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "DSEG7";
+    src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-BoldItalic.woff2") format("woff2");
+    font-display: block;
+  }
+
+  :root {
+    --bg0: #0b0620;
+    --bg1: #170b3d;
+    --lcd: #efe6ff;
+    --ghost: rgba(196, 168, 255, .075);
+    --lime: #c8ff3c;
+    --pen: #ff6ad5;
+    --display: "Instrument Serif", serif;
+    --l1-size: min(15vw, 76px);
+    --digit-size: min(34vw, 170px);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 64% 30%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 30% 72%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 88% 66%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 20% 88%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(130% 70% at 50% -10%, #3a1a7a 0%, var(--bg1) 45%, var(--bg0) 100%);
+    background-color: var(--bg0);
+    color: var(--lcd);
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+  }
+
+  .stage {
+    position: fixed; inset: 0;
+    display: grid; place-items: center;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  }
+  .phrase { display: flex; flex-direction: column; align-items: center; gap: .15em; transform: translateY(-4vh); }
+
+  .line1 {
+    font-family: var(--display);
+    font-size: var(--l1-size);
+    line-height: 1;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .line1 .w { display: inline-block; }
+  .line1 .w.it { font-style: var(--l1-italic, italic); }
+
+  .line2 {
+    display: flex; align-items: flex-end; justify-content: center;
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .quase-wrap { display: inline-block; overflow: hidden; width: 0; white-space: nowrap; }
+  .quase {
+    display: inline-block;
+    font-family: var(--display);
+    font-style: var(--l1-italic, italic);
+    font-size: calc(var(--digit-size) * var(--quase-scale, .42));
+    line-height: 1.15;
+    padding: 0 .3em calc(var(--digit-size) * .1) 0;
+  }
+  .quase span { display: inline-block; }
+
+  .num {
+    position: relative; isolation: isolate;
+    display: flex;
+    font-family: "DSEG7", monospace;
+    font-size: var(--digit-size);
+    line-height: 1.1;
+  }
+  .digit { position: relative; display: inline-block; height: 1.1em; }
+  .ghost { color: var(--ghost); }
+  .lit, .seven, .three {
+    position: absolute; inset: 0;
+    color: var(--lcd);
+    text-shadow: 0 0 .03em rgba(239,230,255,.5), 0 0 .14em rgba(180,140,255,.35), 0 0 .45em rgba(180,140,255,0);
+  }
+  .reel-win, .three-win { position: absolute; inset: 0; overflow: hidden; }
+  .reel { display: flex; flex-direction: column; color: var(--lcd); will-change: transform; }
+  .reel span { display: block; height: 1.1em; }
+  .seven { transform-origin: 20% 90%; visibility: hidden; }
+  .three { visibility: hidden; }
+
+  .burst {
+    position: absolute; left: 50%; top: 50%;
+    width: 2.4em; height: 2.4em; margin: -1.2em 0 0 -1.2em;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,255,60,.38), rgba(200,255,60,0) 65%);
+    opacity: 0; z-index: -1; pointer-events: none;
+  }
+
+  .strike, .hand3 { position: absolute; pointer-events: none; overflow: visible; display: none; }
+  .strike { inset: 4% -6% 0 -6%; width: 112%; height: 96%; }
+  .hand3 { left: 6%; top: -16%; width: 100%; height: 128%; transform: rotate(-7deg); filter: drop-shadow(0 0 .04em rgba(255,106,213,.9)) drop-shadow(0 0 .12em rgba(255,106,213,.45)); }
+  .strike path, .hand3 path { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; }
+  .strike path { stroke-width: 7; }
+  .hand3 path { stroke-width: 7.5; }
+  body[data-variant="C"] .strike, body[data-variant="C"] .hand3 { display: block; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- ferramentas do protótipo (não fazem parte do design) ---------- */
+  .hud {
+    position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 12px; right: 12px;
+    font: 11px/1.4 ui-monospace, Menlo, monospace; color: rgba(239,230,255,.55);
+    pointer-events: none;
+  }
+  .hud b { color: rgba(239,230,255,.85); font-weight: 600; }
+
+  .switcher {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px);
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 4px;
+    background: #fff; color: #111; border-radius: 999px; padding: 4px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.45);
+    font: 600 13px/1 system-ui, sans-serif; z-index: 20;
+  }
+  .switcher button { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; font-size: 18px; }
+  .switcher button:active { background: #eee; }
+  .switcher .label { padding: 0 8px; white-space: nowrap; min-width: 120px; text-align: center; }
+
+  .gear {
+    all: unset; position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 18px);
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.12); color: #fff; font-size: 18px; cursor: pointer; z-index: 20;
+  }
+
+  .panel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    max-height: 62vh; overflow: auto; -webkit-overflow-scrolling: touch;
+    background: rgba(12, 7, 30, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 14px 16px calc(env(safe-area-inset-bottom) + 16px);
+    font: 13px/1.3 system-ui, sans-serif; color: #eee;
+    transform: translateY(105%); transition: transform .25s ease;
+  }
+  .panel.open { transform: none; }
+  .panel .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin: 10px 0; align-items: center; }
+  .panel .row label { opacity: .85; }
+  .panel .row output { font: 12px ui-monospace, Menlo, monospace; color: var(--lime); }
+  .panel .row input[type=range], .panel .row select { grid-column: 1 / -1; width: 100%; }
+  .panel select { font-size: 16px; padding: 6px; border-radius: 8px; }
+  .panel .buttons { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: -14px; background: rgba(12,7,30,.96); padding: 4px 0 8px; }
+  .panel .buttons button { all: unset; cursor: pointer; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,.1); font-weight: 600; }
+  .panel .buttons button.primary { background: var(--lime); color: #111; }
+  .panel .total { font: 12px ui-monospace, Menlo, monospace; opacity: .7; margin-top: 6px; }
+  .panel textarea { width: 100%; height: 160px; margin-top: 8px; font: 11px ui-monospace, Menlo, monospace; display: none; }
+</style>
+</head>
+<body data-variant="A">
+
+<main class="stage">
+  <p class="sr-only">Dhuzinha faz quase 23</p>
+  <div class="phrase" aria-hidden="true">
+    <div class="line1"><span class="w it">Dhuzinha</span> <span class="w">faz</span></div>
+    <div class="line2" id="numero">
+      <span class="quase-wrap"><span class="quase"><span>q</span><span>u</span><span>a</span><span>s</span><span>e</span></span></span>
+      <span class="num">
+        <span class="burst"></span>
+        <span class="digit d1"><span class="ghost">8</span><span class="lit">2</span></span>
+        <span class="digit d2">
+          <span class="ghost">8</span>
+          <span class="reel-win"><span class="reel">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span>
+          </span></span>
+          <span class="seven">7</span>
+          <span class="three-win"><span class="three">3</span></span>
+          <svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 74 C 30 64, 60 46, 96 26"/></svg>
+          <svg class="hand3" viewBox="0 0 70 100"><path d="M12 20 C 22 6, 52 4, 56 21 C 60 35, 45 44, 29 46 C 49 46, 64 58, 60 75 C 56 93, 30 99, 9 86"/></svg>
+        </span>
+      </span>
+    </div>
+  </div>
+</main>
+
+<div class="hud" id="hud"></div>
+
+<div class="switcher" role="toolbar" aria-label="Variante de Correção">
+  <button id="prev" aria-label="Variante anterior">‹</button>
+  <span class="label" id="variantLabel"></span>
+  <button id="next" aria-label="Próxima variante">›</button>
+</div>
+
+<button class="gear" id="gear" aria-label="Ajustar tempos">⚙</button>
+
+<section class="panel" id="panel" aria-label="Ajustes de timing">
+  <div class="buttons">
+    <button class="primary" id="replay">Repetir</button>
+    <button id="copy">Copiar valores</button>
+    <button id="reduce">Reduzir movimento: não</button>
+    <button id="reset">Padrão</button>
+    <button id="close">Fechar</button>
+  </div>
+  <div id="controls"></div>
+  <div class="total" id="total"></div>
+  <textarea id="dump" readonly></textarea>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+/* ===================== CONFIGURAÇÃO (tempos em segundos) ===================== */
+const CONFIG_PADRAO = {
+  entradaDuracao: 0.7,      // "Dhuzinha faz 20" aparece
+  atrasoGiro: 0.35,         // pausa antes do Giro começar
+  giroDuracao: 2.6,         // duração total do Giro
+  voltas: 2,                // voltas completas (0→9) antes de travar no 7
+  giroEase: "power4.out",   // curva de desaceleração do Giro
+  desfoque: 1,              // intensidade do desfoque de movimento (0 = sem)
+  pausaTrava: 0.12,         // entre travar no 7 e acender o verde
+  acendeDuracao: 0.18,      // 27 acende em verde (Acerto)
+  piscadas: 2,
+  piscadaDuracao: 0.34,     // um ciclo completo apaga + acende
+  pausaTroca: 0.35,         // 27 verde parado antes da troca 7→3
+  trocaDuracao: 0.9,        // duração da troca 7→3 (Correção)
+  quaseAtraso: 0.45,        // "quase" começa a entrar nesta fração da troca
+  quaseDuracao: 0.6,        // entrada do "quase"
+  quaseEase: "power3.out",
+  retornoCorDuracao: 0.5,   // 23 volta à cor normal
+};
+
+const EASES = ["power2.out", "power3.out", "power4.out", "expo.out", "circ.out", "back.out(1.4)", "back.out(2.2)", "elastic.out(1,0.6)"];
+const FONTES = {
+  "Instrument Serif": { family: '"Instrument Serif", serif', size: "min(15vw, 76px)",   italic: "italic", quase: ".42" },
+  "Unbounded":        { family: '"Unbounded", sans-serif',   size: "min(8.6vw, 44px)",  italic: "normal", quase: ".23" },
+};
+const VARIANTES = { A: "Gravidade", B: "Glitch", C: "Caneta" };
+
+const SLIDERS = [
+  ["entradaDuracao", "Entrada da frase", 0.2, 2, 0.05],
+  ["atrasoGiro", "Pausa antes do Giro", 0, 2, 0.05],
+  ["giroDuracao", "Duração do Giro", 0.8, 6, 0.1],
+  ["voltas", "Voltas antes de travar", 0, 5, 1],
+  ["giroEase", "Desaceleração do Giro", EASES],
+  ["desfoque", "Desfoque de movimento", 0, 1.5, 0.05],
+  ["pausaTrava", "Pausa ao travar (antes do verde)", 0, 1, 0.02],
+  ["acendeDuracao", "Acender o verde", 0.02, 1, 0.02],
+  ["piscadas", "Piscadas", 0, 4, 1],
+  ["piscadaDuracao", "Duração de cada piscada", 0.1, 1, 0.02],
+  ["pausaTroca", "Pausa antes da troca 7→3", 0, 2, 0.05],
+  ["trocaDuracao", "Duração da troca 7→3", 0.3, 2.5, 0.05],
+  ["quaseAtraso", "\"quase\" entra em (fração da troca)", 0, 1.5, 0.05],
+  ["quaseDuracao", "Entrada do \"quase\"", 0.15, 2, 0.05],
+  ["quaseEase", "Curva do \"quase\"", EASES],
+  ["retornoCorDuracao", "23 volta à cor normal", 0.1, 2, 0.05],
+];
+
+/* ===================== ESTADO ===================== */
+let cfg = { ...CONFIG_PADRAO };
+let fonte = "Instrument Serif";
+let variante = new URLSearchParams(location.search).get("variant")?.toUpperCase();
+if (!VARIANTES[variante]) variante = "A";
+const mq = matchMedia("(prefers-reduced-motion: reduce)");
+let simularReduzido = false;
+let tl = null;
+
+const $ = (s) => document.querySelector(s);
+const words = document.querySelectorAll(".line1 .w");
+const num = $(".num"), burst = $(".burst");
+const d1lit = $(".d1 .lit"), ghosts = document.querySelectorAll(".ghost");
+const reelWin = $(".reel-win"), reel = $(".reel");
+const seven = $(".seven"), three = $(".three");
+const quaseWrap = $(".quase-wrap"), quase = $(".quase"), quaseLetters = $(".quase").children;
+const strikePath = $(".strike path"), hand3 = $(".hand3"), hand3Path = $(".hand3 path");
+
+const LCD = "#efe6ff", LIME = "#c8ff3c";
+const GHOST = "rgba(196,168,255,0.075)", GHOST_LIME = "rgba(200,255,60,0.11)";
+const GLOW_NORMAL = "0 0 0.03em rgba(239,230,255,0.5), 0 0 0.14em rgba(180,140,255,0.35), 0 0 0.45em rgba(180,140,255,0)";
+const GLOW_ACERTO = "0 0 0.03em rgba(200,255,60,1), 0 0 0.14em rgba(200,255,60,0.75), 0 0 0.45em rgba(200,255,60,0.45)";
+
+const reduzido = () => mq.matches || simularReduzido;
+const rand = (a, b) => a + Math.random() * (b - a);
+
+/* ===================== RESET DO DOM ===================== */
+function resetar() {
+  const todos = [...words, num, burst, d1lit, ...ghosts, reelWin, reel, seven, three, quaseWrap, quase, ...quaseLetters, strikePath, hand3, hand3Path];
+  gsap.killTweensOf(todos);
+  gsap.set(todos, { clearProps: "all" });
+  seven.textContent = "7";
+  reel.style.textShadow = "";
+  gsap.set(quaseWrap, { width: 0 });
+  gsap.set(seven, { autoAlpha: 0 });
+  gsap.set(three, { autoAlpha: 0 });
+  gsap.set(reelWin, { autoAlpha: 1 });
+  gsap.set(reel, { y: 0 });
+  for (const p of [strikePath, hand3Path]) {
+    const len = p.getTotalLength();
+    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+  }
+  gsap.set(hand3, { opacity: 0 });
+}
+
+/* ===================== LINHA DO TEMPO ===================== */
+function construir() {
+  const c = cfg;
+  const t = gsap.timeline({ onUpdate: hud, onComplete: hud });
+  const cellH = reel.children[0].getBoundingClientRect().height;
+  const lit = [d1lit, seven];
+
+  // Entrada: "Dhuzinha faz 20"
+  t.addLabel("Entrada");
+  t.fromTo(words, { opacity: 0, y: 18, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: c.entradaDuracao, stagger: c.entradaDuracao * 0.25, ease: "power3.out" });
+  t.fromTo(num, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: c.entradaDuracao, ease: "power3.out" }, "<0.1");
+
+  // Giro: rolo de caça-níquel que desacelera e trava no 7
+  t.addLabel("Giro", `+=${c.atrasoGiro}`);
+  const alvo = c.voltas * 10 + 7;
+  const s = { p: 0 };
+  let ultimoP = 0, ultimoT = 0;
+  t.to(s, {
+    p: alvo, duration: c.giroDuracao, ease: c.giroEase,
+    onStart() { ultimoP = 0; ultimoT = 0; },
+    onUpdate() {
+      const now = this.time();
+      const dt = now - ultimoT;
+      const vel = dt > 0 ? Math.abs(s.p - ultimoP) / dt : 0; // dígitos por segundo
+      ultimoP = s.p; ultimoT = now;
+      const k = Math.min(1, vel / 28) * c.desfoque;
+      gsap.set(reel, { y: -(s.p % 10) * cellH, scaleY: 1 + 0.07 * k });
+      reel.style.textShadow = k > 0.02
+        ? `0 ${-0.11 * k}em 0 rgba(239,230,255,${0.35 * k}), 0 ${0.11 * k}em 0 rgba(239,230,255,${0.35 * k}), 0 ${-0.24 * k}em 0.02em rgba(239,230,255,${0.16 * k}), 0 ${0.24 * k}em 0.02em rgba(239,230,255,${0.16 * k})`
+        : "";
+    },
+  }, "Giro");
+  // troca o rolo por um 7 "solto" (mesma posição) para a Correção poder movê-lo
+  t.set(reelWin, { autoAlpha: 0 });
+  t.set(seven, { autoAlpha: 1 });
+
+  // Acerto: 27 acende em verde e pisca duas vezes
+  t.addLabel("Acerto", `+=${c.pausaTrava}`);
+  t.to(lit, { color: LIME, textShadow: GLOW_ACERTO, duration: c.acendeDuracao, ease: "power2.out" }, "Acerto");
+  t.to(ghosts, { color: GHOST_LIME, duration: c.acendeDuracao }, "Acerto");
+  t.fromTo(num, { scale: 1 }, { scale: 1.07, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, "Acerto");
+  t.fromTo(burst, { opacity: 0.6, scale: 0.5 }, { opacity: 0, scale: 1.8, duration: 0.8, ease: "power2.out" }, "Acerto");
+  const d = c.piscadaDuracao;
+  const a0 = t.labels.Acerto + c.acendeDuracao;
+  for (let i = 0; i < c.piscadas; i++) {
+    const apaga = a0 + i * d + d * 0.5; // aceso por meio ciclo, depois apaga seco
+    t.to(lit, { opacity: 0, duration: d * 0.06, ease: "none" }, apaga);
+    t.to(lit, { opacity: 1, duration: d * 0.06, ease: "none" }, apaga + d * 0.44);
+  }
+
+  // Correção: 7 → 3 e "quase" entra
+  t.addLabel("Correção", a0 + c.piscadas * d + c.pausaTroca);
+  const T = c.trocaDuracao;
+  const fimTroca = correcao[variante](t, T, c);
+
+  const Q = `Correção+=${T * c.quaseAtraso}`;
+  t.to(quaseWrap, { width: () => quase.offsetWidth, duration: c.quaseDuracao, ease: c.quaseEase }, Q);
+  t.fromTo(quaseLetters, { yPercent: 110, opacity: 0, rotation: -8 },
+    { yPercent: 0, opacity: 1, rotation: 0, duration: c.quaseDuracao * 0.8, stagger: c.quaseDuracao * 0.05, ease: c.quaseEase }, Q);
+
+  // 23 volta à cor normal
+  t.to(ghosts, { color: GHOST, duration: c.retornoCorDuracao }, fimTroca);
+  t.addLabel("Final");
+  return t;
+}
+
+/* Cada variante agenda a troca 7→3 a partir do rótulo "Correção" e devolve
+   a posição em que o 23 começa a voltar à cor normal. */
+const correcao = {
+  // A · Gravidade: o 7 balança, cai com gravidade; o 3 sobe do chão
+  A(t, T, c) {
+    t.to(seven, { rotation: -9, duration: T * 0.14, ease: "power1.out" }, "Correção");
+    t.to(seven, { y: () => innerHeight * 0.75, x: "0.12em", rotation: 34, duration: T * 0.75, ease: "power2.in" }, `Correção+=${T * 0.14}`);
+    t.to(seven, { autoAlpha: 0, duration: T * 0.2 }, `Correção+=${T * 0.7}`);
+    t.set(three, { autoAlpha: 1, yPercent: 115 }, "Correção");
+    t.to(three, { yPercent: 0, duration: T * 0.55, ease: "back.out(1.8)" }, `Correção+=${T * 0.42}`);
+    const pos = `Correção+=${T * 0.42}`;
+    t.to(d1lit, { color: LCD, textShadow: GLOW_NORMAL, duration: c.retornoCorDuracao }, pos);
+    return pos;
+  },
+
+  // B · Glitch: o 7 falha com separação de cor e vira 3
+  B(t, T, c) {
+    const glifos = ["7", "3", "8", "1", "7", "9", "3", "4", "7", "3", "8", "3"];
+    const cores = [LIME, "#ff4fd8", "#3de7ff", LIME, "#ff4fd8", LCD];
+    const passos = glifos.length;
+    glifos.forEach((g, i) => {
+      t.call(() => {
+        seven.textContent = g;
+        const a = rand(0, 40), b = rand(0, 40);
+        gsap.set(seven, {
+          x: `${rand(-0.08, 0.08)}em`, skewX: rand(-14, 14),
+          color: cores[i % cores.length],
+          textShadow: `-0.05em 0 0 rgba(255,60,200,0.9), 0.05em 0 0 rgba(40,230,255,0.9), 0 0 0.2em rgba(200,255,60,0.5)`,
+          clipPath: `inset(${a}% 0 ${b}% 0)`,
+        });
+        gsap.set(num, { x: `${rand(-0.02, 0.02)}em` });
+      }, null, `Correção+=${(i * T) / passos}`);
+    });
+    t.call(() => {
+      seven.textContent = "3";
+      gsap.set(seven, { x: 0, skewX: 0, clipPath: "inset(0% 0 0% 0)", color: LIME, textShadow: GLOW_ACERTO });
+      gsap.set(num, { x: 0 });
+    }, null, `Correção+=${T}`);
+    const pos = `Correção+=${T}`;
+    t.to([d1lit, seven], { color: LCD, textShadow: GLOW_NORMAL, duration: c.retornoCorDuracao }, pos);
+    return pos;
+  },
+
+  // C · Caneta: o 7 é riscado e o 3 é escrito à mão por cima (caneta gel)
+  C(t, T, c) {
+    t.to(strikePath, { strokeDashoffset: 0, duration: T * 0.3, ease: "power2.inOut" }, "Correção");
+    t.to(seven, { color: "rgba(239,230,255,0.3)", textShadow: "0 0 0.03em rgba(239,230,255,0), 0 0 0.14em rgba(180,140,255,0), 0 0 0.45em rgba(180,140,255,0)", duration: T * 0.35 }, `Correção+=${T * 0.2}`);
+    t.set(hand3, { opacity: 1 }, `Correção+=${T * 0.35}`);
+    t.to(hand3Path, { strokeDashoffset: 0, duration: T * 0.6, ease: "power1.inOut" }, `Correção+=${T * 0.35}`);
+    const pos = `Correção+=${T * 0.3}`;
+    t.to(d1lit, { color: LCD, textShadow: GLOW_NORMAL, duration: c.retornoCorDuracao }, pos);
+    return pos;
+  },
+};
+
+/* ===================== CONTROLE ===================== */
+function iniciar() {
+  if (tl) tl.kill();
+  resetar();
+  tl = construir();
+  if (reduzido()) tl.progress(1, false); // vai direto ao estado final
+  hud();
+  $("#total").textContent = `Duração total da sequência: ${tl.duration().toFixed(2)} s`;
+}
+
+function hud() {
+  if (!tl) return;
+  $("#hud").innerHTML =
+    `PROTÓTIPO · variante <b>${variante} · ${VARIANTES[variante]}</b> · fase <b>${tl.currentLabel() || "—"}</b> · ` +
+    `${tl.time().toFixed(2)}s / ${tl.duration().toFixed(2)}s${reduzido() ? " · <b>reduzir movimento</b>" : ""}`;
+}
+
+function aplicarFonte() {
+  const f = FONTES[fonte];
+  const r = document.documentElement.style;
+  r.setProperty("--display", f.family);
+  r.setProperty("--l1-size", f.size);
+  r.setProperty("--l1-italic", f.italic);
+  r.setProperty("--quase-scale", f.quase);
+}
+
+function setVariante(v) {
+  variante = v;
+  document.body.dataset.variant = v;
+  $("#variantLabel").textContent = `${v} · ${VARIANTES[v]}`;
+  const url = new URL(location.href);
+  url.searchParams.set("variant", v);
+  history.replaceState(null, "", url);
+  iniciar();
+}
+function ciclar(passo) {
+  const ks = Object.keys(VARIANTES);
+  setVariante(ks[(ks.indexOf(variante) + passo + ks.length) % ks.length]);
+}
+
+function montarPainel() {
+  const box = $("#controls");
+  box.innerHTML = "";
+  const linha = (label, input, out) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const l = document.createElement("label");
+    l.textContent = label;
+    row.append(l, out || document.createElement("span"), input);
+    box.append(row);
+  };
+  // fonte display
+  const sf = document.createElement("select");
+  for (const n of Object.keys(FONTES)) sf.add(new Option(n, n, false, n === fonte));
+  sf.onchange = () => {
+    fonte = sf.value;
+    aplicarFonte();
+    const fam = FONTES[fonte].family;
+    Promise.all([document.fonts.load(`1em ${fam}`), document.fonts.load(`italic 1em ${fam}`), document.fonts.load(`800 1em ${fam}`)]).then(iniciar);
+  };
+  linha("Fonte display", sf);
+
+  for (const [k, label, a, b, step] of SLIDERS) {
+    if (Array.isArray(a)) {
+      const sel = document.createElement("select");
+      for (const e of a) sel.add(new Option(e, e, false, e === cfg[k]));
+      sel.onchange = () => { cfg[k] = sel.value; iniciar(); };
+      linha(label, sel);
+      continue;
+    }
+    const inp = document.createElement("input");
+    Object.assign(inp, { type: "range", min: a, max: b, step, value: cfg[k] });
+    const out = document.createElement("output");
+    const fmt = () => (out.textContent = step >= 1 ? `${cfg[k]}` : `${Number(cfg[k]).toFixed(2)}${k === "quaseAtraso" || k === "desfoque" ? "" : " s"}`);
+    fmt();
+    inp.oninput = () => { cfg[k] = Number(inp.value); fmt(); };
+    inp.onchange = iniciar;
+    linha(label, inp, out);
+  }
+}
+
+// eventos
+$("#numero").addEventListener("click", iniciar);
+$("#prev").onclick = () => ciclar(-1);
+$("#next").onclick = () => ciclar(1);
+addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (e.key === "ArrowLeft") ciclar(-1);
+  if (e.key === "ArrowRight") ciclar(1);
+});
+$("#gear").onclick = () => $("#panel").classList.add("open");
+$("#close").onclick = () => $("#panel").classList.remove("open");
+$("#replay").onclick = iniciar;
+$("#reset").onclick = () => { cfg = { ...CONFIG_PADRAO }; montarPainel(); iniciar(); };
+$("#reduce").onclick = (e) => {
+  simularReduzido = !simularReduzido;
+  e.target.textContent = `Reduzir movimento: ${simularReduzido ? "sim" : "não"}`;
+  iniciar();
+};
+$("#copy").onclick = async () => {
+  const json = JSON.stringify({ variante, fonte, ...cfg }, null, 2);
+  const dump = $("#dump");
+  try {
+    await navigator.clipboard.writeText(json);
+    $("#copy").textContent = "Copiado ✓";
+    setTimeout(() => ($("#copy").textContent = "Copiar valores"), 1500);
+  } catch {
+    // http pela rede local não é contexto seguro: mostra o texto para copiar à mão
+    dump.style.display = "block";
+    dump.value = json;
+    dump.focus();
+    dump.select();
+  }
+};
+mq.addEventListener("change", iniciar);
+let resizeT;
+addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(iniciar, 200); });
+
+// começa só depois das fontes (o Giro mede a altura dos dígitos)
+aplicarFonte();
+montarPainel();
+document.body.dataset.variant = variante;
+$("#variantLabel").textContent = `${variante} · ${VARIANTES[variante]}`;
+Promise.all([document.fonts.load('1em "DSEG7"'), document.fonts.ready]).then(iniciar);
+</script>
+</body>
+</html>

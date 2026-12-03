@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "contador-prototype",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["prototypes/contador-PROTOTYPE/serve.mjs"],
+      "port": 4321
+    }
+  ]
+}
