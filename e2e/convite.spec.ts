@@ -83,6 +83,21 @@ test.describe('Convite', () => {
       expect(await supabase.pedidos[0].headerValue('authorization')).toBeNull();
     });
 
+    test('a confirmação e o erro aparecem dentro da tela, sem precisar rolar', async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 600 });
+      await preencher(page, 'Bia', 'Te amo!');
+      await page.getByLabel('Sua foto').setInputFiles(await fotoDe(page, 400, 400));
+
+      supabase.responderCom(500);
+      await enviar(page);
+      await expect(page.getByText('Não consegui enviar agora')).toBeInViewport({ ratio: 1 });
+
+      supabase.responderCom(201);
+      await page.getByRole('button', { name: 'Tentar de novo' }).click();
+      await expect(page.getByText('Depoimento salvo!')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByText('não precisa enviar de novo')).toBeInViewport({ ratio: 1 });
+    });
+
     test('depois de salvo, não dá para enviar de novo', async ({ page }) => {
       await preencher(page, 'Tia Lúcia', 'Parabéns!');
 
