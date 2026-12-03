@@ -23,6 +23,12 @@ test.describe('Fora dos buscadores', () => {
     });
   }
 
+  test('o Convite também sai com noindex, nofollow', async ({ request }) => {
+    const resposta = await request.get('/convite/');
+
+    expect(await resposta.text()).toMatch(/<meta name="robots" content="noindex, nofollow"\s*\/?>/);
+  });
+
   test('o robots.txt bloqueia tudo', async ({ request }) => {
     const resposta = await request.get('/robots.txt');
 

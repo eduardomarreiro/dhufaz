@@ -1,0 +1,102 @@
+<main class="convite">
+  <header>
+    <h1>{{ textos.titulo }}</h1>
+    @for (paragrafo of textos.apresentacao; track paragrafo) {
+      <p>{{ paragrafo }}</p>
+    }
+  </header>
+
+  <form novalidate (submit)="enviar($event)">
+    <fieldset [disabled]="travado()">
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input
+          #campoDoNome
+          id="nome"
+          type="text"
+          autocomplete="name"
+          required
+          [maxLength]="limiteDoNome"
+          [value]="nome()"
+          (input)="escreverNome(campoDoNome.value)"
+          [attr.aria-invalid]="faltaNome()"
+          [attr.aria-describedby]="faltaNome() ? 'falta-nome' : null"
+        />
+        @if (faltaNome()) {
+          <p class="problema" id="falta-nome">Escreva o seu nome.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="texto">Seu depoimento</label>
+        <textarea
+          #campoDoTexto
+          id="texto"
+          rows="7"
+          required
+          [maxLength]="limiteDoTexto"
+          [value]="texto()"
+          (input)="escreverTexto(campoDoTexto.value)"
+          [attr.aria-invalid]="faltaTexto()"
+          [attr.aria-describedby]="faltaTexto() ? 'falta-texto contador' : 'contador'"
+        ></textarea>
+        <div class="rodape-do-campo">
+          @if (faltaTexto()) {
+            <p class="problema" id="falta-texto">Escreva o seu depoimento.</p>
+          }
+          <p class="contador" id="contador">{{ texto().length }} / {{ limiteDoTexto }}</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="foto">Sua foto <span class="opcional">(opcional)</span></label>
+        <input
+          #campoDaFoto
+          id="foto"
+          type="file"
+          accept="image/*"
+          (change)="escolherFoto(campoDaFoto.files?.[0] ?? null)"
+        />
+        @if (amostraDaFoto(); as amostra) {
+          <div class="amostra">
+            <img [src]="amostra" alt="Foto escolhida" />
+            <button type="button" class="discreto" (click)="tirarFoto()">Tirar a foto</button>
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="enviar">
+        @switch (envio()) {
+          @case ('enviando') {
+            Enviando…
+          }
+          @case ('salvo') {
+            Enviado
+          }
+          @case ('falhou') {
+            Tentar de novo
+          }
+          @default {
+            Enviar
+          }
+        }
+      </button>
+    </fieldset>
+
+    <div role="status">
+      @if (envio() === 'salvo') {
+        <p class="confirmacao">
+          <strong>{{ textos.confirmacao.titulo }}</strong>
+          {{ textos.confirmacao.texto }}
+        </p>
+      }
+    </div>
+    <div role="alert">
+      @if (envio() === 'falhou') {
+        <p class="falha">{{ textos.falhaNoEnvio }}</p>
+      } @else if (envio() === 'foto-ilegivel') {
+        <p class="falha">Não consegui abrir essa foto. Escolha outra ou envie sem foto.</p>
+      }
+    </div>
+  </form>
+</main>

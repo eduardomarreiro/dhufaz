@@ -42,6 +42,31 @@ direto do arquivo.
 O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplacements` em
 `angular.json`). Ao adicionar um campo ao modelo, preencha os dois arquivos.
 
+## Convite e Supabase
+
+Os Convidados escrevem em **`/convite`**, que fica aberto mesmo durante a Contagem Regressiva.
+Os Depoimentos são salvos no Supabase (ver `docs/adr/0002`), e todo o acesso passa por
+`src/app/depoimentos/depoimentos-no-supabase.ts`.
+
+Para montar o Supabase (uma vez):
+
+1. Crie um projeto no plano gratuito em [supabase.com](https://supabase.com).
+2. No **SQL Editor**, rode o arquivo `supabase/migrations/20261202000000_depoimentos.sql`. Ele cria
+   a tabela, o balde de fotos e as regras de acesso: o público só insere; ler, editar e apagar
+   exigem a chave privada.
+3. Informe na Vercel (**Settings → Environment Variables**) e publique de novo:
+
+   | Variável | Valor (em **Settings → API** no Supabase) |
+   |---|---|
+   | `SUPABASE_URL` | a URL do projeto, `https://xxxx.supabase.co` |
+   | `SUPABASE_CHAVE_PUBLICA` | a chave **publishable** (ou a `anon`) |
+
+Para usar o Convite nesta máquina, ponha as mesmas duas variáveis num `.env.local` (fora do git).
+Elas são gravadas no site durante o build (`scripts/ng-com-supabase.mjs`), que recusa a chave
+privada. **A chave privada nunca vai para o repositório nem para essas variáveis.**
+
+Para esconder um Depoimento, desmarque `visivel` na tabela `depoimentos`, no painel do Supabase.
+
 ## Peças compartilhadas
 
 - **Relógio** (`src/app/relogio/relogio.ts`): a única fonte de "agora". Também define o fuso fixo
