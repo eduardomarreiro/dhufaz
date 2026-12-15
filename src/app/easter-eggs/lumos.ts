@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
-import { Espaco, cobreOQueNadaPodeCobrir, maiorEspacoLivre } from '../perfil/nada-por-cima';
+import { PorCima, aparicao, sobreOVideo } from '../perfil/por-cima-do-perfil';
 import { RegistroDeEasterEggs } from './registro';
 
 /** Quanto o dedo pode escorregar, em px, sem desistir do toque longo. */
@@ -13,8 +13,6 @@ const CEU = 'html, body, dhu-perfil, main.perfil, section.secao';
 interface Luz {
   x: number;
   y: number;
-  /** A luz em volta do dedo se apaga se fosse cobrir o vídeo do Player (ADR-0001). */
-  visivel: boolean;
 }
 
 /**
@@ -28,30 +26,23 @@ interface Luz {
 @Component({
   selector: 'dhu-lumos',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PorCima],
   host: {
     '(document:pointerdown)': 'encostar($event)',
     '(document:pointermove)': 'mover($event)',
     '(document:pointerup)': 'soltar($event)',
     '(document:pointercancel)': 'soltar($event)',
     '(document:contextmenu)': 'semMenu($event)',
-    '(window:scroll)': 'reposicionar()',
-    '(window:resize)': 'reposicionar()',
   },
   template: `
     @if (luz(); as luz) {
-      @if (luz.visivel) {
+      @if (!luzSobreOVideo()) {
         <div class="luz" [style.left.px]="luz.x" [style.top.px]="luz.y"></div>
       }
     }
     <div role="status">
-      @if (espaco(); as espaco) {
-        <div
-          class="revelacao"
-          [style.left.px]="espaco.left"
-          [style.top.px]="espaco.top"
-          [style.width.px]="espaco.width"
-          [style.height.px]="espaco.height"
-        >
+      @if (revelacao.lugar()) {
+        <div class="revelacao" [dhuPorCima]="revelacao">
           <p class="frase">{{ conteudo.frase }}</p>
           @if (conteudo.provisorio) {
             <p class="provisorio">{{ conteudo.provisorio }}</p>
@@ -63,7 +54,7 @@ interface Luz {
   styles: `
     .luz {
       position: fixed;
-      z-index: 14;
+      z-index: var(--camada-lumos);
       width: ${RAIO_DA_LUZ_PX * 2}px;
       height: ${RAIO_DA_LUZ_PX * 2}px;
       margin: -${RAIO_DA_LUZ_PX}px 0 0 -${RAIO_DA_LUZ_PX}px;
@@ -81,8 +72,7 @@ interface Luz {
     }
 
     .revelacao {
-      position: fixed;
-      z-index: 14;
+      z-index: var(--camada-lumos);
       display: grid;
       place-content: center;
       gap: 0.8rem;
@@ -135,8 +125,13 @@ export class Lumos {
   private readonly registro = inject(RegistroDeEasterEggs);
 
   protected readonly luz = signal<Luz | undefined>(undefined);
-  /** Onde a frase aparece, enquanto a varinha está acesa. */
-  protected readonly espaco = signal<Espaco | undefined>(undefined);
+  /** A luz em volta do dedo se apaga se fosse cobrir o vídeo do Player (ADR-0001). */
+  protected readonly luzSobreOVideo = sobreOVideo(() => {
+    const luz = this.luz();
+    return luz && caixaDaLuz(luz);
+  });
+  /** A frase, no maior espaço livre da tela enquanto a varinha está acesa. */
+  protected readonly revelacao = aparicao();
 
   private toque?: { ponteiro: number; x: number; y: number };
   private esperando?: ReturnType<typeof setTimeout>;
@@ -161,7 +156,7 @@ export class Lumos {
     const toque = this.toque;
     if (toque?.ponteiro !== evento.pointerId) return;
     if (this.luz()) {
-      this.luz.set(luzEm(evento.clientX, evento.clientY));
+      this.luz.set({ x: evento.clientX, y: evento.clientY });
     } else if (Math.hypot(evento.clientX - toque.x, evento.clientY - toque.y) > TOLERANCIA_PX) {
       this.desistir();
     }
@@ -177,14 +172,9 @@ export class Lumos {
     if (this.toque) evento.preventDefault();
   }
 
-  /** Se a página rolar com a varinha acesa, a frase continua fora do vídeo. */
-  protected reposicionar(): void {
-    if (this.espaco()) this.espaco.set(maiorEspacoLivre());
-  }
-
   private acender(x: number, y: number): void {
-    this.luz.set(luzEm(x, y));
-    this.espaco.set(maiorEspacoLivre());
+    this.luz.set({ x, y });
+    this.revelacao.mostrar();
     this.registro.encontrar('lumos');
   }
 
@@ -193,16 +183,15 @@ export class Lumos {
     clearTimeout(this.esperando);
     this.toque = undefined;
     this.luz.set(undefined);
-    this.espaco.set(undefined);
+    this.revelacao.esconder();
   }
 }
 
-function luzEm(x: number, y: number): Luz {
-  const caixa = {
+function caixaDaLuz({ x, y }: Luz) {
+  return {
     left: x - RAIO_DA_LUZ_PX,
     top: y - RAIO_DA_LUZ_PX,
     right: x + RAIO_DA_LUZ_PX,
     bottom: y + RAIO_DA_LUZ_PX,
   };
-  return { x, y, visivel: !cobreOQueNadaPodeCobrir(caixa) };
 }

@@ -27,7 +27,7 @@ import { Sons } from './sons';
       position: fixed;
       right: calc(env(safe-area-inset-right) + 0.75rem);
       bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
-      z-index: 10;
+      z-index: var(--camada-controles);
     }
 
     button {

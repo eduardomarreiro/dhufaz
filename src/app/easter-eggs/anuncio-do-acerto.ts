@@ -1,12 +1,17 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
   effect,
   inject,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
+import { Espaco, PorCima, aparicao } from '../perfil/por-cima-do-perfil';
 import { Placar, RegistroDeEasterEggs } from './registro';
 
 /** Quanto tempo o anúncio fica na tela, em milissegundos. */
@@ -15,12 +20,16 @@ const DURACAO_DO_ANUNCIO_MS = 3200;
 /**
  * O Acerto de um Easter egg: um selo verde no alto da tela, "Segredo encontrado!" com o
  * placar, que some sozinho. O som vem do registro.
+ *
+ * Ele fica no alto, centrado, e só sai dali se a tela do Player estiver por baixo: aí vai
+ * para o maior espaço livre, como as outras aparições (ADR-0001).
  */
 @Component({
   selector: 'dhu-anuncio-do-acerto',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PorCima],
   template: `
-    <p class="anuncio" role="status">
+    <p #faixa class="anuncio" role="status" [dhuPorCima]="anuncio">
       @if (placar(); as placar) {
         <span class="selo">
           {{ textos.encontrado }}
@@ -35,7 +44,7 @@ const DURACAO_DO_ANUNCIO_MS = 3200;
       top: calc(env(safe-area-inset-top) + 0.75rem);
       left: 0;
       right: 0;
-      z-index: 20;
+      z-index: var(--camada-topo);
       display: flex;
       justify-content: center;
       pointer-events: none;
@@ -88,19 +97,49 @@ export class AnuncioDoAcerto {
   protected readonly textos = inject(CONTEUDO).easterEggs;
   private readonly registro = inject(RegistroDeEasterEggs);
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly faixa = viewChild<ElementRef<HTMLElement>>('faixa');
+
   /** O placar logo depois da descoberta, enquanto o anúncio está na tela. */
   protected readonly placar = signal<Placar | undefined>(undefined);
+  protected readonly anuncio = aparicao({
+    duracaoMs: DURACAO_DO_ANUNCIO_MS,
+    aoEsconder: () => this.placar.set(undefined),
+  });
 
   constructor() {
     // Só as descobertas de depois que o anúncio passou a existir.
     const jaAnunciadas = this.registro.descobertas();
-    let esconder: ReturnType<typeof setTimeout> | undefined;
     effect(() => {
       if (this.registro.descobertas() === jaAnunciadas) return;
-      this.placar.set(this.registro.placar());
-      clearTimeout(esconder);
-      esconder = setTimeout(() => this.placar.set(undefined), DURACAO_DO_ANUNCIO_MS);
+      const placar = this.registro.placar();
+      untracked(() => {
+        // O selo nasce escondido, onde o CSS o põe; com ele no DOM, dá para medir onde está.
+        this.anuncio.esconder();
+        this.placar.set(placar);
+        afterNextRender(
+          () => {
+            const caixa = this.ondeOSeloEsta();
+            if (caixa) this.anuncio.mostrar(caixa);
+          },
+          { injector: this.injector },
+        );
+      });
     });
-    inject(DestroyRef).onDestroy(() => clearTimeout(esconder));
+  }
+
+  /** A caixa do selo no alto da tela, antes de qualquer desvio. */
+  private ondeOSeloEsta(): Espaco | undefined {
+    const faixa = this.faixa()?.nativeElement;
+    if (!faixa) return undefined;
+    const topo = this.host.nativeElement.getBoundingClientRect();
+    // Um pixel a mais na largura: `offsetWidth` arredonda, e o texto não pode quebrar.
+    return {
+      left: topo.left + faixa.offsetLeft,
+      top: topo.top + faixa.offsetTop,
+      width: faixa.offsetWidth + 1,
+      height: faixa.offsetHeight,
+    };
   }
 }

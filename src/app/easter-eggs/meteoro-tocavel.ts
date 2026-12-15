@@ -9,11 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
-import {
-  Espaco,
-  cobreOQueNadaPodeCobrir,
-  desviarDoQueNadaPodeCobrir,
-} from '../perfil/nada-por-cima';
+import { PorCima, aparicao, cobreOVideo } from '../perfil/por-cima-do-perfil';
 import { Sons } from '../som/sons';
 import { RegistroDeEasterEggs } from './registro';
 
@@ -47,24 +43,17 @@ const PEDIDO_REM = { largura: 14, altura: 2.5 };
 @Component({
   selector: 'dhu-meteoro-tocavel',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PorCima],
   host: {
     '(document:pointerdown)': 'tocou($event)',
-    '(window:scroll)': 'desviarOPedido()',
-    '(window:resize)': 'desviarOPedido()',
   },
   template: `
     @if (passando()) {
       <span #meteoro class="meteoro" data-testid="meteoro-tocavel" aria-hidden="true"></span>
     }
     <div role="status">
-      @if (pedido(); as pedido) {
-        <p
-          class="pedido"
-          [style.left.px]="pedido.left"
-          [style.top.px]="pedido.top"
-          [style.width.px]="pedido.width"
-          [style.height.px]="pedido.height"
-        >
+      @if (pedido.lugar()) {
+        <p class="pedido" [dhuPorCima]="pedido">
           {{ textos.pedido }}
         </p>
       }
@@ -75,7 +64,7 @@ const PEDIDO_REM = { largura: 14, altura: 2.5 };
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 12;
+      z-index: var(--camada-meteoro);
       width: 3.5rem;
       height: 2.75rem;
       pointer-events: none;
@@ -114,8 +103,7 @@ const PEDIDO_REM = { largura: 14, altura: 2.5 };
     }
 
     .pedido {
-      position: fixed;
-      z-index: 12;
+      z-index: var(--camada-meteoro);
       margin: 0;
       font-family: var(--fonte-display);
       font-style: italic;
@@ -153,11 +141,10 @@ export class MeteoroTocavel {
   private readonly meteoro = viewChild<ElementRef<HTMLElement>>('meteoro');
 
   protected readonly passando = signal(false);
-  /** Onde o "faça um pedido" aparece: onde o meteoro foi tocado, fora do vídeo. */
-  protected readonly pedido = signal<Espaco | undefined>(undefined);
+  /** O "faça um pedido": onde o meteoro foi tocado, ou fora do vídeo se ele estiver ali. */
+  protected readonly pedido = aparicao({ duracaoMs: PEDIDO_MS });
 
   private proximaPassagem?: ReturnType<typeof setTimeout>;
-  private apagarPedido?: ReturnType<typeof setTimeout>;
   private quadro = 0;
   private inicio?: number;
 
@@ -165,7 +152,6 @@ export class MeteoroTocavel {
     afterNextRender(() => this.agendar(PRIMEIRA_PASSAGEM_MS));
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.proximaPassagem);
-      clearTimeout(this.apagarPedido);
       cancelAnimationFrame(this.quadro);
     });
   }
@@ -185,23 +171,13 @@ export class MeteoroTocavel {
     this.terminar();
     const rem = tamanhoDoRem();
     const altura = PEDIDO_REM.altura * rem;
-    this.pedido.set(
-      desviarDoQueNadaPodeCobrir({
-        left: caixa.left,
-        top: caixa.top + caixa.height / 2 - altura / 2,
-        width: PEDIDO_REM.largura * rem,
-        height: altura,
-      }),
-    );
+    this.pedido.mostrar({
+      left: caixa.left,
+      top: caixa.top + caixa.height / 2 - altura / 2,
+      width: PEDIDO_REM.largura * rem,
+      height: altura,
+    });
     this.registro.encontrar('meteoro');
-    clearTimeout(this.apagarPedido);
-    this.apagarPedido = setTimeout(() => this.pedido.set(undefined), PEDIDO_MS);
-  }
-
-  /** Com a rolagem, a tela do Player pode chegar até o "faça um pedido": ele sai da frente. */
-  protected desviarOPedido(): void {
-    const pedido = this.pedido();
-    if (pedido) this.pedido.set(desviarDoQueNadaPodeCobrir(pedido));
   }
 
   private agendar(espera: number): void {
@@ -244,7 +220,7 @@ export class MeteoroTocavel {
       right: x + Math.max(meteoro.offsetWidth, cauda * Math.cos(radianos) + 10),
       bottom: y + meteoro.offsetHeight,
     };
-    meteoro.style.visibility = cobreOQueNadaPodeCobrir(caixa) ? 'hidden' : 'visible';
+    meteoro.style.visibility = cobreOVideo(caixa) ? 'hidden' : 'visible';
   }
 
   /** Fim da passagem, tocado ou não: o próximo vem depois do intervalo. */

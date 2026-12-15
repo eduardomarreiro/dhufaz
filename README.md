@@ -86,8 +86,9 @@ Easter egg.
   plano) para ele aparecer na volta.
 - `ohana`: o nome da ponta dobrada da capa da agenda e a `frase` escondida embaixo dela.
 
-O meteoro, a luz do Lumos e os cartões desviam do vídeo do Player (`src/app/perfil/nada-por-cima.ts`),
-como manda o ADR-0001.
+O meteoro, a luz do Lumos, os cartões e o anúncio do Acerto desviam do vídeo do Player pelo módulo
+`src/app/perfil/por-cima-do-perfil.ts`, como manda o ADR-0001: quem aparece só diz o gatilho e o
+conteúdo. A ordem das camadas fixas sobre o Perfil (`--camada-*`) fica em `src/styles.css`.
 
 ## Mural
 

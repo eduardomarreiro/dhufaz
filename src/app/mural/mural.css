@@ -68,7 +68,7 @@
   }
 
   li:has(.polaroide:hover) {
-    z-index: 20 !important;
+    z-index: var(--camada-topo) !important;
   }
 }
 

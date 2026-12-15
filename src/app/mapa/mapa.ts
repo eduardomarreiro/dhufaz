@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
-import { cobreOQueNadaPodeCobrir } from '../perfil/nada-por-cima';
+import { sobreOVideo } from '../perfil/por-cima-do-perfil';
 
 /** Um lugar do Mapa: uma seção do Perfil, com o título e o número do seu cartão. */
 export interface LugarDoMapa {
@@ -51,7 +51,9 @@ export class Mapa {
   /** O id da seção onde a Dhu está, acompanhado pela rolagem. */
   protected readonly atual = signal<string | undefined>(undefined);
   /** O gatilho cruza a tela do Player e some, para nada ficar por cima do vídeo. */
-  protected readonly sobreOVideo = signal(false);
+  protected readonly sobreOVideo = sobreOVideo(() =>
+    this.gatilho().nativeElement.getBoundingClientRect(),
+  );
 
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
   private readonly gatilho = viewChild.required<ElementRef<HTMLButtonElement>>('gatilho');
@@ -66,7 +68,6 @@ export class Mapa {
       };
       const acompanharAgora = () => {
         this.atual.set(this.secaoAtual());
-        this.sobreOVideo.set(this.gatilhoSobreOVideo());
       };
       acompanharAgora();
       addEventListener('scroll', acompanhar, { passive: true });
@@ -119,11 +120,6 @@ export class Mapa {
     if (!secao) return;
     const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     secao.scrollIntoView({ behavior: reduzir ? 'instant' : 'smooth', block: 'start' });
-  }
-
-  /** O gatilho se esconde enquanto cruza a tela do Player (ADR-0001). */
-  private gatilhoSobreOVideo(): boolean {
-    return cobreOQueNadaPodeCobrir(this.gatilho().nativeElement.getBoundingClientRect());
   }
 
   private secaoAtual(): string | undefined {

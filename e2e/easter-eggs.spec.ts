@@ -236,6 +236,45 @@ test.describe('Por que roxo?', () => {
   });
 });
 
+test.describe('Anúncio do Acerto', () => {
+  test('com a tela do Player sob o alto da página, o anúncio não fica por cima do vídeo', async ({
+    page,
+    isMobile,
+  }) => {
+    await abrirParado(page, NO_DIA);
+    await entrarPelaIntro(page);
+    const tela = page.getByTestId('tela-do-player');
+
+    // O pior caso: a tela do Player encostada no alto, bem onde o anúncio costuma ficar.
+    await tela.evaluate((no) => no.scrollIntoView({ block: 'start' }));
+    await passar(page, 100);
+    if (isMobile) {
+      // Sem isto o teste passaria à toa: o selo, no seu lugar de sempre, cairia sobre o vídeo.
+      const antes = (await tela.boundingBox())!;
+      const { largura } = await page.evaluate(() => ({ largura: innerWidth }));
+      expect(antes.y).toBeLessThanOrEqual(12);
+      expect(antes.y + antes.height).toBeGreaterThan(48);
+      expect(antes.x).toBeLessThanOrEqual(largura / 2);
+      expect(antes.x + antes.width).toBeGreaterThanOrEqual(largura / 2);
+    }
+    // O clique vem do DOM: o botão está fora da tela depois dessa rolagem.
+    await page
+      .getByRole('button', { name: 'roxo de exemplo' })
+      .evaluate((no) => (no as HTMLElement).click());
+    await passar(page, 100);
+
+    await expect(anuncio(page)).toBeVisible();
+    const selo = (await anuncio(page).boundingBox())!;
+    const video = (await tela.boundingBox())!;
+    const seCruzam =
+      selo.x < video.x + video.width &&
+      video.x < selo.x + selo.width &&
+      selo.y < video.y + video.height &&
+      video.y < selo.y + selo.height;
+    expect(seCruzam).toBe(false);
+  });
+});
+
 test.describe('Ohana', () => {
   test('a ponta dobrada na capa da agenda esconde o "Ohana" e é um Acerto', async ({ page }) => {
     await abrirParado(page, NO_DIA);

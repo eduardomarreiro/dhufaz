@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
-import { Espaco, maiorEspacoLivre } from '../perfil/nada-por-cima';
+import { PorCima, aparicao } from '../perfil/por-cima-do-perfil';
 import { Relogio } from '../relogio/relogio';
 import { RegistroDeEasterEggs } from './registro';
 
@@ -18,21 +18,14 @@ const DURACAO_DO_CARTAO_MS = 3500;
 @Component({
   selector: 'dhu-muitas-horas-depois',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PorCima],
   host: {
     '(document:visibilitychange)': 'mudouAVisibilidade()',
-    '(window:scroll)': 'reposicionar()',
-    '(window:resize)': 'reposicionar()',
   },
   template: `
     <div role="status">
-      @if (espaco(); as espaco) {
-        <p
-          class="cartao"
-          [style.left.px]="espaco.left"
-          [style.top.px]="espaco.top"
-          [style.width.px]="espaco.width"
-          [style.height.px]="espaco.height"
-        >
+      @if (cartao.lugar()) {
+        <p class="cartao" [dhuPorCima]="cartao">
           <span class="texto">{{ conteudo.cartao }}</span>
         </p>
       }
@@ -40,8 +33,7 @@ const DURACAO_DO_CARTAO_MS = 3500;
   `,
   styles: `
     .cartao {
-      position: fixed;
-      z-index: 15;
+      z-index: var(--camada-passagem-de-tempo);
       display: grid;
       place-items: center;
       margin: 0;
@@ -94,20 +86,10 @@ export class MuitasHorasDepois {
   private readonly relogio = inject(Relogio);
   private readonly registro = inject(RegistroDeEasterEggs);
 
-  /** Onde o cartão está, enquanto está na tela. */
-  protected readonly espaco = signal<Espaco | undefined>(undefined);
+  /** O cartão, no maior espaço livre da tela, pelo tempo de `DURACAO_DO_CARTAO_MS`. */
+  protected readonly cartao = aparicao({ duracaoMs: DURACAO_DO_CARTAO_MS });
 
   private saiuEm?: number;
-  private esconder?: ReturnType<typeof setTimeout>;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.esconder));
-  }
-
-  /** Se a página rolar com o cartão na tela, ele continua fora do vídeo. */
-  protected reposicionar(): void {
-    if (this.espaco()) this.espaco.set(maiorEspacoLivre());
-  }
 
   protected mudouAVisibilidade(): void {
     const agora = this.relogio.atualizar();
@@ -119,9 +101,7 @@ export class MuitasHorasDepois {
     this.saiuEm = undefined;
     if (saiuEm === undefined || agora - saiuEm < this.conteudo.minimoFora * 1000) return;
 
-    this.espaco.set(maiorEspacoLivre());
+    this.cartao.mostrar();
     this.registro.encontrar('muitasHorasDepois');
-    clearTimeout(this.esconder);
-    this.esconder = setTimeout(() => this.espaco.set(undefined), DURACAO_DO_CARTAO_MS);
   }
 }

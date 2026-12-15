@@ -87,6 +87,16 @@
   --texto-suave: rgb(239 230 255 / 0.62);
   --alerta: #ffb4a8;
 
+  /*
+   * A ordem do que fica fixo sobre o Perfil, de baixo para cima. Cada um usa o seu nome em
+   * vez de um número solto, para a pilha poder ser lida (e mudada) num lugar só.
+   */
+  --camada-controles: 10; /* botão de som e gatilho do Mapa */
+  --camada-meteoro: 12;
+  --camada-lumos: 14;
+  --camada-passagem-de-tempo: 15; /* "Muitas horas depois…" */
+  --camada-topo: 20; /* anúncio do Acerto e painel do Mapa */
+
   --fonte-display: 'Instrument Serif', Georgia, serif;
   --fonte-texto: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fonte-lcd: 'DSEG7', ui-monospace, monospace;
