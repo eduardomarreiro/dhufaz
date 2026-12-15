@@ -9,7 +9,7 @@ export const conteudo: Conteudo = {
     titulo: 'Escreva para a Dhu',
     apresentacao: [
       'Este é um presente de aniversário da Dhu, e o seu depoimento vai fazer parte dele.',
-      'Escreva até 20/12.',
+      'Escreva até 26/12.',
       'É surpresa: não conte nada para ela.',
     ],
     rotulos: {
