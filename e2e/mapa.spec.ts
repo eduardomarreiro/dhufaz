@@ -1,24 +1,25 @@
 import { Page, expect, test } from '@playwright/test';
-import { abrirEm, emBrasilia, entrarPelaIntro } from './apoio';
+import { abrirEm, emBrasilia, entrarPelaIntro, exemplo } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 
+const { cartoesDeTitulo } = exemplo.perfil;
 const LUGARES = [
-  'Aquele em que o Contador de exemplo gira',
-  'Aquele em que o Quem sou eu de exemplo aparece',
-  'Aquele em que o Mural de exemplo é colado',
-  'Aquele em que o Player de exemplo toca',
-  'Aquele em que os Depoimentos de exemplo chegam',
-  'Aquele em que o Recado de exemplo é lido',
-  'Aquele em que os créditos de exemplo sobem',
+  cartoesDeTitulo.contador,
+  cartoesDeTitulo.quemSouEu,
+  cartoesDeTitulo.mural,
+  cartoesDeTitulo.player,
+  cartoesDeTitulo.depoimentos,
+  cartoesDeTitulo.recado,
+  cartoesDeTitulo.creditos,
 ];
 
 function gatilho(page: Page) {
-  return page.getByRole('button', { name: 'Juro de exemplo não fazer nada de bom' });
+  return page.getByRole('button', { name: exemplo.mapa.abrir });
 }
 
 function mapa(page: Page) {
-  return page.getByRole('dialog', { name: 'Mapa de exemplo' });
+  return page.getByRole('dialog', { name: exemplo.mapa.titulo });
 }
 
 test.describe('Mapa', () => {
@@ -49,7 +50,7 @@ test.describe('Mapa', () => {
   test('as pegadas com "Dhulyanne" marcam a seção onde a Dhu está', async ({ page }) => {
     await gatilho(page).click();
     await expect(lugarAtual(page)).toHaveText(new RegExp(LUGARES[0]));
-    await expect(pegadas(page)).toContainText('Dhulyanne de exemplo');
+    await expect(pegadas(page)).toContainText(exemplo.mapa.pegadas);
     await botaoDeFechar(page).click();
 
     await rolarAte(page, 'recado');
@@ -171,7 +172,7 @@ test.describe('Mapa', () => {
 });
 
 function botaoDeFechar(page: Page) {
-  return mapa(page).getByRole('button', { name: 'Malfeito de exemplo feito' });
+  return mapa(page).getByRole('button', { name: exemplo.mapa.fechar });
 }
 
 function lugarAtual(page: Page) {

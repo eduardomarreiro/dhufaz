@@ -1,16 +1,12 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { abrirEm, deslizar, emBrasilia, entrarPelaIntro } from './apoio';
+import { abrirEm, deslizar, emBrasilia, entrarPelaIntro, exemplo } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 
 /** As fotos do conteúdo de exemplo, na ordem do conteúdo. */
-const FOTOS = [
-  'Foto de exemplo: a praia',
-  'Foto de exemplo: o bolo',
-  'Foto de exemplo: o show',
-  'Foto de exemplo: a formatura',
-  'Foto de exemplo: a estrada',
-];
+const [praia, bolo, show, , estrada] = exemplo.mural.fotos;
+const FOTOS = exemplo.mural.fotos.map((foto) => foto.descricao);
+const { textos } = exemplo.mural;
 
 test.describe('Mural', () => {
   test('mostra as fotos na ordem do conteúdo', async ({ page }) => {
@@ -62,7 +58,7 @@ test.describe('Mural', () => {
 
     // Sob demanda: quanto antes do Mural o navegador começa a baixar é escolha dele
     // (o WebKit do iPhone começa bem antes), então o teste confere o pedido de "lazy".
-    const mural = page.getByRole('region', { name: 'Aquele em que o Mural de exemplo é colado' });
+    const mural = page.getByRole('region', { name: exemplo.perfil.cartoesDeTitulo.mural });
     const primeira = polaroides(mural).first().getByRole('img');
     for (const foto of await polaroides(mural).getByRole('img').all()) {
       await expect(foto).toHaveAttribute('loading', 'lazy');
@@ -88,7 +84,7 @@ test.describe('Mural', () => {
 
       const visor = visorDe(page);
       await expect(visor).toBeVisible();
-      await expect(fotoNoVisor(visor)).toHaveAttribute('alt', 'Foto de exemplo: o show');
+      await expect(fotoNoVisor(visor)).toHaveAttribute('alt', show.descricao);
       await expect(visor.getByTestId('numeracao-do-visor')).toHaveText('03/05');
     });
 
@@ -97,14 +93,14 @@ test.describe('Mural', () => {
       await polaroides(mural).nth(0).click();
       const visor = visorDe(page);
 
-      await visor.getByRole('button', { name: 'Anterior de exemplo' }).click();
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: a estrada', '05/05');
+      await visor.getByRole('button', { name: textos.anterior }).click();
+      await esperarFotoNoVisor(visor, estrada.descricao, '05/05');
 
-      await visor.getByRole('button', { name: 'Próxima de exemplo' }).click();
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: a praia', '01/05');
+      await visor.getByRole('button', { name: textos.proxima }).click();
+      await esperarFotoNoVisor(visor, praia.descricao, '01/05');
 
-      await visor.getByRole('button', { name: 'Próxima de exemplo' }).click();
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await visor.getByRole('button', { name: textos.proxima }).click();
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
     });
 
     test('no teclado, as setas navegam e o Esc fecha, voltando à foto vista por último', async ({
@@ -113,13 +109,13 @@ test.describe('Mural', () => {
       const mural = await abrirMural(page);
       await polaroides(mural).nth(1).click();
       const visor = visorDe(page);
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
 
       await page.keyboard.press('ArrowRight');
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o show', '03/05');
+      await esperarFotoNoVisor(visor, show.descricao, '03/05');
       await page.keyboard.press('ArrowLeft');
       await page.keyboard.press('ArrowLeft');
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: a praia', '01/05');
+      await esperarFotoNoVisor(visor, praia.descricao, '01/05');
 
       await page.keyboard.press('Escape');
       await expect(visor).toBeHidden();
@@ -131,8 +127,8 @@ test.describe('Mural', () => {
       await polaroides(mural).nth(3).click();
       const visor = visorDe(page);
 
-      await visor.getByRole('button', { name: 'Próxima de exemplo' }).click();
-      await visor.getByRole('button', { name: 'Fechar de exemplo' }).click();
+      await visor.getByRole('button', { name: textos.proxima }).click();
+      await visor.getByRole('button', { name: textos.fechar }).click();
 
       await expect(visor).toBeHidden();
       await expect(polaroides(mural).nth(4)).toBeFocused();
@@ -142,18 +138,18 @@ test.describe('Mural', () => {
       const mural = await abrirMural(page);
       await polaroides(mural).nth(1).click();
       const visor = visorDe(page);
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
 
       await deslizar(visor.getByTestId('tela-do-visor'), -120);
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o show', '03/05');
+      await esperarFotoNoVisor(visor, show.descricao, '03/05');
 
       await deslizar(visor.getByTestId('tela-do-visor'), 120);
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
 
       // Um toque sem arrastar, ou um arraste mais vertical que lateral, não troca de foto.
       await deslizar(visor.getByTestId('tela-do-visor'), 4);
       await deslizar(visor.getByTestId('tela-do-visor'), 60, 90);
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
     });
 
     test('Legenda, data laranja e crédito aparecem só quando o conteúdo os tem', async ({
@@ -167,17 +163,17 @@ test.describe('Mural', () => {
       const credito = visor.getByRole('link');
 
       // A praia tem tudo.
-      await expect(legenda).toHaveText('Legenda de exemplo da praia');
+      await expect(legenda).toHaveText(praia.legenda!);
       await expect(data).toHaveText("'19 01 15");
       await expect(data).toHaveCSS('color', 'rgb(255, 154, 46)');
-      await expect(visor.getByText(/Foto de exemplo de/)).toHaveText(
-        'Foto de exemplo de Fotógrafa de Exemplo no Unsplash de exemplo',
+      await expect(visor.getByText(textos.creditoAntes)).toHaveText(
+        `${textos.creditoAntes} ${praia.credito!.autor} ${textos.creditoDepois}`,
       );
-      await expect(credito).toHaveAttribute('href', 'https://unsplash.com/@exemplo');
+      await expect(credito).toHaveAttribute('href', praia.credito!.endereco);
 
       // O bolo não tem nada: nenhum rótulo nem espaço vazio no lugar.
       await page.keyboard.press('ArrowRight');
-      await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
       await expect(legenda).toHaveCount(0);
       await expect(data).toHaveCount(0);
       await expect(credito).toHaveCount(0);
@@ -185,7 +181,7 @@ test.describe('Mural', () => {
 
       // O show só tem Legenda; a formatura, só data.
       await page.keyboard.press('ArrowRight');
-      await expect(legenda).toHaveText('Legenda de exemplo do show');
+      await expect(legenda).toHaveText(show.legenda!);
       await expect(data).toHaveCount(0);
       await page.keyboard.press('ArrowRight');
       await expect(legenda).toHaveCount(0);
@@ -195,7 +191,7 @@ test.describe('Mural', () => {
 });
 
 function visorDe(page: Page): Locator {
-  return page.getByRole('dialog', { name: 'Visor de exemplo' });
+  return page.getByRole('dialog', { name: textos.visor });
 }
 
 function fotoNoVisor(visor: Locator): Locator {
@@ -257,7 +253,7 @@ async function abrirMural(page: Page): Promise<Locator> {
   await servirFotos(page);
   await abrirEm(page, NO_DIA);
   await entrarPelaIntro(page);
-  const mural = page.getByRole('region', { name: 'Aquele em que o Mural de exemplo é colado' });
+  const mural = page.getByRole('region', { name: exemplo.perfil.cartoesDeTitulo.mural });
   await mural.scrollIntoViewIfNeeded();
   return mural;
 }

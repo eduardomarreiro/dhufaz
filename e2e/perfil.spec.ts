@@ -1,26 +1,26 @@
 import { Page, expect, test } from '@playwright/test';
-import { abrirEm, emBrasilia, entrarPelaIntro, tituloDoPerfil } from './apoio';
+import { abrirEm, emBrasilia, entrarPelaIntro, exemplo, tituloDoPerfil } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
+
+const { cartoesDeTitulo } = exemplo.perfil;
 
 test.describe('Perfil', () => {
   test('mostra as seções na ordem, cada uma aberta pelo seu cartão de título', async ({ page }) => {
     await abrirEm(page, NO_DIA);
 
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      'Aquele em que a Intro de exemplo começa',
-    ]);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([cartoesDeTitulo.intro]);
 
     await entrarPelaIntro(page);
 
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      'Aquele em que o Contador de exemplo gira',
-      'Aquele em que o Quem sou eu de exemplo aparece',
-      'Aquele em que o Mural de exemplo é colado',
-      'Aquele em que o Player de exemplo toca',
-      'Aquele em que os Depoimentos de exemplo chegam',
-      'Aquele em que o Recado de exemplo é lido',
-      'Aquele em que os créditos de exemplo sobem',
+      cartoesDeTitulo.contador,
+      cartoesDeTitulo.quemSouEu,
+      cartoesDeTitulo.mural,
+      cartoesDeTitulo.player,
+      cartoesDeTitulo.depoimentos,
+      cartoesDeTitulo.recado,
+      cartoesDeTitulo.creditos,
     ]);
   });
 
@@ -28,7 +28,7 @@ test.describe('Perfil', () => {
     await abrirEm(page, NO_DIA);
 
     await expect(tituloDoPerfil(page)).toBeAttached();
-    await expect(page).toHaveTitle('Aquele em que a Dhu faz quase 23');
+    await expect(page).toHaveTitle(exemplo.perfil.tituloDaPagina);
   });
 
   test('a página não rola para os lados, do topo ao fim', async ({ page }) => {
@@ -39,9 +39,7 @@ test.describe('Perfil', () => {
     await entrarPelaIntro(page);
     expect(await larguraQueSobra(page)).toBe(0);
 
-    await page
-      .getByRole('heading', { name: 'Aquele em que os créditos de exemplo sobem' })
-      .scrollIntoViewIfNeeded();
+    await page.getByRole('heading', { name: cartoesDeTitulo.creditos }).scrollIntoViewIfNeeded();
     expect(await larguraQueSobra(page)).toBe(0);
   });
 
@@ -68,11 +66,9 @@ test.describe('Perfil', () => {
     await abrirEm(page, NO_DIA);
     await entrarPelaIntro(page);
 
-    const player = await page
-      .getByRole('region', { name: 'Aquele em que o Player de exemplo toca' })
-      .boundingBox();
+    const player = await page.getByRole('region', { name: cartoesDeTitulo.player }).boundingBox();
     const contador = await page
-      .getByRole('region', { name: 'Aquele em que o Contador de exemplo gira' })
+      .getByRole('region', { name: cartoesDeTitulo.contador })
       .boundingBox();
 
     expect(player!.x).toBeGreaterThanOrEqual(contador!.x + contador!.width);
@@ -87,14 +83,10 @@ test.describe('Perfil', () => {
     await abrirEm(page, NO_DIA);
     await entrarPelaIntro(page);
 
-    const mural = await page
-      .getByRole('region', { name: 'Aquele em que o Mural de exemplo é colado' })
-      .boundingBox();
-    const player = await page
-      .getByRole('region', { name: 'Aquele em que o Player de exemplo toca' })
-      .boundingBox();
+    const mural = await page.getByRole('region', { name: cartoesDeTitulo.mural }).boundingBox();
+    const player = await page.getByRole('region', { name: cartoesDeTitulo.player }).boundingBox();
     const depoimentos = await page
-      .getByRole('region', { name: 'Aquele em que os Depoimentos de exemplo chegam' })
+      .getByRole('region', { name: cartoesDeTitulo.depoimentos })
       .boundingBox();
 
     expect(player!.y).toBeGreaterThanOrEqual(mural!.y + mural!.height);

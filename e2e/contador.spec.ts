@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { abrirParado, emBrasilia, entrarPelaIntro, esperarFrase, passar } from './apoio';
+import { abrirParado, emBrasilia, entrarPelaIntro, esperarFrase, exemplo, passar } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 
@@ -7,20 +7,20 @@ test.describe('Intro', () => {
   test('o Perfil abre na Intro, e um único toque leva ao Contador', async ({ page }) => {
     await abrirParado(page, NO_DIA);
     await expect(
-      page.getByRole('heading', { name: 'Aquele em que a Intro de exemplo começa' }),
+      page.getByRole('heading', { name: exemplo.perfil.cartoesDeTitulo.intro }),
     ).toBeVisible();
     await expect(page.getByTestId('frase-do-contador')).toHaveCount(0);
 
     await entrarPelaIntro(page);
 
     await expect(page.getByTestId('frase-do-contador')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'entrar de exemplo' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: exemplo.intro.entrar })).toHaveCount(0);
   });
 
   test('"pular intro" é a piada: leva exatamente ao mesmo lugar', async ({ page }) => {
     await abrirParado(page, NO_DIA);
 
-    await page.getByRole('button', { name: 'pular intro de exemplo' }).click();
+    await page.getByRole('button', { name: exemplo.intro.pularIntro }).click();
     await passar(page, 100);
 
     await expect(page.getByTestId('frase-do-contador')).toBeVisible();
@@ -65,7 +65,7 @@ test.describe('Contador', () => {
     await passar(page, 8000);
     await esperarFrase(page, 'Dhuzinhafazquase23');
 
-    await page.getByRole('button', { name: 'Repetir o Contador de exemplo' }).click();
+    await page.getByRole('button', { name: exemplo.contador.repetir }).click();
 
     await passar(page, 4500);
     await esperarFrase(page, 'Dhuzinhafaz27');
@@ -78,9 +78,7 @@ test.describe('Contador', () => {
     await entrarPelaIntro(page);
     await passar(page, 4500);
 
-    await page
-      .getByRole('button', { name: 'Repetir o Contador de exemplo' })
-      .click({ force: true });
+    await page.getByRole('button', { name: exemplo.contador.repetir }).click({ force: true });
     await passar(page, 3000);
 
     await esperarFrase(page, 'Dhuzinhafazquase23');
@@ -93,7 +91,7 @@ test.describe('Contador', () => {
     await entrarPelaIntro(page);
 
     await esperarFrase(page, 'Dhuzinhafazquase23');
-    await page.getByRole('button', { name: 'Repetir o Contador de exemplo' }).click();
+    await page.getByRole('button', { name: exemplo.contador.repetir }).click();
     await passar(page, 100);
     await esperarFrase(page, 'Dhuzinhafazquase23');
   });

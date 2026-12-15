@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { abrirParado, emBrasilia, entrarPelaIntro, passar } from './apoio';
+import { abrirParado, emBrasilia, entrarPelaIntro, exemplo, passar } from './apoio';
 import { simularAudio } from './audio-simulado';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
-const DESLIGAR = { name: 'Desligar os sons de exemplo' };
-const LIGAR = { name: 'Ligar os sons de exemplo' };
-const REPETIR = { name: 'Repetir o Contador de exemplo' };
+const DESLIGAR = { name: exemplo.som.desligar };
+const LIGAR = { name: exemplo.som.ligar };
+const REPETIR = { name: exemplo.contador.repetir };
 
 test.describe('Sons', () => {
   test.slow();

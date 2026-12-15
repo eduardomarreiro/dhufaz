@@ -1,10 +1,18 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { abrirParado, emBrasilia, entrarPelaIntro, esperarFrase, passar } from './apoio';
+import { EASTER_EGGS } from '../src/app/easter-eggs/easter-eggs';
+import { abrirParado, emBrasilia, entrarPelaIntro, esperarFrase, exemplo, passar } from './apoio';
 import { simularAudio } from './audio-simulado';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
-const REPETIR = { name: 'Repetir o Contador de exemplo' };
-const CONFISSAO = 'tá bom, 27… confissão de exemplo';
+const REPETIR = { name: exemplo.contador.repetir };
+const CONFISSAO = exemplo.easterEggs.teimosia.frase;
+const AMOSTRA = { name: exemplo.quemSouEu.amostra };
+const { regras } = exemplo.easterEggs;
+
+/** O texto do Placar com `encontrados` Easter eggs achados, do total de Easter eggs do Perfil. */
+function textoDoPlacar(encontrados: number): string {
+  return `${exemplo.easterEggs.placar}: ${encontrados}/${EASTER_EGGS.length}`;
+}
 
 function confissao(page: Page) {
   return page.getByText(CONFISSAO);
@@ -12,7 +20,7 @@ function confissao(page: Page) {
 
 /** O anúncio verde do Acerto. */
 function anuncio(page: Page) {
-  return page.getByRole('status').filter({ hasText: 'Segredo de exemplo encontrado!' });
+  return page.getByRole('status').filter({ hasText: exemplo.easterEggs.encontrado });
 }
 
 function placar(page: Page) {
@@ -163,12 +171,12 @@ test.describe('Easter eggs', () => {
     await abrirParado(page, NO_DIA);
     await entrarPelaIntro(page);
 
-    const regras = page.getByRole('region', { name: 'Regras de exemplo' });
-    await expect(regras.getByRole('listitem')).toHaveCount(7);
-    await expect(regras.getByRole('listitem').nth(2)).toHaveText(
-      /Regra de exemplo nº 3:\s*dica de exemplo do Lumos/,
+    const cartao = page.getByRole('region', { name: regras.titulo });
+    await expect(cartao.getByRole('listitem')).toHaveCount(EASTER_EGGS.length);
+    await expect(cartao.getByRole('listitem').nth(2)).toHaveText(
+      new RegExp(`${regras.regra} 3:\\s*${regras.dicas.lumos}`),
     );
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 0/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(0));
   });
 
   test('a Teimosia é um Acerto: verde, som e 1/7 no placar', async ({ page }) => {
@@ -188,7 +196,7 @@ test.describe('Easter eggs', () => {
     await expect(anuncio(page)).toHaveCSS('color', 'rgb(198, 255, 58)');
     // O clique do toque e o som do Acerto.
     expect((await audio()).notas).toBeGreaterThan(antes + 1);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 
   test('o placar continua depois de recarregar a página', async ({ page }) => {
@@ -196,13 +204,13 @@ test.describe('Easter eggs', () => {
     await abrirParado(page, NO_DIA);
     await entrarPelaIntro(page);
     await teimar(page);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
 
     await page.reload();
     await passar(page, 2000);
     await entrarPelaIntro(page);
 
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 
   test('repetir a Teimosia não soma de novo', async ({ page }) => {
@@ -217,7 +225,7 @@ test.describe('Easter eggs', () => {
     await teimar(page);
 
     await expect(confissao(page)).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
     await expect(anuncio(page)).toHaveCount(0);
   });
 });
@@ -226,13 +234,13 @@ test.describe('Por que roxo?', () => {
   test('tocar na amostra roxa revela o porquê e é um Acerto', async ({ page }) => {
     await abrirParado(page, NO_DIA);
     await entrarPelaIntro(page);
-    await expect(page.getByText('porquê de exemplo do roxo')).toHaveCount(0);
+    await expect(page.getByText(exemplo.easterEggs.porQueRoxo)).toHaveCount(0);
 
-    await tocar(page.getByRole('button', { name: 'roxo de exemplo' }));
+    await tocar(page.getByRole('button', AMOSTRA));
 
-    await expect(page.getByText('porquê de exemplo do roxo')).toBeVisible();
+    await expect(page.getByText(exemplo.easterEggs.porQueRoxo)).toBeVisible();
     await expect(anuncio(page)).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 });
 
@@ -258,9 +266,7 @@ test.describe('Anúncio do Acerto', () => {
       expect(antes.x + antes.width).toBeGreaterThanOrEqual(largura / 2);
     }
     // O clique vem do DOM: o botão está fora da tela depois dessa rolagem.
-    await page
-      .getByRole('button', { name: 'roxo de exemplo' })
-      .evaluate((no) => (no as HTMLElement).click());
+    await page.getByRole('button', AMOSTRA).evaluate((no) => (no as HTMLElement).click());
     await passar(page, 100);
 
     await expect(anuncio(page)).toBeVisible();
@@ -279,13 +285,13 @@ test.describe('Ohana', () => {
   test('a ponta dobrada na capa da agenda esconde o "Ohana" e é um Acerto', async ({ page }) => {
     await abrirParado(page, NO_DIA);
     await entrarPelaIntro(page);
-    const agenda = page.getByRole('region', { name: 'Agenda de exemplo' });
-    await expect(agenda.getByText('ohana de exemplo')).toHaveCount(0);
+    const agenda = page.getByRole('region', { name: exemplo.depoimentos.agenda });
+    await expect(agenda.getByText(exemplo.easterEggs.ohana.frase)).toHaveCount(0);
 
-    await tocar(agenda.getByRole('button', { name: 'ponta dobrada de exemplo' }));
+    await tocar(agenda.getByRole('button', { name: exemplo.easterEggs.ohana.dobra }));
 
-    await expect(agenda.getByText('ohana de exemplo')).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(agenda.getByText(exemplo.easterEggs.ohana.frase)).toBeVisible();
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 });
 
@@ -295,7 +301,7 @@ test.describe('Quarta rosa', () => {
 
   const ROSA = '#ff4fa8';
   const MALVA = '#b0558f';
-  const ADESIVO = { name: 'adesivo de exemplo da quarta' };
+  const ADESIVO = { name: exemplo.easterEggs.quartaRosa.adesivo };
 
   /** A cor do meio do crepúsculo: malva nos outros dias, rosa na Quarta. */
   async function corDoCrepusculo(page: Page): Promise<string> {
@@ -312,7 +318,7 @@ test.describe('Quarta rosa', () => {
 
     expect(await corDoCrepusculo(page)).toBe(ROSA);
     await expect(anuncio(page)).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 
   test('se virar quarta com a Dhu no Perfil, o rosa chega e conta', async ({ page }) => {
@@ -323,7 +329,7 @@ test.describe('Quarta rosa', () => {
     await passar(page, 15_000);
 
     expect(await corDoCrepusculo(page)).toBe(ROSA);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 
   test('a quarta é a do fuso do site: terça 22h em Brasília não é rosa', async ({ page }) => {
@@ -331,7 +337,7 @@ test.describe('Quarta rosa', () => {
     await entrarPelaIntro(page);
 
     expect(await corDoCrepusculo(page)).toBe(MALVA);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 0/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(0));
   });
 
   test('em outro dia, o adesivo deixa o site rosa por um momento e é um Acerto', async ({
@@ -344,7 +350,7 @@ test.describe('Quarta rosa', () => {
     await tocar(page.getByRole('button', ADESIVO));
 
     expect(await corDoCrepusculo(page)).toBe(ROSA);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
 
     await passar(page, 5000);
     expect(await corDoCrepusculo(page)).toBe(MALVA);
@@ -352,7 +358,7 @@ test.describe('Quarta rosa', () => {
 });
 
 test.describe('Muitas horas depois…', () => {
-  const CARTAO = 'muitas horas de exemplo depois…';
+  const CARTAO = exemplo.easterEggs.muitasHorasDepois.cartao;
 
   test('voltar depois do tempo mínimo fora mostra o cartão de passagem de tempo, um Acerto', async ({
     page,
@@ -364,7 +370,7 @@ test.describe('Muitas horas depois…', () => {
     await ficarFora(page, 61_000);
 
     await expect(page.getByText(CARTAO)).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
 
     await passar(page, 5000);
     await expect(page.getByText(CARTAO)).toHaveCount(0);
@@ -377,7 +383,7 @@ test.describe('Muitas horas depois…', () => {
     await ficarFora(page, 30_000);
 
     await expect(page.getByText(CARTAO)).toHaveCount(0);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 0/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(0));
   });
 });
 
@@ -391,8 +397,8 @@ test.describe('Meteoro', () => {
     await passar(page, 9500);
     await tocarNoMeteoro(page);
 
-    await expect(page.getByText('pedido de exemplo')).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(page.getByText(exemplo.easterEggs.meteoro.pedido)).toBeVisible();
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 
   test('o meteoro vai embora se ninguém tocar nele', async ({ page }) => {
@@ -418,7 +424,7 @@ test.describe('Meteoro', () => {
 });
 
 test.describe('Lumos', () => {
-  const FRASE = 'frase de exemplo do Lumos';
+  const FRASE = exemplo.easterEggs.lumos.frase;
 
   test('segurar o dedo no Céu acende a varinha, revela a frase do Autor e é um Acerto', async ({
     page,
@@ -430,8 +436,8 @@ test.describe('Lumos', () => {
     await segurarNoCeu(page, 900);
 
     await expect(page.getByText(FRASE)).toBeVisible();
-    await expect(page.getByText('marca provisória de exemplo do Lumos')).toBeVisible();
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(page.getByText(exemplo.easterEggs.lumos.provisorio!)).toBeVisible();
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
 
     await page.mouse.up();
     await passar(page, 100);
@@ -447,15 +453,15 @@ test.describe('Lumos', () => {
     await passar(page, 1000);
 
     await expect(page.getByText(FRASE)).toHaveCount(0);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 0/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(0));
   });
 
   test('segurar em cima de um cartão não é segurar no Céu', async ({ page }) => {
     await abrirParado(page, NO_DIA);
     await entrarPelaIntro(page);
-    const regras = page.getByRole('region', { name: 'Regras de exemplo' });
-    await regras.scrollIntoViewIfNeeded();
-    const caixa = await regras.boundingBox();
+    const cartao = page.getByRole('region', { name: regras.titulo });
+    await cartao.scrollIntoViewIfNeeded();
+    const caixa = await cartao.boundingBox();
     if (!caixa) throw new Error('as Regras não estão na tela');
 
     await page.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
@@ -474,20 +480,20 @@ test.describe('Placar completo', () => {
     // Numa quarta: o rosa já conta ao entrar.
     await abrirParado(page, emBrasilia('2026-12-30T10:00:00'));
     await entrarPelaIntro(page);
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 1/7');
+    await expect(placar(page)).toHaveText(textoDoPlacar(1));
 
     await passar(page, 9500);
     await tocarNoMeteoro(page);
     await teimar(page);
-    await tocar(page.getByRole('button', { name: 'roxo de exemplo' }));
-    await tocar(page.getByRole('button', { name: 'ponta dobrada de exemplo' }));
+    await tocar(page.getByRole('button', AMOSTRA));
+    await tocar(page.getByRole('button', { name: exemplo.easterEggs.ohana.dobra }));
     await segurarNoCeu(page, 900);
     await page.mouse.up();
     await ficarFora(page, 61_000);
 
-    await expect(placar(page)).toHaveText('segredos de exemplo encontrados: 7/7');
-    await expect(
-      page.getByRole('region', { name: 'Regras de exemplo' }).getByText('✓'),
-    ).toHaveCount(7);
+    await expect(placar(page)).toHaveText(textoDoPlacar(EASTER_EGGS.length));
+    await expect(page.getByRole('region', { name: regras.titulo }).getByText('✓')).toHaveCount(
+      EASTER_EGGS.length,
+    );
   });
 });

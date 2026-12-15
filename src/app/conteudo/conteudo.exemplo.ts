@@ -2,7 +2,10 @@ import type { Conteudo } from './conteudo.model';
 
 /**
  * Conteúdo de exemplo usado pelo build de teste (`npm run build:teste`), que o
- * coloca no lugar de `conteudo.ts`. Os testes dependem destes valores.
+ * coloca no lugar de `conteudo.ts`. Os testes em `e2e/` leem este arquivo (por `exemplo`, em
+ * `e2e/apoio.ts`) em vez de copiar os textos. Só o que os testes assumem de fato precisa
+ * continuar como está: a quantidade e a ordem das fotos, Faixas e Depoimentos, as datas, os
+ * tempos e as repetições.
  */
 export const conteudo: Conteudo = {
   contagemRegressiva: {

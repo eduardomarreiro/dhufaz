@@ -2,32 +2,34 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { AddressInfo } from 'node:net';
 import { expect, test } from '@playwright/test';
+import { exemplo } from './apoio';
 
 const CONTEUDO_DE_EXEMPLO = 'src/app/conteudo/conteudo.exemplo.ts';
+const [primeira, segunda, terceira, quarta] = exemplo.player.playlist;
 
 /** Roda o comando do Autor contra um oEmbed falso, que responde por id de vídeo. */
 test.describe('Verificação das Faixas', () => {
   test('diz, Faixa por Faixa, quais podem ser incorporadas', async () => {
     const { saida, codigo, pedidos } = await verificar({
-      'video-um-01': 200,
-      'video-dois1': 401,
-      'video-tres1': 404,
-      'video-quatro': 500,
+      [primeira.video]: 200,
+      [segunda.video]: 401,
+      [terceira.video]: 404,
+      [quarta.video]: 500,
     });
 
-    expect(pedidos).toEqual(['video-um-01', 'video-dois1', 'video-tres1', 'video-quatro']);
-    expect(linhaDe(saida, 'video-um-01')).toBe(
-      'OK     Primeira de exemplo, Banda A (video-um-01): pode ser incorporada. ' +
-        'No YouTube: "Clipe video-um-01", canal Canal de exemplo',
+    expect(pedidos).toEqual([primeira.video, segunda.video, terceira.video, quarta.video]);
+    expect(linhaDe(saida, primeira.video)).toBe(
+      `OK     ${primeira.titulo}, ${primeira.artista} (${primeira.video}): pode ser incorporada. ` +
+        `No YouTube: "Clipe ${primeira.video}", canal Canal de exemplo`,
     );
-    expect(linhaDe(saida, 'video-dois1')).toBe(
-      'FALHA  Segunda de exemplo, Banda B (video-dois1): o dono do vídeo não deixa incorporar',
+    expect(linhaDe(saida, segunda.video)).toBe(
+      `FALHA  ${segunda.titulo}, ${segunda.artista} (${segunda.video}): o dono do vídeo não deixa incorporar`,
     );
-    expect(linhaDe(saida, 'video-tres1')).toBe(
-      'FALHA  Terceira de exemplo, Banda C (video-tres1): vídeo não encontrado',
+    expect(linhaDe(saida, terceira.video)).toBe(
+      `FALHA  ${terceira.titulo}, ${terceira.artista} (${terceira.video}): vídeo não encontrado`,
     );
-    expect(linhaDe(saida, 'video-quatro')).toBe(
-      '?      Quarta de exemplo, Banda D (video-quatro): não consegui verificar (HTTP 500)',
+    expect(linhaDe(saida, quarta.video)).toBe(
+      `?      ${quarta.titulo}, ${quarta.artista} (${quarta.video}): não consegui verificar (HTTP 500)`,
     );
     expect(saida).toContain('1 de 4 Faixas passaram.');
     expect(codigo).toBe(1);
@@ -35,10 +37,10 @@ test.describe('Verificação das Faixas', () => {
 
   test('termina sem erro quando todas passam', async () => {
     const { saida, codigo } = await verificar({
-      'video-um-01': 200,
-      'video-dois1': 200,
-      'video-tres1': 200,
-      'video-quatro': 200,
+      [primeira.video]: 200,
+      [segunda.video]: 200,
+      [terceira.video]: 200,
+      [quarta.video]: 200,
     });
 
     expect(saida).toContain('4 de 4 Faixas passaram.');
@@ -48,7 +50,7 @@ test.describe('Verificação das Faixas', () => {
   test('sem internet, diz que não conseguiu verificar', async () => {
     const { saida, codigo } = await rodar('http://127.0.0.1:1/oembed');
 
-    expect(linhaDe(saida, 'video-um-01')).toContain('não consegui verificar (sem resposta)');
+    expect(linhaDe(saida, primeira.video)).toContain('não consegui verificar (sem resposta)');
     expect(codigo).toBe(1);
   });
 });
