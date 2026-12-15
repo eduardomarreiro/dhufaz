@@ -8,26 +8,20 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
 import { Title } from '@angular/platform-browser';
-import { Agenda } from '../agenda/agenda';
-import { Contador } from '../contador/contador';
-import { Creditos } from '../creditos/creditos';
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { AnuncioDoAcerto } from '../easter-eggs/anuncio-do-acerto';
 import { Lumos } from '../easter-eggs/lumos';
 import { MeteoroTocavel } from '../easter-eggs/meteoro-tocavel';
 import { MuitasHorasDepois } from '../easter-eggs/muitas-horas-depois';
 import { QuartaRosa } from '../easter-eggs/quarta-rosa';
-import { Regras } from '../easter-eggs/regras';
 import { Intro } from '../intro/intro';
 import { LugarDoMapa, Mapa } from '../mapa/mapa';
-import { Mural } from '../mural/mural';
-import { Player } from '../player/player';
-import { QuemSouEu } from '../quem-sou-eu/quem-sou-eu';
-import { Recado } from '../recado/recado';
 import { BotaoDeSom } from '../som/botao-de-som';
 import { CartaoDeTitulo } from './cartao-de-titulo';
 import { Ceu } from './ceu';
+import { SecaoDoPerfil } from './secao-do-perfil';
 import { SECOES } from './secoes';
 
 /**
@@ -38,23 +32,17 @@ import { SECOES } from './secoes';
   selector: 'dhu-perfil',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    Agenda,
     AnuncioDoAcerto,
     BotaoDeSom,
     CartaoDeTitulo,
     Ceu,
-    Contador,
-    Creditos,
     Intro,
     Lumos,
     Mapa,
     MeteoroTocavel,
     MuitasHorasDepois,
-    Mural,
-    Player,
-    QuemSouEu,
-    Recado,
-    Regras,
+    NgComponentOutlet,
+    SecaoDoPerfil,
   ],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
@@ -72,11 +60,10 @@ export class Perfil {
   protected readonly cartoes = this.conteudoDoPerfil.cartoesDeTitulo;
   protected readonly secoes = SECOES;
   /** Os lugares do Mapa: as seções, com o título e o número dos seus cartões. */
-  protected readonly lugares: readonly LugarDoMapa[] = SECOES.map((secao, posicao) => ({
+  protected readonly lugares: readonly LugarDoMapa[] = SECOES.map((secao) => ({
     id: secao.id,
     nome: this.cartoes[secao.cartao],
-    numero: String(posicao + 2).padStart(2, '0'),
-    lateral: secao.lateral,
+    numero: secao.numero,
   }));
   protected readonly secoesNaColunaPrincipal = SECOES.filter((secao) => !secao.lateral).length;
 

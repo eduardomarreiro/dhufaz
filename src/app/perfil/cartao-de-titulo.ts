@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * O cartão de título que abre cada seção do Perfil, no estilo dos episódios de
@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   selector: 'dhu-cartao-de-titulo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="numero" aria-hidden="true">{{ numeroComDoisDigitos() }}</span>
+    <span class="numero" aria-hidden="true">{{ numero() }}</span>
     <h2 class="texto" [id]="idDoTitulo()">{{ texto() }}</h2>
   `,
   styles: `
@@ -79,8 +79,6 @@ export class CartaoDeTitulo {
   readonly texto = input.required<string>();
   /** O id do título, para a seção se nomear por ele (`aria-labelledby`). */
   readonly idDoTitulo = input.required<string>();
-  /** A posição da seção no Perfil, mostrada como número de episódio. */
-  readonly numero = input.required<number>();
-
-  protected readonly numeroComDoisDigitos = computed(() => String(this.numero()).padStart(2, '0'));
+  /** O número de episódio da seção, já com dois dígitos (ver `secoes.ts`). */
+  readonly numero = input.required<string>();
 }

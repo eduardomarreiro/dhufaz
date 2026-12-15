@@ -65,7 +65,10 @@ O build de teste troca `conteudo.ts` por `conteudo.exemplo.ts` (ver `fileReplace
 - `mapa`: as frases do Mapa do Maroto (`abrir`, "Juro solenemente não fazer nada de bom", e
   `fechar`, "Malfeito feito"), o `titulo` lido por leitores de tela e o nome das `pegadas`.
 - Os lugares do Mapa saem sozinhos das seções do Perfil (`src/app/perfil/secoes.ts`) e dos seus
-  cartões de título: uma seção nova aparece no Mapa sem mexer nele.
+  cartões de título: uma seção nova aparece no Mapa sem mexer nele. Para criar uma seção, cadastre-a
+  em `secoes.ts` (`id`, chave do `cartao`, `componentes` que ficam dentro dela e, se for o caso,
+  `lateral`), acrescente o texto do cartão em `cartoesDeTitulo` no conteúdo e crie o componente. O
+  número, a ordem e o acompanhamento da rolagem vêm do cadastro.
 - No celular, "Juro solenemente…" some enquanto a tela do Player passa por baixo dele, para nada
   ficar por cima do vídeo (ADR-0001). A tela do Player é marcada com `data-nada-por-cima`.
 

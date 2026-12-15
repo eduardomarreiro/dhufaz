@@ -1,15 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
-  afterNextRender,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
+import { PosicaoDasSecoes, noDesktop } from '../perfil/posicao-das-secoes';
 import { sobreOVideo } from '../perfil/por-cima-do-perfil';
 
 /** Um lugar do Mapa: uma seção do Perfil, com o título e o número do seu cartão. */
@@ -18,15 +17,7 @@ export interface LugarDoMapa {
   nome: string;
   /** O número de episódio do cartão, com dois dígitos. */
   numero: string;
-  /** No desktop, a seção fica fixa na coluna lateral e não entra no acompanhamento da rolagem. */
-  lateral?: boolean;
 }
-
-/** A mesma largura em que o Perfil passa a ter duas colunas (ver `perfil.css`). */
-const DESKTOP = '(min-width: 64rem)';
-
-/** A seção atual é a última cujo topo já passou desta altura da tela (em fração da altura). */
-const LINHA_DE_LEITURA = 0.4;
 
 /**
  * O Mapa do Maroto: "Juro solenemente não fazer nada de bom" o abre, "Malfeito feito"
@@ -48,8 +39,9 @@ export class Mapa {
 
   protected readonly textos = inject(CONTEUDO).mapa;
   protected readonly aberto = signal(false);
-  /** O id da seção onde a Dhu está, acompanhado pela rolagem. */
-  protected readonly atual = signal<string | undefined>(undefined);
+  private readonly posicao = inject(PosicaoDasSecoes);
+  /** O id da seção onde a Dhu está. */
+  protected readonly atual = this.posicao.atual;
   /** O gatilho cruza a tela do Player e some, para nada ficar por cima do vídeo. */
   protected readonly sobreOVideo = sobreOVideo(() =>
     this.gatilho().nativeElement.getBoundingClientRect(),
@@ -58,32 +50,10 @@ export class Mapa {
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
   private readonly gatilho = viewChild.required<ElementRef<HTMLButtonElement>>('gatilho');
 
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      let quadro = 0;
-      const acompanhar = () => {
-        cancelAnimationFrame(quadro);
-        quadro = requestAnimationFrame(acompanharAgora);
-      };
-      const acompanharAgora = () => {
-        this.atual.set(this.secaoAtual());
-      };
-      acompanharAgora();
-      addEventListener('scroll', acompanhar, { passive: true });
-      addEventListener('resize', acompanhar);
-      destroyRef.onDestroy(() => {
-        cancelAnimationFrame(quadro);
-        removeEventListener('scroll', acompanhar);
-        removeEventListener('resize', acompanhar);
-      });
-    });
-  }
-
   protected abrir(): void {
     const dialogo = this.dialogo().nativeElement;
     if (dialogo.open) return;
-    this.atual.set(this.secaoAtual());
+    this.posicao.conferir();
     if (noDesktop()) dialogo.show();
     else dialogo.showModal();
     this.aberto.set(true);
@@ -115,28 +85,7 @@ export class Mapa {
 
   protected irPara(evento: MouseEvent, lugar: LugarDoMapa): void {
     evento.preventDefault();
-    const secao = document.getElementById(lugar.id);
     if (!noDesktop()) this.fechar();
-    if (!secao) return;
-    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    secao.scrollIntoView({ behavior: reduzir ? 'instant' : 'smooth', block: 'start' });
+    this.posicao.irPara(lugar.id);
   }
-
-  private secaoAtual(): string | undefined {
-    const desktop = noDesktop();
-    const linha = innerHeight * LINHA_DE_LEITURA;
-    let atual: string | undefined;
-    for (const lugar of this.lugares()) {
-      if (desktop && lugar.lateral) continue;
-      const secao = document.getElementById(lugar.id);
-      if (!secao) continue;
-      // Antes da primeira seção chegar à linha, a Dhu já está nela.
-      if (atual === undefined || secao.getBoundingClientRect().top <= linha) atual = lugar.id;
-    }
-    return atual;
-  }
-}
-
-function noDesktop(): boolean {
-  return matchMedia(DESKTOP).matches;
 }

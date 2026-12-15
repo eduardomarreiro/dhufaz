@@ -12,40 +12,22 @@
   <dhu-meteoro-tocavel />
   <dhu-lumos />
   <main class="perfil" aria-labelledby="perfil-titulo">
-    @for (secao of secoes; track secao.id; let posicao = $index) {
+    @for (secao of secoes; track secao.id) {
       @let idDoTitulo = secao.id + '-titulo';
       <section
         class="secao"
         [class.lateral]="secao.lateral"
         [id]="secao.id"
         [attr.aria-labelledby]="idDoTitulo"
+        [dhuSecao]="secao"
       >
         <dhu-cartao-de-titulo
           [texto]="cartoes[secao.cartao]"
           [idDoTitulo]="idDoTitulo"
-          [numero]="posicao + 2"
+          [numero]="secao.numero"
         />
-        @if (secao.id === 'contador') {
-          <dhu-contador />
-          <dhu-regras />
-        }
-        @if (secao.id === 'quem-sou-eu') {
-          <dhu-quem-sou-eu />
-        }
-        @if (secao.id === 'mural') {
-          <dhu-mural />
-        }
-        @if (secao.id === 'player') {
-          <dhu-player />
-        }
-        @if (secao.id === 'depoimentos') {
-          <dhu-agenda />
-        }
-        @if (secao.id === 'recado') {
-          <dhu-recado />
-        }
-        @if (secao.id === 'creditos') {
-          <dhu-creditos />
+        @for (componente of secao.componentes; track componente) {
+          <ng-container [ngComponentOutlet]="componente" />
         }
       </section>
     }
