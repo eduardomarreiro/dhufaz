@@ -46,3 +46,13 @@ export async function esperarFrase(page: Page, frase: string): Promise<void> {
   const contador = page.getByTestId('frase-do-contador');
   await expect.poll(async () => (await contador.innerText()).replace(/\s/g, '')).toBe(frase);
 }
+
+/** Um dedo que encosta no meio do elemento e arrasta `dx` para o lado e `dy` para baixo. */
+export async function deslizar(alvo: Locator, dx: number, dy = 0): Promise<void> {
+  const caixa = (await alvo.boundingBox())!;
+  const [x, y] = [caixa.x + caixa.width / 2, caixa.y + caixa.height / 2];
+  const dedo = { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true };
+  await alvo.dispatchEvent('pointerdown', { ...dedo, clientX: x, clientY: y });
+  await alvo.dispatchEvent('pointermove', { ...dedo, clientX: x + dx / 2, clientY: y + dy / 2 });
+  await alvo.dispatchEvent('pointerup', { ...dedo, clientX: x + dx, clientY: y + dy });
+}

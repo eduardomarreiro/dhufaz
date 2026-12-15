@@ -21,13 +21,7 @@
         </button>
       </div>
 
-      <div
-        class="tela"
-        data-testid="tela-do-visor"
-        (pointerdown)="encostar($event)"
-        (pointerup)="soltar($event)"
-        (pointercancel)="desistir()"
-      >
+      <div class="tela" data-testid="tela-do-visor" dhuDeslize (deslizou)="navegar.emit($event)">
         <img
           [src]="foto.imagem.src"
           [attr.srcset]="foto.imagem.srcset || null"

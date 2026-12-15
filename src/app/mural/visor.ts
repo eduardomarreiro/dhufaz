@@ -9,10 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { ConteudoDoMural, FotoDoMural } from '../conteudo/conteudo.model';
+import { Deslize } from '../deslize/deslize';
 import { ImagemResponsiva } from './imagem';
-
-/** Quanto o dedo precisa andar na horizontal, em px, para trocar de foto. */
-const DESLIZE_MINIMO_PX = 40;
 
 export type FotoNoVisor = FotoDoMural & { imagem: ImagemResponsiva };
 
@@ -24,6 +22,7 @@ export type FotoNoVisor = FotoDoMural & { imagem: ImagemResponsiva };
 @Component({
   selector: 'dhu-visor',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Deslize],
   templateUrl: './visor.html',
   styleUrl: './visor.css',
 })
@@ -47,8 +46,6 @@ export class Visor {
   );
   protected readonly data = computed(() => dataDeCamera(this.foto()?.data));
 
-  private inicioDoDeslize?: { ponteiro: number; x: number; y: number };
-
   constructor() {
     afterRenderEffect(() => {
       const dialogo = this.dialogo().nativeElement;
@@ -65,33 +62,12 @@ export class Visor {
     evento.preventDefault();
   }
 
-  protected encostar(evento: PointerEvent): void {
-    if (!evento.isPrimary) return;
-    this.inicioDoDeslize = { ponteiro: evento.pointerId, x: evento.clientX, y: evento.clientY };
-  }
-
-  protected soltar(evento: PointerEvent): void {
-    const inicio = this.inicioDoDeslize;
-    this.inicioDoDeslize = undefined;
-    if (inicio?.ponteiro !== evento.pointerId) return;
-    const distancia = evento.clientX - inicio.x;
-    // Só vale o gesto mais para os lados do que para cima ou para baixo.
-    if (Math.abs(distancia) < DESLIZE_MINIMO_PX) return;
-    if (Math.abs(distancia) <= Math.abs(evento.clientY - inicio.y)) return;
-    // Arrastar para a esquerda traz a próxima, como virar a página.
-    this.navegar.emit(distancia < 0 ? 1 : -1);
-  }
-
   /**
    * Todo fechamento passa pelo `<dialog>`: ele devolve o foco primeiro e só então
    * avisa (`close`), para o Mural pôr o foco na polaroide certa.
    */
   protected desligar(): void {
     this.dialogo().nativeElement.close();
-  }
-
-  protected desistir(): void {
-    this.inicioDoDeslize = undefined;
   }
 }
 

@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { abrirEm, emBrasilia, entrarPelaIntro } from './apoio';
+import { abrirEm, deslizar, emBrasilia, entrarPelaIntro } from './apoio';
 import { fotoDe } from './fotos';
 import { simularSupabase } from './supabase-simulado';
 
@@ -148,13 +148,4 @@ async function servirFotos(page: Page): Promise<void> {
   await page.route('**/depoimentos/exemplo-*.jpg', (rota) =>
     rota.fulfill({ contentType: foto.mimeType, body: foto.buffer }),
   );
-}
-
-async function deslizar(alvo: Locator, dx: number, dy = 0): Promise<void> {
-  const caixa = (await alvo.boundingBox())!;
-  const [x, y] = [caixa.x + caixa.width / 2, caixa.y + caixa.height / 2];
-  const dedo = { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true };
-  await alvo.dispatchEvent('pointerdown', { ...dedo, clientX: x, clientY: y });
-  await alvo.dispatchEvent('pointermove', { ...dedo, clientX: x + dx / 2, clientY: y + dy / 2 });
-  await alvo.dispatchEvent('pointerup', { ...dedo, clientX: x + dx, clientY: y + dy });
 }

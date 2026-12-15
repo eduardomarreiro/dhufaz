@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { abrirEm, emBrasilia, entrarPelaIntro } from './apoio';
+import { abrirEm, deslizar, emBrasilia, entrarPelaIntro } from './apoio';
 
 const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 
@@ -144,15 +144,15 @@ test.describe('Mural', () => {
       const visor = visorDe(page);
       await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
 
-      await deslizar(page, visor.getByTestId('tela-do-visor'), -120);
+      await deslizar(visor.getByTestId('tela-do-visor'), -120);
       await esperarFotoNoVisor(visor, 'Foto de exemplo: o show', '03/05');
 
-      await deslizar(page, visor.getByTestId('tela-do-visor'), 120);
+      await deslizar(visor.getByTestId('tela-do-visor'), 120);
       await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
 
       // Um toque sem arrastar, ou um arraste mais vertical que lateral, não troca de foto.
-      await deslizar(page, visor.getByTestId('tela-do-visor'), 4);
-      await deslizar(page, visor.getByTestId('tela-do-visor'), 60, 90);
+      await deslizar(visor.getByTestId('tela-do-visor'), 4);
+      await deslizar(visor.getByTestId('tela-do-visor'), 60, 90);
       await esperarFotoNoVisor(visor, 'Foto de exemplo: o bolo', '02/05');
     });
 
@@ -205,17 +205,6 @@ function fotoNoVisor(visor: Locator): Locator {
 async function esperarFotoNoVisor(visor: Locator, descricao: string, numeracao: string) {
   await expect(fotoNoVisor(visor)).toHaveAttribute('alt', descricao);
   await expect(visor.getByTestId('numeracao-do-visor')).toHaveText(numeracao);
-}
-
-/** Um dedo que encosta no meio do elemento e arrasta `dx` para o lado e `dy` para baixo. */
-async function deslizar(page: Page, alvo: Locator, dx: number, dy = 0): Promise<void> {
-  const caixa = (await alvo.boundingBox())!;
-  const x = caixa.x + caixa.width / 2;
-  const y = caixa.y + caixa.height / 2;
-  const dedo = { pointerId: 7, pointerType: 'touch', isPrimary: true };
-  await alvo.dispatchEvent('pointerdown', { ...dedo, clientX: x, clientY: y });
-  await alvo.dispatchEvent('pointermove', { ...dedo, clientX: x + dx / 2, clientY: y + dy / 2 });
-  await alvo.dispatchEvent('pointerup', { ...dedo, clientX: x + dx, clientY: y + dy });
 }
 
 interface FotoDesenhada {

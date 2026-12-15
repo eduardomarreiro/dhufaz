@@ -1,12 +1,5 @@
 <div class="agenda" role="region" [attr.aria-label]="textos.agenda" (keydown)="teclar($event)">
-  <div
-    #folhas
-    class="folhas"
-    data-testid="folhas"
-    (pointerdown)="encostar($event)"
-    (pointerup)="soltar($event)"
-    (pointercancel)="desistir()"
-  >
+  <div #folhas class="folhas" data-testid="folhas" dhuDeslize (deslizou)="folhear($event)">
     <div class="trilho" [style.--pagina]="pagina()">
       <div class="folha" data-testid="capa" [inert]="!aberta(0)">
         <div class="papel capa">

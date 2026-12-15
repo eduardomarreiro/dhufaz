@@ -9,11 +9,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO, DEPOIMENTOS_CONGELADOS } from '../conteudo/conteudo.token';
+import { Deslize } from '../deslize/deslize';
 import { RegistroDeEasterEggs } from '../easter-eggs/registro';
 import { Sons } from '../som/sons';
-
-/** Quanto o dedo precisa andar na horizontal, em px, para virar a página. */
-const DESLIZE_MINIMO_PX = 40;
 
 /**
  * A agenda da escola onde a Dhu lê os Depoimentos congelados: a capa com o adesivo do
@@ -28,6 +26,7 @@ const DESLIZE_MINIMO_PX = 40;
 @Component({
   selector: 'dhu-agenda',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Deslize],
   templateUrl: './agenda.html',
   styleUrl: './agenda.css',
   host: {
@@ -52,8 +51,6 @@ export class Agenda {
   protected readonly ultima = computed(
     () => Math.floor((this.totalDePaginas - 1) / this.porVez()) * this.porVez(),
   );
-
-  private inicioDoDeslize?: { ponteiro: number; x: number; y: number };
 
   constructor() {
     afterNextRender(() => this.medir());
@@ -81,27 +78,6 @@ export class Agenda {
   protected teclar(evento: KeyboardEvent): void {
     if (evento.key === 'ArrowRight') this.folhear(1);
     else if (evento.key === 'ArrowLeft') this.folhear(-1);
-  }
-
-  protected encostar(evento: PointerEvent): void {
-    if (!evento.isPrimary) return;
-    this.inicioDoDeslize = { ponteiro: evento.pointerId, x: evento.clientX, y: evento.clientY };
-  }
-
-  protected soltar(evento: PointerEvent): void {
-    const inicio = this.inicioDoDeslize;
-    this.inicioDoDeslize = undefined;
-    if (inicio?.ponteiro !== evento.pointerId) return;
-    const distancia = evento.clientX - inicio.x;
-    // Só vale o gesto mais para os lados do que para cima ou para baixo.
-    if (Math.abs(distancia) < DESLIZE_MINIMO_PX) return;
-    if (Math.abs(distancia) <= Math.abs(evento.clientY - inicio.y)) return;
-    // Arrastar para a esquerda vira para a próxima página.
-    this.folhear(distancia < 0 ? 1 : -1);
-  }
-
-  protected desistir(): void {
-    this.inicioDoDeslize = undefined;
   }
 
   /** Lê do CSS quantas páginas cabem por vez e mantém a agenda aberta num começo de par. */
