@@ -187,6 +187,24 @@ test.describe('Mural', () => {
       await expect(legenda).toHaveCount(0);
       await expect(data).toHaveText("'21 12 10");
     });
+
+    test('a foto em pé aparece inteira, numa tela em pé; a deitada, numa tela deitada', async ({
+      page,
+    }) => {
+      const mural = await abrirMural(page, { emPe: bolo });
+      await polaroides(mural).nth(1).click();
+      const visor = visorDe(page);
+      const tela = visor.getByTestId('tela-do-visor');
+      await esperarFotoNoVisor(visor, bolo.descricao, '02/05');
+
+      await expect.poll(async () => formato(await caixaDe(tela))).toBe('em pé');
+      expect(cabeDentro(await caixaDe(fotoNoVisor(visor)), await caixaDe(tela))).toBe(true);
+
+      await page.keyboard.press('ArrowRight');
+      await esperarFotoNoVisor(visor, show.descricao, '03/05');
+      await expect.poll(async () => formato(await caixaDe(tela))).toBe('deitada');
+      expect(cabeDentro(await caixaDe(fotoNoVisor(visor)), await caixaDe(tela))).toBe(true);
+    });
   });
 });
 
@@ -249,8 +267,8 @@ function algumaSobreposta(fotos: FotoDesenhada[]): boolean {
   );
 }
 
-async function abrirMural(page: Page): Promise<Locator> {
-  await servirFotos(page);
+async function abrirMural(page: Page, opcoes: { emPe?: FotoDeExemplo } = {}): Promise<Locator> {
+  await servirFotos(page, opcoes.emPe);
   await abrirEm(page, NO_DIA);
   await entrarPelaIntro(page);
   const mural = page.getByRole('region', { name: exemplo.perfil.cartoesDeTitulo.mural });
@@ -263,15 +281,49 @@ function polaroides(mural: Locator): Locator {
   return mural.getByTestId('polaroide');
 }
 
-/** Os testes não saem para a internet: toda foto do Unsplash vira um PNG local. */
-async function servirFotos(page: Page): Promise<string[]> {
+/**
+ * Os testes não saem para a internet: toda foto do Unsplash vira um PNG local, quadrado.
+ * A foto `emPe`, se houver, vira uma imagem de 3×4.
+ */
+async function servirFotos(page: Page, emPe?: FotoDeExemplo): Promise<string[]> {
   const pedidos: string[] = [];
   await page.route('https://images.unsplash.com/**', (rota) => {
-    pedidos.push(rota.request().url());
-    return rota.fulfill({ contentType: 'image/png', body: PNG_ROXO });
+    const endereco = rota.request().url();
+    pedidos.push(endereco);
+    return emPe && endereco.startsWith(emPe.origem)
+      ? rota.fulfill({ contentType: 'image/svg+xml', body: FOTO_EM_PE })
+      : rota.fulfill({ contentType: 'image/png', body: PNG_ROXO });
   });
   return pedidos;
 }
+
+type FotoDeExemplo = (typeof exemplo.mural.fotos)[number];
+type Caixa = { x: number; y: number; width: number; height: number };
+
+async function caixaDe(alvo: Locator): Promise<Caixa> {
+  const caixa = await alvo.boundingBox();
+  if (!caixa) throw new Error('O elemento não está na tela.');
+  return caixa;
+}
+
+function formato(caixa: Caixa): 'em pé' | 'deitada' {
+  return caixa.height > caixa.width ? 'em pé' : 'deitada';
+}
+
+/** Com meio pixel de folga, para o arredondamento do navegador. */
+function cabeDentro(dentro: Caixa, fora: Caixa): boolean {
+  const folga = 0.5;
+  return (
+    dentro.x >= fora.x - folga &&
+    dentro.y >= fora.y - folga &&
+    dentro.x + dentro.width <= fora.x + fora.width + folga &&
+    dentro.y + dentro.height <= fora.y + fora.height + folga
+  );
+}
+
+/** Uma imagem de 300×400 px, roxa. */
+const FOTO_EM_PE =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#6a3fd0"/></svg>';
 
 /** Um PNG de 1×1 px, roxo. */
 const PNG_ROXO = Buffer.from(

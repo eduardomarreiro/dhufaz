@@ -21,8 +21,15 @@
         </button>
       </div>
 
-      <div class="tela" data-testid="tela-do-visor" dhuDeslize (deslizou)="navegar.emit($event)">
+      <div
+        class="tela"
+        [class.em-pe]="emPe()"
+        data-testid="tela-do-visor"
+        dhuDeslize
+        (deslizou)="navegar.emit($event)"
+      >
         <img
+          (load)="medir($event)"
           [src]="foto.imagem.src"
           [attr.srcset]="foto.imagem.srcset || null"
           sizes="min(100vw, 40rem)"

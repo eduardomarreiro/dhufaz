@@ -6,6 +6,7 @@ import {
   computed,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { ConteudoDoMural, FotoDoMural } from '../conteudo/conteudo.model';
@@ -17,7 +18,8 @@ export type FotoNoVisor = FotoDoMural & { imagem: ImagemResponsiva };
 /**
  * O visor de câmera digital de 2006 que amplia uma foto do Mural: numeração "N/M",
  * data laranja no canto e botões no corpo da câmera. Navega com os botões, deslizando
- * o dedo na tela ou com as setas; o Esc fecha (é um `<dialog>` modal).
+ * o dedo na tela ou com as setas; o Esc fecha (é um `<dialog>` modal). A foto aparece
+ * sempre inteira: a tela fica em pé para as fotos em pé, como quem vira a câmera.
  */
 @Component({
   selector: 'dhu-visor',
@@ -45,6 +47,8 @@ export class Visor {
     () => `${doisDigitos((this.posicao() ?? 0) + 1)}/${doisDigitos(this.fotos().length)}`,
   );
   protected readonly data = computed(() => dataDeCamera(this.foto()?.data));
+  /** Só se sabe quando a imagem chega; até lá, vale o formato da foto anterior. */
+  protected readonly emPe = signal(false);
 
   constructor() {
     afterRenderEffect(() => {
@@ -53,6 +57,11 @@ export class Visor {
       if (aberto && !dialogo.open) dialogo.showModal();
       if (!aberto && dialogo.open) dialogo.close();
     });
+  }
+
+  protected medir(evento: Event): void {
+    const imagem = evento.target as HTMLImageElement;
+    this.emPe.set(imagem.naturalHeight > imagem.naturalWidth);
   }
 
   protected teclar(evento: KeyboardEvent): void {

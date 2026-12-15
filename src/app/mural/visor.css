@@ -63,7 +63,14 @@
   -webkit-user-select: none;
 }
 
+.tela.em-pe {
+  aspect-ratio: 3 / 4;
+}
+
+/* Fora do fluxo: a altura da tela vem da proporção, nunca do tamanho da foto. */
 .tela img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
