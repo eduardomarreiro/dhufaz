@@ -100,8 +100,10 @@ Cada foto é uma entrada em `mural.fotos`, no conteúdo, na ordem da colagem:
 - `id`: nome curto e único. A inclinação e o deslocamento da polaroide saem dele
   (`src/app/mural/colagem.ts`), então a colagem é sempre a mesma e trocar uma foto não mexe nas
   outras. Se não gostar de como uma caiu, troque o `id`.
-- `origem`: o endereço da imagem. Fotos de `images.unsplash.com` vão sem `?`: o site pede o tamanho
-  e o formato (AVIF/WebP) certos para cada aparelho.
+- `origem`: o endereço da imagem. As fotos reais ficam em `public/mural/` e vão como
+  `/mural/nome.jpg`: salve em JPEG, com o lado maior em 1280 px e sem os metadados da câmera (o
+  site usa o arquivo como ele está). Fotos de `images.unsplash.com` vão sem `?`: o site pede o
+  tamanho e o formato (AVIF/WebP) certos para cada aparelho.
 - `descricao`: o que a foto mostra, para leitores de tela.
 - `destaque: true` deixa a foto maior. `legenda` e `data` (`AAAA-MM-DD`, vira a data laranja da
   câmera) são opcionais: sem elas, o visor não mostra nada no lugar.

@@ -238,7 +238,10 @@ export interface ConteudoDoMural {
 export interface FotoDoMural {
   /** Nome curto e único da foto. A rotação e o deslocamento dela na colagem saem dele. */
   id: string;
-  /** O endereço da imagem. Do Unsplash, sem `?`: o site pede o tamanho e o formato certos. */
+  /**
+   * O endereço da imagem. Uma foto do próprio site fica em `public/mural/` e vai como
+   * `/mural/nome.jpg`. Do Unsplash, sem `?`: o site pede o tamanho e o formato certos.
+   */
   origem: string;
   /** O que a foto mostra, para leitores de tela. */
   descricao: string;

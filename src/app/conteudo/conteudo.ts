@@ -125,83 +125,99 @@ export const conteudo: Conteudo = {
   },
   mural: {
     // Uma entrada por foto, na ordem da colagem. `destaque: true` sai maior; `legenda` e
-    // `data` (AAAA-MM-DD) são opcionais. Estas são provisórias, do Unsplash, com crédito.
+    // `data` (AAAA-MM-DD) são opcionais. As imagens ficam em `public/mural/`, já reduzidas
+    // (lado maior de 1280 px) e sem os metadados da câmera.
     fotos: [
       {
-        id: 'amigos-rindo',
-        origem: 'https://images.unsplash.com/photo-1511988617509-a57c8a288659',
-        descricao: 'Quatro amigos rindo juntos ao ar livre durante o dia',
-        destaque: true,
-        credito: { autor: 'Helena Lopes', endereco: 'https://unsplash.com/@helenalopesph' },
+        id: 'limonada',
+        origem: '/mural/limonada.jpg',
+        descricao: 'Tomando uma limonada de canudo na mesa de um restaurante, de blusa verde',
+        data: '2024-04-07',
       },
       {
-        id: 'bolo-de-chocolate',
-        origem: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a',
-        descricao: 'Bolo de chocolate com rosas de glacê e "Happy Birthday" escrito na cobertura',
-        credito: { autor: 'Stephen Wheeler', endereco: 'https://unsplash.com/@stephen2002' },
+        id: 'selfie-tricolor',
+        origem: '/mural/selfie-tricolor.jpg',
+        descricao: 'Selfie sorrindo, de óculos, com a camisa do Fortaleza',
+        data: '2024-08-25',
       },
       {
-        id: 'cafe-com-amigos',
-        origem: 'https://images.unsplash.com/photo-1582298538104-fe2e74c27f59',
-        descricao: 'Quatro amigos rindo e batendo as mãos sobre xícaras de café',
-        credito: { autor: 'Toa Heftiba', endereco: 'https://unsplash.com/@heftiba' },
-      },
-      {
-        id: 'baloes',
-        origem: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d',
-        descricao: 'Balões coloridos de festa em foco seletivo',
-        credito: { autor: 'Adi Goldstein', endereco: 'https://unsplash.com/@adigold1' },
-      },
-      {
-        id: 'danca-na-praia',
-        origem: 'https://images.unsplash.com/photo-1507539989371-99615e449486',
-        descricao: 'Silhuetas de quatro amigos dançando na areia à beira-mar ao pôr do sol',
-        destaque: true,
-        credito: { autor: 'Javier Allegue Barros', endereco: 'https://unsplash.com/@soymeraki' },
-      },
-      {
-        id: 'velas',
-        origem: 'https://images.unsplash.com/photo-1545696563-af8f6ec2295a',
+        id: 'arquibancada',
+        origem: '/mural/arquibancada.jpg',
         descricao:
-          'Mão acendendo as velas de um bolo de aniversário com cobertura branca e frutas vermelhas',
-        credito: { autor: 'Aneta Pawlik', endereco: 'https://unsplash.com/@anetakpawlik' },
-      },
-      {
-        id: 'abraco-na-praia',
-        origem: 'https://images.unsplash.com/photo-1530047139082-5435ca3c4614',
-        descricao: 'Duas amigas se abraçando e sorrindo na praia',
-        credito: { autor: 'Omar Lopez', endereco: 'https://unsplash.com/@omarlopez1' },
-      },
-      {
-        id: 'show',
-        origem: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14',
-        descricao: 'Público de show voltado para um palco iluminado',
-        credito: { autor: 'ActionVance', endereco: 'https://unsplash.com/@actionvance' },
-      },
-      {
-        id: 'porta-malas',
-        origem: 'https://images.unsplash.com/photo-1529424601215-d2a3daf193ff',
-        descricao: 'Duas amigas sentadas no porta-malas aberto de um carro em viagem',
-        credito: { autor: 'Richard Jaimes', endereco: 'https://unsplash.com/@richardconr' },
-      },
-      {
-        id: 'confete',
-        origem: 'https://images.unsplash.com/photo-1513151233558-d860c5398176',
-        descricao: 'Confete colorido espalhado em close',
-        credito: { autor: 'Jason Leung', endereco: 'https://unsplash.com/@ninjason' },
-      },
-      {
-        id: 'por-do-sol',
-        origem: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
-        descricao: 'Beira-mar com ondas suaves na hora dourada do pôr do sol',
+          'Selfie sorrindo na arquibancada de um estádio lotado, com a camisa do Fortaleza e o gramado ao fundo',
         destaque: true,
-        credito: { autor: 'Sean Oulashin', endereco: 'https://unsplash.com/@oulashin' },
+        data: '2024-08-25',
       },
       {
-        id: 'fotos-instantaneas',
-        origem: 'https://images.unsplash.com/photo-1764072363099-01c9145a5371',
-        descricao: 'Várias fotos instantâneas de pessoas apoiadas numa mureta',
-        credito: { autor: 'Khanh Do', endereco: 'https://unsplash.com/@donguyenkhanhs' },
+        id: 'mao-na-camera',
+        origem: '/mural/mao-na-camera.jpg',
+        descricao: 'Mão aberta estendida para a câmera, num restaurante de teto de madeira',
+        data: '2024-09-08',
+      },
+      {
+        id: 'mesa-a-noite',
+        origem: '/mural/mesa-a-noite.jpg',
+        descricao: 'Sorrindo, de óculos, apoiada numa mesa de madeira à noite',
+        data: '2024-12-27',
+      },
+      {
+        id: 'desenho',
+        origem: '/mural/desenho.jpg',
+        descricao:
+          'Desenho em estilo de animação de duas pessoas sorrindo abraçadas na torcida, com camisas do Fortaleza',
+      },
+      {
+        id: 'selfie-a-dois',
+        origem: '/mural/selfie-a-dois.jpg',
+        descricao: 'Selfie de duas pessoas com camisas do Fortaleza, sob luzes em linha no teto',
+        data: '2025-06-21',
+      },
+      {
+        id: 'deadpool',
+        origem: '/mural/deadpool.jpg',
+        descricao: 'Posando ao lado de alguém fantasiado de Deadpool, no saguão de um evento',
+        destaque: true,
+        data: '2025-07-20',
+      },
+      {
+        id: 'chapeu-seletor',
+        origem: '/mural/chapeu-seletor.jpg',
+        descricao:
+          'Sentada com um chapéu pontudo de bruxo na cabeça, diante de um cenário de castelo',
+        data: '2025-07-20',
+      },
+      {
+        id: 'luzes-verdes',
+        origem: '/mural/luzes-verdes.jpg',
+        descricao: 'Selfie sorrindo à noite, com um palco de luzes verdes e a multidão ao fundo',
+        data: '2025-07-25',
+      },
+      {
+        id: 'tapete-vermelho',
+        origem: '/mural/tapete-vermelho.jpg',
+        descricao:
+          'De pé num tapete vermelho, tirando uma selfie com o celular, com os letreiros iluminados de uma festa ao fundo',
+        data: '2025-07-25',
+      },
+      {
+        id: 'chapeu-de-vaqueira',
+        origem: '/mural/chapeu-de-vaqueira.jpg',
+        descricao: 'Selfie sorrindo, com um chapéu preto de vaqueira, à noite',
+        destaque: true,
+        data: '2026-08-01',
+      },
+      {
+        id: 'soneca',
+        origem: '/mural/soneca.jpg',
+        descricao: 'Dormindo abraçada a um travesseiro de bolinhas',
+        data: '2026-08-30',
+      },
+      {
+        id: 'ao-volante',
+        origem: '/mural/ao-volante.jpg',
+        descricao:
+          'Vista do banco de trás de um carro: alguém ao volante, com a rua clara pela janela',
+        data: '2026-10-03',
       },
     ],
     textos: {
