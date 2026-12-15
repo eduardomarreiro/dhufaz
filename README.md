@@ -32,7 +32,8 @@ npm test                        # Playwright: gera os builds e roda tudo
   projeto `fumaca`), para garantir que o conteúdo real renderiza.
 
 O projeto `comandos` testa, sem navegador, o `npm run faixas` contra um oEmbed falso e o
-`npm run congelar` contra um Supabase falso.
+`npm run congelar` contra um Supabase falso, e a Sequência do Contador com uma animação
+instantânea e um relógio de mentira.
 
 O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja `e2e/apoio.ts`.
 
@@ -179,7 +180,7 @@ de teste troca os Depoimentos congelados pelos de `depoimentos-congelados.exempl
   sem arquivos de áudio. O toque na Intro libera o áudio, e a escolha de desligar fica no aparelho.
 - **Player** (`src/app/player/`): todo o contato com o YouTube passa por `youtube.ts`, o adaptador
   da IFrame API (ver `docs/adr/0001`). Nos testes, `e2e/youtube-simulado.ts` faz o papel dele.
-- **Contador** (`src/app/contador/`): `maquina.ts` decide a fase, `animacao.ts` só desenha (GSAP).
+- **Contador** (`src/app/contador/`): `sequencia.ts` decide a fase (sem Angular nem GSAP) e `animacao.ts` só desenha (GSAP).
   Os tempos e as curvas ficam em `contador.tempos`, no conteúdo.
 
 ## Publicação

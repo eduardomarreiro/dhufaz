@@ -10,8 +10,8 @@ import {
 import { CONTEUDO } from '../conteudo/conteudo.token';
 import { RegistroDeEasterEggs } from '../easter-eggs/registro';
 import { Sons } from '../som/sons';
-import { Animacao, Cena, animarContador } from './animacao';
-import { ESTADO_INICIAL, Evento, avancar } from './maquina';
+import { Cena, animarContador } from './animacao';
+import { criarSequencia } from './sequencia';
 
 /** O rolo do Giro: de 0 a 9 e o 0 de novo, para a volta não ter emenda. */
 const DIGITOS_DO_ROLO = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -34,9 +34,22 @@ export class Contador {
   private readonly easterEggs = inject(RegistroDeEasterEggs);
   private readonly elemento = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly sons = inject(Sons);
-  private estado = ESTADO_INICIAL;
-  private animacao?: Animacao;
-  private sossego?: ReturnType<typeof setTimeout>;
+  private readonly sequencia = criarSequencia({
+    iniciarAnimacao: (avisar) =>
+      animarContador(this.cena(), this.textos.tempos, this.digitoDoGiro, avisar),
+    efeitos: {
+      clicou: () => this.sons.clicar(),
+      acertou: () => this.sons.tocar('acerto'),
+      teimou: () => {
+        this.easterEggs.encontrar('teimosia');
+        this.confissao.set(this.teimosia.frase);
+      },
+      sossegou: () => this.confissao.set(undefined),
+    },
+    repeticoesAntesDaTeimosia: this.teimosia.repeticoes,
+    duracaoDaTeimosia: this.teimosia.duracao,
+    movimentoReduzido: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  });
 
   /** A frase da Teimosia, enquanto o Contador admite o 27. */
   protected readonly confissao = signal<string | undefined>(undefined);
@@ -54,48 +67,12 @@ export class Contador {
   ].join(' ');
 
   constructor() {
-    afterNextRender(() => this.rodarSequencia());
-    inject(DestroyRef).onDestroy(() => {
-      this.animacao?.encerrar();
-      clearTimeout(this.sossego);
-    });
+    afterNextRender(() => this.sequencia.iniciar());
+    inject(DestroyRef).onDestroy(() => this.sequencia.encerrar());
   }
 
   protected tocarNoNumero(): void {
-    if (!this.disparar('tocar')) return;
-    this.sons.clicar();
-    if (this.estado.fase === 'teimosia') this.teimar();
-    else this.rodarSequencia();
-  }
-
-  /** O Contador se cansa: admite o 27 por um momento e volta ao "quase 23". */
-  private teimar(): void {
-    this.easterEggs.encontrar('teimosia');
-    this.confissao.set(this.teimosia.frase);
-    this.sossego = setTimeout(() => {
-      this.confissao.set(undefined);
-      this.disparar('sossegar');
-    }, this.teimosia.duracao * 1000);
-  }
-
-  private rodarSequencia(): void {
-    this.animacao?.encerrar();
-    this.animacao = animarContador(this.cena(), this.textos.tempos, this.digitoDoGiro, (evento) =>
-      this.disparar(evento),
-    );
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.animacao.pularAoFinal();
-      this.disparar('pularAoFinal');
-    }
-  }
-
-  /** Passa o evento à máquina de estados e diz se o estado mudou. */
-  private disparar(evento: Evento): boolean {
-    const antes = this.estado;
-    this.estado = avancar(antes, evento, this.teimosia.repeticoes);
-    if (this.estado === antes) return false;
-    if (this.estado.fase === 'acerto') this.sons.tocar('acerto');
-    return true;
+    this.sequencia.tocar();
   }
 
   private cena(): Cena {

@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { TemposDoContador } from '../conteudo/conteudo.model';
-import { Evento } from './maquina';
+import { EventoDaLinha } from './sequencia';
 
 /** Os elementos que a animação mexe, achados no template do Contador. */
 export interface Cena {
@@ -27,14 +27,14 @@ export interface Animacao {
 
 /**
  * A camada de animação do Contador (GSAP). Só desenha: quem decide em que fase o
- * Contador está é a máquina de estados, avisada por `avisar` no ritmo da animação.
+ * Contador está é a Sequência, avisada por `avisar` no ritmo da animação.
  */
 export function animarContador(
   cena: Cena,
   tempos: TemposDoContador,
   /** O dígito em que o Giro trava. */
   digitoDoGiro: number,
-  avisar: (evento: Evento) => void,
+  avisar: (evento: EventoDaLinha) => void,
 ): Animacao {
   // Cada sequência começa do que o CSS desenha, sem restos da anterior.
   gsap.set(Object.values(cena).flat(), { clearProps: 'all' });
@@ -49,7 +49,7 @@ function montar(
   cena: Cena,
   t: TemposDoContador,
   digitoDoGiro: number,
-  avisar: (evento: Evento) => void,
+  avisar: (evento: EventoDaLinha) => void,
 ): gsap.core.Timeline {
   const cores = lerCores(cena.lcd);
   const acesos = [cena.dezena, cena.travada];
