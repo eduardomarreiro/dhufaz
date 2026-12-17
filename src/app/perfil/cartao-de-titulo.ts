@@ -42,6 +42,23 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       overflow-wrap: break-word;
     }
 
+    .numero,
+    .texto {
+      transition: opacity 0.35s ease;
+    }
+
+    :host-context(.ceu-aberto) .numero,
+    :host-context(.ceu-aberto) .texto {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .numero,
+      .texto {
+        transition: none;
+      }
+    }
+
     /* Entra ao aparecer na tela, conduzido pela própria rolagem (sem JavaScript). */
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {

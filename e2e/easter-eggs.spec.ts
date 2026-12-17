@@ -162,6 +162,24 @@ test.describe('Teimosia', () => {
 
     await expect(confissao(page)).toHaveCount(0);
   });
+
+  test('a confissão da Teimosia não fica coberta pelo adesivo da Quarta rosa', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await abrirParado(page, NO_DIA);
+    await entrarPelaIntro(page);
+    await teimar(page);
+
+    const frase = confissao(page);
+    const adesivo = page.getByRole('button', { name: exemplo.easterEggs.quartaRosa.adesivo });
+    await expect(frase).toBeVisible();
+    await expect(adesivo).toBeVisible();
+
+    const caixaDaFrase = await frase.boundingBox();
+    const caixaDoAdesivo = await adesivo.boundingBox();
+    expect(caixaDaFrase).not.toBeNull();
+    expect(caixaDoAdesivo).not.toBeNull();
+    expect(caixaDoAdesivo!.y).toBeGreaterThan(caixaDaFrase!.y + caixaDaFrase!.height);
+  });
 });
 
 test.describe('Easter eggs', () => {
@@ -426,6 +444,53 @@ test.describe('Meteoro', () => {
 test.describe('Lumos', () => {
   const FRASE = exemplo.easterEggs.lumos.frase;
 
+  interface Retangulo {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+  }
+
+  function seCruzam(a: Retangulo, b: Retangulo): boolean {
+    return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  }
+
+  async function caixaDoTextoDoLumos(page: Page): Promise<Retangulo> {
+    const caixa = await page.locator('dhu-lumos .revelacao .texto').boundingBox();
+    if (!caixa) throw new Error('o texto do Lumos não está visível');
+    return {
+      left: caixa.x,
+      top: caixa.y,
+      right: caixa.x + caixa.width,
+      bottom: caixa.y + caixa.height,
+    };
+  }
+
+  async function caixasPorSeletor(
+    page: Page,
+    seletor: string,
+    exigirOpacidade = true,
+  ): Promise<Array<{ seletor: string; caixa: Retangulo }>> {
+    return page.evaluate(
+      ({ seletor, exigirOpacidade }) => {
+        const resultado: Array<{ seletor: string; caixa: Retangulo }> = [];
+        for (const elemento of document.querySelectorAll(seletor)) {
+          const estilo = getComputedStyle(elemento);
+          if (estilo.display === 'none' || estilo.visibility === 'hidden') continue;
+          if (exigirOpacidade && parseFloat(estilo.opacity) === 0) continue;
+          const r = elemento.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          resultado.push({
+            seletor: elemento.tagName.toLowerCase() + (elemento.className ? '.' + String(elemento.className).trim().replace(/\s+/g, '.') : ''),
+            caixa: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+          });
+        }
+        return resultado;
+      },
+      { seletor, exigirOpacidade },
+    );
+  }
+
   test('segurar o dedo no Céu acende a varinha, revela a frase do Autor e é um Acerto', async ({
     page,
   }) => {
@@ -469,6 +534,160 @@ test.describe('Lumos', () => {
     await passar(page, 1500);
 
     await expect(page.getByText(FRASE)).toHaveCount(0);
+  });
+
+  test('com Céu livre natural em #creditos, fica no vão sem abrir o Céu nem sobrepor nada', async ({
+    page,
+  }) => {
+    await abrirParado(page, NO_DIA);
+    await entrarPelaIntro(page);
+
+    const ponto = await page.evaluate(() => {
+      const linhas = document.querySelector('#creditos dhu-creditos .linhas');
+      const fim = document.querySelector('#creditos dhu-creditos .fim');
+      if (!linhas || !fim) return undefined;
+      const rl = linhas.getBoundingClientRect();
+      const rf = fim.getBoundingClientRect();
+      const meioDoVao = (rl.bottom + rf.top) / 2;
+      scrollTo(0, Math.max(0, window.scrollY + meioDoVao - innerHeight / 2));
+      return { x: innerWidth / 2, y: innerHeight / 2 };
+    });
+    expect(ponto).toBeDefined();
+    await passar(page, 150);
+
+    await page.mouse.move(ponto!.x, ponto!.y);
+    await page.mouse.down();
+    await passar(page, 900);
+
+    await expect(page.getByText(FRASE)).toBeVisible();
+    await expect(page.locator('dhu-perfil')).not.toHaveClass(/ceu-aberto/);
+
+    const lumos = await caixaDoTextoDoLumos(page);
+    const obstaculos = [
+      ...(await caixasPorSeletor(
+        page,
+        'main.perfil section.secao > :not(dhu-creditos), main.perfil dhu-creditos > *, main.perfil dhu-regras .adesivo, main.perfil dhu-quem-sou-eu .amostra',
+        false,
+      )),
+      ...(await caixasPorSeletor(
+        page,
+        'dhu-botao-de-som button, dhu-mapa .gatilho:not(.escondido), dhu-anuncio-do-acerto .selo, [data-nada-por-cima]',
+        true,
+      )),
+    ];
+    for (const obstaculo of obstaculos) {
+      expect(seCruzam(lumos, obstaculo.caixa), `cruzou ${obstaculo.seletor}`).toBe(false);
+    }
+
+    await page.mouse.up();
+    await passar(page, 100);
+    await expect(page.getByText(FRASE)).toHaveCount(0);
+  });
+
+  test('sem Céu livre suficiente no #mural do celular, abre o Céu e restaura ao soltar', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'cenário específico da tela estreita do celular');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await abrirParado(page, NO_DIA);
+    await entrarPelaIntro(page);
+
+    await page.evaluate(() => {
+      const mural = document.querySelector('#mural');
+      if (!mural) throw new Error('#mural não encontrado');
+      const r = mural.getBoundingClientRect();
+      scrollTo(0, Math.max(0, window.scrollY + r.top + r.height * 0.45 - innerHeight / 2));
+    });
+    await passar(page, 150);
+
+    await segurarNoCeu(page, 900);
+    await passar(page, 100);
+
+    await expect(page.getByText(FRASE)).toBeVisible();
+    await expect(page.locator('dhu-perfil')).toHaveClass(/ceu-aberto/);
+
+    const opacidadesAbertas = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('main.perfil .secao:not(:has([data-nada-por-cima]))')).map(
+        (secao) => getComputedStyle(secao).opacity,
+      ),
+    );
+    expect(opacidadesAbertas.length).toBeGreaterThan(0);
+    for (const opacidade of opacidadesAbertas) {
+      expect(opacidade).toBe('0');
+    }
+
+    const lumos = await caixaDoTextoDoLumos(page);
+    const fixos = await caixasPorSeletor(
+      page,
+      'dhu-botao-de-som button, dhu-mapa .gatilho:not(.escondido), dhu-anuncio-do-acerto .selo, [data-nada-por-cima]',
+      true,
+    );
+    for (const fixo of fixos) {
+      expect(seCruzam(lumos, fixo.caixa), `cruzou ${fixo.seletor}`).toBe(false);
+    }
+
+    await page.mouse.up();
+    await passar(page, 150);
+
+    await expect(page.locator('dhu-perfil')).not.toHaveClass(/ceu-aberto/);
+    await expect(page.getByText(FRASE)).toHaveCount(0);
+    const opacidadesRestauradas = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('main.perfil .secao:not(:has([data-nada-por-cima]))')).map(
+        (secao) => getComputedStyle(secao).opacity,
+      ),
+    );
+    for (const opacidade of opacidadesRestauradas) {
+      expect(opacidade).toBe('1');
+    }
+  });
+
+  test('com o Player visível e o primeiro selo de Acerto, mantém o vídeo intacto e sem sobreposição', async ({
+    page,
+  }) => {
+    await abrirParado(page, NO_DIA);
+    await entrarPelaIntro(page);
+
+    const tela = page.getByTestId('tela-do-player');
+    await tela.evaluate((no) => no.scrollIntoView({ block: 'center' }));
+    await passar(page, 150);
+
+    await segurarNoCeu(page, 900);
+    await passar(page, 150);
+
+    await expect(page.getByText(FRASE)).toBeVisible();
+    await expect(anuncio(page)).toBeVisible();
+
+    const video = await tela.evaluate((no) => {
+      const r = no.getBoundingClientRect();
+      return {
+        opacity: getComputedStyle(no).opacity,
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+        width: r.width,
+        height: r.height,
+      };
+    });
+    expect(video.opacity).toBe('1');
+    expect(video.width).toBeGreaterThanOrEqual(200);
+    expect(video.height).toBeGreaterThanOrEqual(200);
+
+    const lumos = await caixaDoTextoDoLumos(page);
+    expect(seCruzam(lumos, video)).toBe(false);
+
+    const fixos = await caixasPorSeletor(
+      page,
+      'dhu-botao-de-som button, dhu-mapa .gatilho:not(.escondido), dhu-anuncio-do-acerto .selo',
+      true,
+    );
+    for (const fixo of fixos) {
+      expect(seCruzam(lumos, fixo.caixa), `cruzou ${fixo.seletor}`).toBe(false);
+    }
+
+    await page.mouse.up();
+    await passar(page, 100);
   });
 });
 

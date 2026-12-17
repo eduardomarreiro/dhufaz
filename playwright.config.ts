@@ -10,7 +10,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const PORTA_TESTE = 4310;
 const PORTA_REAL = 4311;
-const COMANDOS = /(verificar-faixas|congelamento|sequencia-do-contador)\.spec\.ts/;
+const COMANDOS = /(verificar-faixas|congelamento|sequencia-do-contador|espaco-no-ceu)\.spec\.ts/;
 const IPHONE_16_PRO_MAX = {
   ...devices['iPhone 16 Pro Max'],
   viewport: { width: 440, height: 956 },

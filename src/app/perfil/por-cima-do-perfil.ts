@@ -117,7 +117,7 @@ export class PorCima {
  * para quem anda sozinho a cada quadro (o meteoro).
  */
 export function cobreOVideo(caixa: Caixa): boolean {
-  return intocaveis().some((tela) => cruzam(caixa, tela));
+  return caixasIntocaveis().some((tela) => cruzam(caixa, tela));
 }
 
 /**
@@ -153,7 +153,7 @@ function aoMudarAPagina(acao: () => void): void {
  */
 function maiorEspacoLivre(): Espaco {
   const tela: Caixa = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
-  const aVista = intocaveis().filter((caixa) => cruzam(caixa, tela));
+  const aVista = caixasIntocaveis().filter((caixa) => cruzam(caixa, tela));
   if (!aVista.length) return espaco(tela);
   const ocupado: Caixa = {
     left: Math.max(0, Math.min(...aVista.map((caixa) => caixa.left))),
@@ -185,17 +185,17 @@ function desviar(caixa: Espaco): Espaco {
   };
 }
 
-function intocaveis(): DOMRect[] {
+export function caixasIntocaveis(): DOMRect[] {
   return Array.from(document.querySelectorAll(NADA_POR_CIMA), (elemento) =>
     elemento.getBoundingClientRect(),
   );
 }
 
-function cruzam(a: Caixa, b: Caixa): boolean {
+export function cruzam(a: Caixa, b: Caixa): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 }
 
-function espaco(caixa: Caixa): Espaco {
+export function espaco(caixa: Caixa): Espaco {
   return {
     left: caixa.left,
     top: caixa.top,

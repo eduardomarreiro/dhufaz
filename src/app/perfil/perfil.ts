@@ -49,6 +49,7 @@ import { SECOES } from './secoes';
   host: {
     '[style.--secoes-na-coluna-principal]': 'secoesNaColunaPrincipal',
     '[class.rosa]': 'quartaRosa.ativa()',
+    '[class.ceu-aberto]': 'ceuAberto()',
   },
 })
 export class Perfil {
@@ -69,6 +70,8 @@ export class Perfil {
 
   /** A Intro aparece a cada visita: é o toque nela que libera os sons. */
   protected readonly entrou = signal(false);
+  /** Quando o Lumos precisa abrir o Céu para a frase não cobrir conteúdo. */
+  protected readonly ceuAberto = signal(false);
 
   constructor() {
     inject(Title).setTitle(this.tituloDaPagina);

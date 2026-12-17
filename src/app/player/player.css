@@ -14,17 +14,50 @@
 }
 
 .aparelho {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   width: 100%;
   min-height: 0;
   padding: 0.55rem 0.9rem 0.9rem;
-  border: 1px solid rgb(244 241 255 / 0.5);
+  border: 1px solid transparent;
   border-radius: 1.75rem;
-  background: var(--cromado);
   color: var(--noite-0);
+}
+
+.aparelho::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid rgb(244 241 255 / 0.5);
+  border-radius: inherit;
+  background: var(--cromado);
   box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.aparelho > :not([data-nada-por-cima]),
+footer {
+  transition: opacity 0.35s ease;
+}
+
+/* Quando o Lumos abre o Céu, só a tela do vídeo continua visível (ADR-0001). */
+:host-context(.ceu-aberto) .aparelho::before,
+:host-context(.ceu-aberto) .aparelho > :not([data-nada-por-cima]),
+:host-context(.ceu-aberto) footer {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aparelho::before,
+  .aparelho > :not([data-nada-por-cima]),
+  footer {
+    transition: none;
+  }
 }
 
 .marca {
@@ -219,6 +252,7 @@ footer {
 /* Desktop: o aparelho inteiro cabe na coluna fixa; quem cede espaço é a Playlist. */
 @media (min-width: 64rem) {
   :host {
+    flex: 0 1 auto;
     width: min(22rem, 100%);
     min-height: 0;
     gap: 0.5rem;

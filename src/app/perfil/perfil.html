@@ -10,7 +10,7 @@
   <dhu-anuncio-do-acerto />
   <dhu-muitas-horas-depois />
   <dhu-meteoro-tocavel />
-  <dhu-lumos />
+  <dhu-lumos (ceuAberto)="ceuAberto.set($event)" />
   <main class="perfil" aria-labelledby="perfil-titulo">
     @for (secao of secoes; track secao.id) {
       @let idDoTitulo = secao.id + '-titulo';

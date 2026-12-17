@@ -48,7 +48,7 @@ export const conteudo: Conteudo = {
     },
   },
   intro: {
-    selo: 'um presente apresenta',
+    selo: 'Senhoras e senhores, apresento...',
     nome: 'Dhu Faz',
     carregado: 'carregando… 100%',
     entrar: 'entrar',
@@ -107,12 +107,12 @@ export const conteudo: Conteudo = {
   },
   quemSouEu: {
     // Os valores são do Autor. Campo vazio ('' ou []) não aparece no Perfil.
-    apelidos: [],
+    apelidos: ['Dhuly', 'Dhuzinha', 'D.H.U', 'Fofinha da mamãe'],
     signo: 'Capricórnio',
-    paixoes: [],
+    paixoes: ["Gatos", "Monsterzinho branco", "Qualquer sobremesa de ninho com nutella e pudim!"],
     musicaDoMomento: '',
     frase: '',
-    humor: '',
+    humor: '"Sou gente boa, mas nem tanto, como o autor é ciumento, ele não vai fazer propagandas de mim!"',
     rotulos: {
       apelidos: 'apelidos',
       signo: 'signo',
@@ -165,12 +165,6 @@ export const conteudo: Conteudo = {
         origem: '/mural/desenho.jpg',
         descricao:
           'Desenho em estilo de animação de duas pessoas sorrindo abraçadas na torcida, com camisas do Fortaleza',
-      },
-      {
-        id: 'selfie-a-dois',
-        origem: '/mural/selfie-a-dois.jpg',
-        descricao: 'Selfie de duas pessoas com camisas do Fortaleza, sob luzes em linha no teto',
-        data: '2025-06-21',
       },
       {
         id: 'deadpool',
@@ -280,15 +274,15 @@ export const conteudo: Conteudo = {
   },
   recado: {
     // Escreva o Recado aqui, um item por parágrafo, e apague `provisorio`.
-    paragrafos: ['Aqui vai o Recado do Autor para a Dhu.'],
-    assinatura: '',
-    provisorio: 'Texto provisório: o Autor ainda vai escrever o Recado.',
+    paragrafos: ['É um privilégio ter te conhecido. Você foi e sempre será a minha maior realização e fico muito feliz de poder comemorar o seu aniversário ao seu lado. Espero que a gente celebre essa data por muitos e muitos anos, até ficarmos bem velhinhos e cumprirmos aquela promessa que fizemos um ao outro. Você é a garota da minha vida, a pessoa que me trouxe os dias mais felizes e deu um novo propósito a tudo. Feliz vida, meu amor!'],
+    assinatura: 'Ass: Alguém que te ama muito',
+    provisorio: '', 
   },
   creditos: {
     // Provisório: o Autor confere estas linhas (função e nomes) antes do dia.
     linhas: [
       { funcao: 'Estrelando', nomes: ['Dhu'] },
-      { funcao: 'Com a participação de', nomes: ['quem escreveu na agenda'] },
+      { funcao: 'Com a participação de', nomes: ['Mãe', 'Pai', 'Veny', 'Dhulya',  'Taty', 'Julia'] },
     ],
     fim: 'Isso é tudo.',
   },
@@ -317,14 +311,14 @@ export const conteudo: Conteudo = {
     teimosia: { repeticoes: 2, frase: 'tá bom, 27… mas fica entre nós', duracao: 3.5 },
     lumos: {
       // Escreva aqui a frase escondida do Lumos e apague `provisorio`.
-      frase: 'Aqui vai a frase escondida do Autor.',
-      provisorio: 'Texto provisório: o Autor ainda vai escrever a frase do Lumos.',
+      frase: 'Lumos!',
+      provisorio: 'Definitivamente 2027 será o seu ano, todos os seus sonhos vão se realizar 💍',
       toqueLongo: 0.8,
     },
     meteoro: { pedido: 'faça um pedido' },
     quartaRosa: { adesivo: 'nas quartas usamos rosa', duracao: 8 },
     muitasHorasDepois: { cartao: 'Muitas horas depois…', minimoFora: 20 * 60 },
-    porQueRoxo: 'roxo também é a cor favorita do Justin Bieber. Ele tem bom gosto.',
+    porQueRoxo: 'roxo também é a cor favorita do Justin Bieber.',
     ohana: { dobra: 'Uma ponta dobrada da capa', frase: 'Ohana quer dizer família.' },
   },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },

@@ -37,8 +37,11 @@ import { Sons } from '../som/sons';
     </section>
   `,
   styles: `
+    /* As Regras ficam logo depois da piada do Contador, avisando que há Easter eggs. */
     :host {
       display: block;
+      width: min(100%, 34rem);
+      margin: 0.5rem auto 0;
     }
 
     .cartao {
