@@ -15,9 +15,9 @@ test.describe('Perfil', () => {
 
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       cartoesDeTitulo.contador,
+      cartoesDeTitulo.player,
       cartoesDeTitulo.quemSouEu,
       cartoesDeTitulo.mural,
-      cartoesDeTitulo.player,
       cartoesDeTitulo.recado,
       cartoesDeTitulo.creditos,
     ]);
@@ -74,7 +74,7 @@ test.describe('Perfil', () => {
     expect(player!.y).toBeLessThan(contador!.y + contador!.height);
   });
 
-  test('no celular, as seções ficam numa coluna só, o Player entre o Mural e o Recado', async ({
+  test('no celular, as seções ficam numa coluna só, o Player entre o Contador e o Quem sou eu', async ({
     page,
     isMobile,
   }) => {
@@ -82,12 +82,16 @@ test.describe('Perfil', () => {
     await abrirEm(page, NO_DIA);
     await entrarPelaIntro(page);
 
-    const mural = await page.getByRole('region', { name: cartoesDeTitulo.mural }).boundingBox();
+    const contador = await page
+      .getByRole('region', { name: cartoesDeTitulo.contador })
+      .boundingBox();
     const player = await page.getByRole('region', { name: cartoesDeTitulo.player }).boundingBox();
-    const recado = await page.getByRole('region', { name: cartoesDeTitulo.recado }).boundingBox();
+    const quemSouEu = await page
+      .getByRole('region', { name: cartoesDeTitulo.quemSouEu })
+      .boundingBox();
 
-    expect(player!.y).toBeGreaterThanOrEqual(mural!.y + mural!.height);
-    expect(recado!.y).toBeGreaterThanOrEqual(player!.y + player!.height);
+    expect(player!.y).toBeGreaterThanOrEqual(contador!.y + contador!.height);
+    expect(quemSouEu!.y).toBeGreaterThanOrEqual(player!.y + player!.height);
   });
 });
 

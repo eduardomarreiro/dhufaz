@@ -76,14 +76,15 @@
     padding-block: 5rem;
   }
 
-  .secao:nth-of-type(odd) dhu-cartao-de-titulo {
+  .secao:nth-child(odd of :not(.lateral)) dhu-cartao-de-titulo {
     width: min(100%, 44rem);
-    margin-right: 0;
+    margin-inline: 0;
   }
 
-  .secao:nth-of-type(even) dhu-cartao-de-titulo {
+  .secao:nth-child(even of :not(.lateral)) dhu-cartao-de-titulo {
     width: min(100%, 38rem);
     margin-left: 22%;
+    margin-right: 0;
   }
 
   .secao.lateral {

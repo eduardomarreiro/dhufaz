@@ -33,9 +33,9 @@ export interface Secao extends CadastroDeSecao, SecaoNaTela {
  */
 const CADASTRO: readonly CadastroDeSecao[] = [
   { id: 'contador', cartao: 'contador', componentes: [Contador, Regras] },
+  { id: 'player', cartao: 'player', componentes: [Player], lateral: true },
   { id: 'quem-sou-eu', cartao: 'quemSouEu', componentes: [QuemSouEu] },
   { id: 'mural', cartao: 'mural', componentes: [Mural] },
-  { id: 'player', cartao: 'player', componentes: [Player], lateral: true },
   { id: 'recado', cartao: 'recado', componentes: [Recado] },
   { id: 'creditos', cartao: 'creditos', componentes: [Creditos] },
 ];

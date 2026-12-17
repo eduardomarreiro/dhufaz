@@ -6,9 +6,9 @@ const NO_DIA = emBrasilia('2026-12-27T10:00:00');
 const { cartoesDeTitulo } = exemplo.perfil;
 const LUGARES = [
   cartoesDeTitulo.contador,
+  cartoesDeTitulo.player,
   cartoesDeTitulo.quemSouEu,
   cartoesDeTitulo.mural,
-  cartoesDeTitulo.player,
   cartoesDeTitulo.recado,
   cartoesDeTitulo.creditos,
 ];
