@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+/* Celular primeiro (alvo: 440×956). Nada encosta na Dynamic Island nem na barra inferior. */
+.perfil {
+  padding: calc(env(safe-area-inset-top) + 1.5rem) max(1.25rem, env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + 4rem) max(1.25rem, env(safe-area-inset-left));
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-height: 72svh;
+  padding-block: 3.5rem;
+  scroll-margin-top: env(safe-area-inset-top);
+  contain: layout style;
+}
+
+.secao:not(.tem-video) {
+  transition: opacity 0.35s ease;
+}
+
+/* Lumos abre o Céu quando não há espaço natural: o vídeo do Player permanece visível (ADR-0001). */
+:host(.ceu-aberto) .secao:not(.tem-video) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secao:not(.tem-video) {
+    transition: none;
+  }
+}
+
+.secao.lateral {
+  gap: 2rem;
+}
+
+/*
+ * O brilho do Acerto, o 7 que cai e as polaroides inclinadas nas bordas não podem
+ * criar rolagem para os lados.
+ */
+#contador,
+#mural {
+  overflow-x: clip;
+}
+
+/* Assimetria já no celular: os cartões alternam o lado em que respiram. */
+.secao:nth-of-type(odd) dhu-cartao-de-titulo {
+  margin-right: 8%;
+}
+
+.secao:nth-of-type(even) dhu-cartao-de-titulo {
+  margin-left: 8%;
+}
+
+/*
+ * Desktop: composição editorial em duas colunas assimétricas. A coluna lateral fica
+ * reservada ao Player (fixo enquanto a página rola). O Mapa abre num painel do lado
+ * oposto, para não cobrir o vídeo (ADR-0001).
+ */
+@media (min-width: 64rem) {
+  .perfil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 25rem);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: clamp(2.5rem, 5vw, 6rem);
+  }
+
+  .secao {
+    grid-column: 1;
+    min-height: 82vh;
+    padding-block: 5rem;
+  }
+
+  .secao:nth-of-type(odd) dhu-cartao-de-titulo {
+    width: min(100%, 44rem);
+    margin-right: 0;
+  }
+
+  .secao:nth-of-type(even) dhu-cartao-de-titulo {
+    width: min(100%, 38rem);
+    margin-left: 22%;
+  }
+
+  .secao.lateral {
+    grid-column: 2;
+    grid-row: 1 / span var(--secoes-na-coluna-principal);
+    align-self: start;
+    position: sticky;
+    top: 0;
+    gap: 1rem;
+    height: 100vh;
+    min-height: 0;
+    padding-block: 1.5rem 1rem;
+    /* Só em telas muito baixas a coluna precisa da própria rolagem. */
+    overflow-y: auto;
+  }
+
+  .secao.lateral dhu-cartao-de-titulo {
+    width: auto;
+    margin: 0;
+    --tamanho-do-titulo: clamp(2rem, 2.6vw, 2.75rem);
+  }
+}

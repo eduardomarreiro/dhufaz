@@ -4,6 +4,7 @@ import {
   Signal,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -24,6 +25,45 @@ import {
  * A ordem das camadas fica em `styles.css` (`--camada-*`), também num lugar só.
  */
 const NADA_POR_CIMA = '[data-nada-por-cima]';
+
+/** Despachante único de scroll/resize com coalescência por rAF e cache de caixas por quadro. */
+const ouvintes = new Set<() => void>();
+let quadroDespacho = 0;
+let ouvindoPagina = false;
+let caixasDoQuadro: DOMRect[] | undefined;
+
+function despachar(): void {
+  quadroDespacho = 0;
+  caixasDoQuadro = lerCaixasIntocaveis();
+  try {
+    for (const acao of ouvintes) acao();
+  } finally {
+    caixasDoQuadro = undefined;
+  }
+}
+
+function agendarDespacho(): void {
+  quadroDespacho ||= requestAnimationFrame(despachar);
+}
+
+function inscrever(acao: () => void): () => void {
+  ouvintes.add(acao);
+  if (!ouvindoPagina) {
+    ouvindoPagina = true;
+    addEventListener('scroll', agendarDespacho, { passive: true });
+    addEventListener('resize', agendarDespacho, { passive: true });
+  }
+  return () => {
+    ouvintes.delete(acao);
+    if (ouvintes.size === 0 && ouvindoPagina) {
+      ouvindoPagina = false;
+      cancelAnimationFrame(quadroDespacho);
+      quadroDespacho = 0;
+      removeEventListener('scroll', agendarDespacho);
+      removeEventListener('resize', agendarDespacho);
+    }
+  };
+}
 
 export interface Caixa {
   left: number;
@@ -63,21 +103,32 @@ export function aparicao(opcoes: { duracaoMs?: number; aoEsconder?: () => void }
   const lugar = signal<Espaco | undefined>(undefined);
   let preferida: Espaco | undefined;
   let relogio: ReturnType<typeof setTimeout> | undefined;
+  let cancelarInscricao: (() => void) | undefined;
 
   const onde = () => (preferida ? desviar(preferida) : maiorEspacoLivre());
 
+  const aoMudar = () => {
+    if (lugar()) lugar.set(onde());
+  };
+
+  const pararDeOuvir = () => {
+    cancelarInscricao?.();
+    cancelarInscricao = undefined;
+  };
+
   const esconder = () => {
     clearTimeout(relogio);
+    pararDeOuvir();
     preferida = undefined;
     if (lugar() === undefined) return;
     lugar.set(undefined);
     opcoes.aoEsconder?.();
   };
 
-  aoMudarAPagina(() => {
-    if (lugar()) lugar.set(onde());
+  inject(DestroyRef).onDestroy(() => {
+    clearTimeout(relogio);
+    pararDeOuvir();
   });
-  inject(DestroyRef).onDestroy(() => clearTimeout(relogio));
 
   return {
     lugar: lugar.asReadonly(),
@@ -86,6 +137,7 @@ export function aparicao(opcoes: { duracaoMs?: number; aoEsconder?: () => void }
       clearTimeout(relogio);
       preferida = caixa;
       lugar.set(onde());
+      cancelarInscricao ??= inscrever(aoMudar);
       if (opcoes.duracaoMs !== undefined) relogio = setTimeout(esconder, opcoes.duracaoMs);
     },
   };
@@ -121,29 +173,42 @@ export function cobreOVideo(caixa: Caixa): boolean {
 }
 
 /**
- * Se a caixa cobre o vídeo, reconferido a cada rolagem e redimensionamento, além de
- * quando mudarem os sinais lidos por `caixa`. Só vale em contexto de injeção. A caixa
- * vazia (`undefined`) nunca cobre nada.
+ * Se a caixa cobre o vídeo, reconferido a cada rolagem e redimensionamento (coalescidos
+ * em um único rAF), além de quando mudarem os sinais lidos por `caixa`. Só vale em
+ * contexto de injeção. A caixa vazia (`undefined`) nunca cobre nada.
  */
-export function sobreOVideo(caixa: () => Caixa | undefined): Signal<boolean> {
+export function sobreOVideo(
+  caixa: () => Caixa | undefined,
+  ativo?: () => boolean,
+): Signal<boolean> {
   // Zero até a primeira renderização: antes dela o DOM ainda não tem onde medir.
   const medidas = signal(0);
   const remedir = () => medidas.update((n) => n + 1);
   afterNextRender(remedir);
-  aoMudarAPagina(remedir);
+
+  if (ativo) {
+    let cancelar: (() => void) | undefined;
+    effect(() => {
+      if (ativo()) {
+        cancelar ??= inscrever(remedir);
+      } else {
+        cancelar?.();
+        cancelar = undefined;
+      }
+    });
+    inject(DestroyRef).onDestroy(() => {
+      cancelar?.();
+      cancelar = undefined;
+    });
+  } else {
+    const cancelar = inscrever(remedir);
+    inject(DestroyRef).onDestroy(cancelar);
+  }
+
   return computed(() => {
     if (!medidas()) return false;
     const atual = caixa();
     return atual !== undefined && cobreOVideo(atual);
-  });
-}
-
-function aoMudarAPagina(acao: () => void): void {
-  addEventListener('scroll', acao, { passive: true });
-  addEventListener('resize', acao);
-  inject(DestroyRef).onDestroy(() => {
-    removeEventListener('scroll', acao);
-    removeEventListener('resize', acao);
   });
 }
 
@@ -185,10 +250,14 @@ function desviar(caixa: Espaco): Espaco {
   };
 }
 
-export function caixasIntocaveis(): DOMRect[] {
+function lerCaixasIntocaveis(): DOMRect[] {
   return Array.from(document.querySelectorAll(NADA_POR_CIMA), (elemento) =>
     elemento.getBoundingClientRect(),
   );
+}
+
+export function caixasIntocaveis(): DOMRect[] {
+  return caixasDoQuadro ?? lerCaixasIntocaveis();
 }
 
 export function cruzam(a: Caixa, b: Caixa): boolean {

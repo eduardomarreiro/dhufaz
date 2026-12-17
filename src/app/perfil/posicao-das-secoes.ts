@@ -6,8 +6,12 @@ const DESKTOP = '(min-width: 64rem)';
 /** A seção atual é a última cujo topo já passou desta altura da tela (em fração da altura). */
 const LINHA_DE_LEITURA = 0.4;
 
+let consultaDesktop: MediaQueryList | undefined;
+
 export function noDesktop(): boolean {
-  return matchMedia(DESKTOP).matches;
+  if (typeof matchMedia === 'undefined') return false;
+  consultaDesktop ??= matchMedia(DESKTOP);
+  return consultaDesktop.matches;
 }
 
 /** O que a posição precisa saber de uma seção para encontrá-la na tela. */
@@ -33,8 +37,11 @@ export class PosicaoDasSecoes {
   private readonly secoes: { secao: SecaoNaTela; elemento: HTMLElement }[] = [];
   private quadro = 0;
   private readonly acompanhar = () => {
-    cancelAnimationFrame(this.quadro);
-    this.quadro = requestAnimationFrame(() => this.conferir());
+    if (this.quadro) return;
+    this.quadro = requestAnimationFrame(() => {
+      this.quadro = 0;
+      this.conferir();
+    });
   };
 
   /** Chamado depois da renderização (o DOM só existe no navegador). Devolve como desfazer. */
@@ -51,6 +58,7 @@ export class PosicaoDasSecoes {
       this.secoes.splice(this.secoes.indexOf(entrada), 1);
       if (this.secoes.length === 0) {
         cancelAnimationFrame(this.quadro);
+        this.quadro = 0;
         removeEventListener('scroll', this.acompanhar);
         removeEventListener('resize', this.acompanhar);
         this.secaoAtual.set(undefined);

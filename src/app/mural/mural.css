@@ -22,6 +22,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: -12%;
+  contain: layout style;
 }
 
 .colagem li.destaque {
@@ -70,6 +71,11 @@
   li:has(.polaroide:hover) {
     z-index: var(--camada-topo) !important;
   }
+}
+
+.polaroide picture {
+  display: block;
+  width: 100%;
 }
 
 .polaroide img {

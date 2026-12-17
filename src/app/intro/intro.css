@@ -80,6 +80,7 @@ button {
 }
 
 .entrar {
+  position: relative;
   min-width: 12rem;
   min-height: 3.5rem;
   margin-top: 0.75rem;
@@ -93,6 +94,17 @@ button {
   font-size: 1.15rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+.entrar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 2.75rem rgb(215 184 255 / 0.85);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 .pular {
@@ -121,7 +133,7 @@ button {
   }
 
   /* O brilho pulsa, mas o botão não se mexe: dá para tocar de primeira. */
-  .entrar {
+  .entrar::after {
     animation: pulsar 1.2s ease-in-out infinite alternate;
   }
 }
@@ -134,6 +146,6 @@ button {
 
 @keyframes pulsar {
   to {
-    box-shadow: 0 0 2.75rem rgb(215 184 255 / 0.85);
+    opacity: 1;
   }
 }

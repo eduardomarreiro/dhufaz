@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTEUDO } from '../conteudo/conteudo.token';
-import { PorCima, aparicao, cobreOVideo } from '../perfil/por-cima-do-perfil';
+import { PorCima, aparicao, caixasIntocaveis, cruzam } from '../perfil/por-cima-do-perfil';
 import { Sons } from '../som/sons';
 import { RegistroDeEasterEggs } from './registro';
 
@@ -147,12 +147,33 @@ export class MeteoroTocavel {
   private proximaPassagem?: ReturnType<typeof setTimeout>;
   private quadro = 0;
   private inicio?: number;
+  private ouvindoTravessia = false;
+  private atualizarCaixas = true;
+  private atualizarDimensoes = true;
+  private ultimaVisibilidade = '';
+  private cache?: {
+    rem: number;
+    largura: number;
+    altura: number;
+    parado: boolean;
+    larguraTela: number;
+    alturaTela: number;
+    caixasVideo: DOMRect[];
+  };
+  private readonly aoRolar = () => {
+    this.atualizarCaixas = true;
+  };
+  private readonly aoRedimensionar = () => {
+    this.atualizarDimensoes = true;
+    this.atualizarCaixas = true;
+  };
 
   constructor() {
     afterNextRender(() => this.agendar(PRIMEIRA_PASSAGEM_MS));
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.proximaPassagem);
       cancelAnimationFrame(this.quadro);
+      this.pararDeOuvirTravessia();
     });
   }
 
@@ -187,8 +208,27 @@ export class MeteoroTocavel {
 
   private cruzar(): void {
     this.inicio = undefined;
+    this.atualizarDimensoes = true;
+    this.atualizarCaixas = true;
+    this.ultimaVisibilidade = '';
+    this.cache = undefined;
     this.passando.set(true);
+    this.ouvirTravessia();
     this.quadro = requestAnimationFrame((instante) => this.andar(instante));
+  }
+
+  private ouvirTravessia(): void {
+    if (this.ouvindoTravessia) return;
+    this.ouvindoTravessia = true;
+    addEventListener('scroll', this.aoRolar, { passive: true });
+    addEventListener('resize', this.aoRedimensionar, { passive: true });
+  }
+
+  private pararDeOuvirTravessia(): void {
+    if (!this.ouvindoTravessia) return;
+    this.ouvindoTravessia = false;
+    removeEventListener('scroll', this.aoRolar);
+    removeEventListener('resize', this.aoRedimensionar);
   }
 
   private andar(instante: number): void {
@@ -205,27 +245,52 @@ export class MeteoroTocavel {
   private posicionar(progresso: number): void {
     const meteoro = this.meteoro()?.nativeElement;
     if (!meteoro) return;
-    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!this.cache || this.atualizarDimensoes) {
+      this.cache = {
+        rem: tamanhoDoRem(),
+        largura: meteoro.offsetWidth,
+        altura: meteoro.offsetHeight,
+        parado: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        larguraTela: innerWidth,
+        alturaTela: innerHeight,
+        caixasVideo: caixasIntocaveis(),
+      };
+      this.atualizarDimensoes = false;
+      this.atualizarCaixas = false;
+    } else if (this.atualizarCaixas) {
+      this.cache.caixasVideo = caixasIntocaveis();
+      this.atualizarCaixas = false;
+    }
+
+    const { rem, largura, altura, parado, larguraTela, alturaTela, caixasVideo } = this.cache;
     const p = parado ? 0.5 : progresso;
-    const x = (DE.x + (ATE.x - DE.x) * p) * innerWidth;
-    const y = (DE.y + (ATE.y - DE.y) * p) * innerHeight;
-    meteoro.style.transform = `translate(${x}px, ${y}px)`;
+    const x = (DE.x + (ATE.x - DE.x) * p) * larguraTela;
+    const y = (DE.y + (ATE.y - DE.y) * p) * alturaTela;
+    meteoro.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
     // A cabeça e a cauda inteira, que sobe para a direita.
-    const cauda = CAUDA_REM * tamanhoDoRem();
+    const cauda = CAUDA_REM * rem;
     const radianos = (CAUDA_GRAUS * Math.PI) / 180;
-    const meio = y + meteoro.offsetHeight / 2;
+    const meio = y + altura / 2;
     const caixa = {
       left: x,
       top: Math.min(y, meio - cauda * Math.sin(radianos)),
-      right: x + Math.max(meteoro.offsetWidth, cauda * Math.cos(radianos) + 10),
-      bottom: y + meteoro.offsetHeight,
+      right: x + Math.max(largura, cauda * Math.cos(radianos) + 10),
+      bottom: y + altura,
     };
-    meteoro.style.visibility = cobreOVideo(caixa) ? 'hidden' : 'visible';
+    const visibilidade = caixasVideo.some((tela) => cruzam(caixa, tela)) ? 'hidden' : 'visible';
+    if (visibilidade !== this.ultimaVisibilidade) {
+      this.ultimaVisibilidade = visibilidade;
+      meteoro.style.visibility = visibilidade;
+    }
   }
 
   /** Fim da passagem, tocado ou não: o próximo vem depois do intervalo. */
   private terminar(): void {
     cancelAnimationFrame(this.quadro);
+    this.pararDeOuvirTravessia();
+    this.cache = undefined;
     this.passando.set(false);
     this.agendar(INTERVALO_MS);
   }

@@ -5,31 +5,7 @@
   <main aria-labelledby="perfil-titulo">
     <dhu-intro [cartao]="cartoes.intro" (entrar)="entrar()" />
   </main>
-} @else {
-  <dhu-mapa [lugares]="lugares" />
-  <dhu-anuncio-do-acerto />
-  <dhu-muitas-horas-depois />
-  <dhu-meteoro-tocavel />
-  <dhu-lumos (ceuAberto)="ceuAberto.set($event)" />
-  <main class="perfil" aria-labelledby="perfil-titulo">
-    @for (secao of secoes; track secao.id) {
-      @let idDoTitulo = secao.id + '-titulo';
-      <section
-        class="secao"
-        [class.lateral]="secao.lateral"
-        [id]="secao.id"
-        [attr.aria-labelledby]="idDoTitulo"
-        [dhuSecao]="secao"
-      >
-        <dhu-cartao-de-titulo
-          [texto]="cartoes[secao.cartao]"
-          [idDoTitulo]="idDoTitulo"
-          [numero]="secao.numero"
-        />
-        @for (componente of secao.componentes; track componente) {
-          <ng-container [ngComponentOutlet]="componente" />
-        }
-      </section>
-    }
-  </main>
+}
+@defer (when entrou(); prefetch on immediate) {
+  <dhu-conteudo-do-perfil (ceuAbertoMudou)="ceuAberto.set($event)" />
 }

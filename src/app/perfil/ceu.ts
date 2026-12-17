@@ -5,6 +5,7 @@ import {
   ElementRef,
   afterNextRender,
   inject,
+  viewChild,
 } from '@angular/core';
 
 /** Fração da rolagem em que a noite fica completa; daí para baixo o Céu é só noite. */
@@ -14,16 +15,16 @@ const NOITE_COMPLETA_EM = 0.6;
  * O fundo do Perfil: um crepúsculo roxo, malva e âmbar no topo que escurece até a
  * noite estrelada conforme a rolagem, com meteoros cruzando de vez em quando.
  *
- * É uma camada fixa do tamanho da tela. A rolagem só muda a propriedade `--noite`
- * (de 0 a 1), que mexe em opacidades: nada de repintar o Céu a cada quadro.
+ * É uma camada fixa do tamanho da tela. A rolagem atualiza diretamente a opacidade
+ * das camadas `.crepusculo` e `.noite`, sem mexer em custom properties no `:host`.
  */
 @Component({
   selector: 'dhu-ceu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'aria-hidden': 'true' },
   template: `
-    <div class="crepusculo"></div>
-    <div class="noite">
+    <div #crepusculo class="crepusculo"></div>
+    <div #noite class="noite">
       <div class="estrelas"></div>
       <div class="estrelas cintilantes"></div>
       <div class="meteoros">
@@ -35,8 +36,6 @@ const NOITE_COMPLETA_EM = 0.6;
   `,
   styles: `
     :host {
-      --noite: 0;
-
       position: fixed;
       top: 0;
       left: 0;
@@ -44,6 +43,7 @@ const NOITE_COMPLETA_EM = 0.6;
       width: 100%;
       height: 100lvh;
       overflow: hidden;
+      contain: strict;
       pointer-events: none;
       background: linear-gradient(to bottom, var(--noite-1) 0%, var(--noite-0) 100%);
     }
@@ -66,7 +66,7 @@ const NOITE_COMPLETA_EM = 0.6;
     }
 
     .crepusculo {
-      opacity: calc(1 - var(--noite));
+      opacity: 1;
       background:
         radial-gradient(
           120% 45% at 50% 108%,
@@ -83,7 +83,12 @@ const NOITE_COMPLETA_EM = 0.6;
     }
 
     .noite {
-      opacity: var(--noite);
+      opacity: 0;
+    }
+
+    .noite.dia .cintilantes,
+    .noite.dia .meteoro {
+      animation-play-state: paused;
     }
 
     /* Malhas de pontos com tamanhos primos, para o padrão não se repetir à vista. */
@@ -190,36 +195,60 @@ const NOITE_COMPLETA_EM = 0.6;
   `,
 })
 export class Ceu {
+  private readonly crepusculo = viewChild.required<ElementRef<HTMLElement>>('crepusculo');
+  private readonly noite = viewChild.required<ElementRef<HTMLElement>>('noite');
+
   constructor() {
-    const ceu = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
+      const crepusculoEl = this.crepusculo().nativeElement;
+      const noiteEl = this.noite().nativeElement;
       let pedido = 0;
+      let rolavel = 0;
+      let ultimaNoite = -1;
+
+      const medirRolavel = () => {
+        rolavel = document.documentElement.scrollHeight - innerHeight;
+      };
+
       const atualizar = () => {
         pedido = 0;
-        ceu.style.setProperty('--noite', String(noiteNaRolagem()));
+        const bruto =
+          rolavel <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / rolavel / NOITE_COMPLETA_EM));
+        const valor = Math.round(bruto * 1000) / 1000;
+        if (valor === ultimaNoite) return;
+        ultimaNoite = valor;
+        crepusculoEl.style.opacity = String(1 - valor);
+        noiteEl.style.opacity = String(valor);
+        noiteEl.classList.toggle('dia', valor === 0);
       };
+
       const agendar = () => {
         pedido ||= requestAnimationFrame(atualizar);
       };
 
+      const aoRedimensionar = () => {
+        medirRolavel();
+        agendar();
+      };
+
+      let observador: ResizeObserver | undefined;
+      if (typeof ResizeObserver !== 'undefined') {
+        observador = new ResizeObserver(aoRedimensionar);
+        observador.observe(document.documentElement);
+      }
+
+      medirRolavel();
       atualizar();
       addEventListener('scroll', agendar, { passive: true });
-      addEventListener('resize', agendar, { passive: true });
+      addEventListener('resize', aoRedimensionar, { passive: true });
       destroyRef.onDestroy(() => {
         cancelAnimationFrame(pedido);
+        observador?.disconnect();
         removeEventListener('scroll', agendar);
-        removeEventListener('resize', agendar);
+        removeEventListener('resize', aoRedimensionar);
       });
     });
   }
-}
-
-/** Quanto de noite há no Céu (0 a 1) para a rolagem atual da página. */
-function noiteNaRolagem(): number {
-  const rolavel = document.documentElement.scrollHeight - innerHeight;
-  if (rolavel <= 0) return 0;
-  const progresso = scrollY / rolavel;
-  return Math.min(1, Math.max(0, progresso / NOITE_COMPLETA_EM));
 }

@@ -36,7 +36,8 @@ const FOLGA_PX = 10;
 /** Menor janela de Céu considerada viável para abrigar a frase. */
 const MINIMO_NO_CEU: TamanhoMinimo = { largura: 220, altura: 56 };
 /** Onde o dedo encosta "no Céu": no fundo do Perfil, fora de qualquer cartão ou botão. */
-const CEU = 'html, body, dhu-perfil, main.perfil, section.secao, dhu-creditos';
+const CEU =
+  'html, body, dhu-perfil, dhu-conteudo-do-perfil, main.perfil, section.secao, dhu-creditos';
 /** Seletores do conteúdo principal que a frase não deve cobrir sem abrir o Céu. */
 const SELETORES_DE_CONTEUDO = [
   'main.perfil section.secao > :not(dhu-creditos)',
@@ -206,10 +207,13 @@ export class Lumos {
   protected readonly luz = signal<Luz | undefined>(undefined);
   protected readonly acesa = signal(false);
   /** A luz em volta do dedo se apaga se fosse cobrir o vídeo do Player (ADR-0001). */
-  protected readonly luzSobreOVideo = sobreOVideo(() => {
-    const luz = this.luz();
-    return luz && caixaDaLuz(luz);
-  });
+  protected readonly luzSobreOVideo = sobreOVideo(
+    () => {
+      const luz = this.luz();
+      return luz && caixaDaLuz(luz);
+    },
+    () => this.luz() !== undefined,
+  );
   /** A frase, posicionada numa faixa livre do Céu enquanto a varinha está acesa. */
   protected readonly revelacao = aparicao();
 

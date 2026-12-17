@@ -26,9 +26,13 @@ import { ABERTURA_DO_PERFIL, Relogio } from '../relogio/relogio';
   template: `
     @if (noNavegador()) {
       @if (perfilAberto()) {
-        <dhu-perfil />
+        @defer (on immediate) {
+          <dhu-perfil />
+        }
       } @else {
-        <dhu-contagem-regressiva />
+        @defer (on immediate) {
+          <dhu-contagem-regressiva />
+        }
       }
     }
   `,

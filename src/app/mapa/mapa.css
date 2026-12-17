@@ -250,7 +250,7 @@
 @keyframes tinta {
   from {
     opacity: 0;
-    filter: blur(3px);
+    transform: translateY(4px);
   }
 }
 

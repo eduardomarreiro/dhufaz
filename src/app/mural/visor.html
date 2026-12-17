@@ -28,14 +28,41 @@
         dhuDeslize
         (deslizou)="navegar.emit($event)"
       >
-        <img
-          (load)="medir($event)"
-          [src]="foto.imagem.src"
-          [attr.srcset]="foto.imagem.srcset || null"
-          sizes="min(100vw, 40rem)"
-          [alt]="foto.descricao"
-          draggable="false"
-        />
+        @if (foto.imagem.avif || foto.imagem.webp) {
+          <picture>
+            @if (foto.imagem.avif) {
+              <source
+                type="image/avif"
+                [attr.srcset]="foto.imagem.avif"
+                sizes="min(100vw, 40rem)"
+              />
+            }
+            @if (foto.imagem.webp) {
+              <source
+                type="image/webp"
+                [attr.srcset]="foto.imagem.webp"
+                sizes="min(100vw, 40rem)"
+              />
+            }
+            <img
+              (load)="medir($event)"
+              [src]="foto.imagem.src"
+              [alt]="foto.descricao"
+              decoding="async"
+              draggable="false"
+            />
+          </picture>
+        } @else {
+          <img
+            (load)="medir($event)"
+            [src]="foto.imagem.src"
+            [attr.srcset]="foto.imagem.srcset || null"
+            sizes="min(100vw, 40rem)"
+            [alt]="foto.descricao"
+            decoding="async"
+            draggable="false"
+          />
+        }
         <span class="numeracao" data-testid="numeracao-do-visor">{{ numeracao() }}</span>
         @if (data()) {
           <span class="data" data-testid="data-da-foto">{{ data() }}</span>

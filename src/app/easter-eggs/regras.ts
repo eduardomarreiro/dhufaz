@@ -49,12 +49,10 @@ import { Sons } from '../som/sons';
       padding: 1.25rem 1.3rem 1rem;
       border: 1px solid rgb(239 230 255 / 0.16);
       border-radius: 0.9rem;
-      background: rgb(23 11 61 / 0.55);
+      background: rgb(23 11 61 / 0.84);
       box-shadow:
         inset 0 1px 0 rgb(244 241 255 / 0.12),
         0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       text-align: left;
       transform: rotate(-1.2deg);
     }

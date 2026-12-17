@@ -115,19 +115,26 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(
-        130% 70% at 50% -10%,
-        var(--crepusculo) 0%,
-        var(--noite-1) 45%,
-        var(--noite-0) 100%
-      )
-      fixed,
-    var(--noite-0);
+  background: var(--noite-0);
   color: var(--texto);
   font-family: var(--fonte-texto);
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Fundo fixo em camada própria, evitando `background-attachment: fixed` no scroll. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+    130% 70% at 50% -10%,
+    var(--crepusculo) 0%,
+    var(--noite-1) 45%,
+    var(--noite-0) 100%
+  );
 }
 
 /* Com um `<dialog>` modal aberto (o visor, o Mapa no celular), a página atrás não rola. */

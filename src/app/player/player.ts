@@ -68,7 +68,7 @@ export class Player {
   constructor() {
     inject(DestroyRef).onDestroy(() => {
       this.desmontado = true;
-      clearInterval(this.acompanhamento);
+      this.pararAcompanhamento();
       this.video?.fechar();
     });
   }
@@ -89,6 +89,7 @@ export class Player {
 
   protected tocar(posicao: number | undefined): void {
     if (posicao === undefined) return;
+    this.pararAcompanhamento();
     this.posicaoNaPlaylist.set(posicao);
     this.tocando.set(false);
     this.decorrido.set(0);
@@ -115,29 +116,46 @@ export class Player {
     if (this.desmontado) return video.fechar();
     this.video = video;
     this.estadoDaTela.set('aberto');
-    this.acompanhamento = setInterval(() => this.medir(), INTERVALO_DO_PROGRESSO_MS);
     if (this.nenhumaDisponivel()) return;
     if (this.faixaNaTela()) video.tocar();
     else video.carregar(this.faixa().video);
   }
 
+  private iniciarAcompanhamento(): void {
+    if (this.acompanhamento !== undefined) return;
+    this.acompanhamento = setInterval(() => this.medir(), INTERVALO_DO_PROGRESSO_MS);
+  }
+
+  private pararAcompanhamento(): void {
+    if (this.acompanhamento === undefined) return;
+    clearInterval(this.acompanhamento);
+    this.acompanhamento = undefined;
+  }
+
   private aoMudar(situacao: SituacaoDoVideo): void {
-    if (situacao === 'terminou') return this.pular(1);
-    this.tocando.set(situacao === 'tocando');
+    if (situacao === 'terminou') {
+      this.pararAcompanhamento();
+      return this.pular(1);
+    }
+    const tocando = situacao === 'tocando';
+    this.tocando.set(tocando);
+    if (tocando) this.iniciarAcompanhamento();
+    else this.pararAcompanhamento();
     this.medir();
   }
 
   private marcarIndisponivel(videoId: string): void {
     this.indisponiveis.update((antes) => new Set(antes).add(videoId));
     if (videoId !== this.faixa().video) return;
+    this.pararAcompanhamento();
     this.tocando.set(false);
     this.pular(1);
   }
 
   private medir(): void {
     if (!this.faixaNaTela()) return;
-    this.decorrido.set(this.video!.posicao());
-    this.total.set(this.video!.duracao());
+    this.decorrido.set(Math.floor(this.video!.posicao()));
+    this.total.set(Math.floor(this.video!.duracao()));
   }
 
   /** Se o vídeo aberto é o da Faixa atual. */

@@ -15,25 +15,39 @@
         (click)="abrir(posicao)"
       >
         <!-- As larguras de `sizes` acompanham as colunas de mural.css. -->
-        <img
-          [src]="foto.imagem.src"
-          [attr.srcset]="foto.imagem.srcset || null"
-          [attr.sizes]="
-            foto.destaque ? '(min-width: 64rem) 30rem, 75vw' : '(min-width: 64rem) 18rem, 45vw'
-          "
-          [alt]="foto.descricao"
-          loading="lazy"
-          decoding="async"
-        />
+        @let tamanhos =
+          foto.destaque ? '(min-width: 64rem) 26rem, 68vw' : '(min-width: 64rem) 15rem, 42vw';
+        @if (foto.imagem.avif || foto.imagem.webp) {
+          <picture>
+            @if (foto.imagem.avif) {
+              <source type="image/avif" [attr.srcset]="foto.imagem.avif" [attr.sizes]="tamanhos" />
+            }
+            @if (foto.imagem.webp) {
+              <source type="image/webp" [attr.srcset]="foto.imagem.webp" [attr.sizes]="tamanhos" />
+            }
+            <img [src]="foto.imagem.src" [alt]="foto.descricao" loading="lazy" decoding="async" />
+          </picture>
+        } @else {
+          <img
+            [src]="foto.imagem.src"
+            [attr.srcset]="foto.imagem.srcset || null"
+            [attr.sizes]="tamanhos"
+            [alt]="foto.descricao"
+            loading="lazy"
+            decoding="async"
+          />
+        }
       </button>
     </li>
   }
 </ul>
 
-<dhu-visor
-  [fotos]="fotos"
-  [posicao]="aberta()"
-  [textos]="textos"
-  (navegar)="navegar($event)"
-  (fechar)="fechar()"
-/>
+@defer (when aberta() !== null; prefetch on idle) {
+  <dhu-visor
+    [fotos]="fotos"
+    [posicao]="aberta()"
+    [textos]="textos"
+    (navegar)="navegar($event)"
+    (fechar)="fechar()"
+  />
+}

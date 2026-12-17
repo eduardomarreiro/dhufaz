@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  afterNextRender,
   inject,
   input,
   signal,
@@ -43,12 +45,25 @@ export class Mapa {
   /** O id da seção onde a Dhu está. */
   protected readonly atual = this.posicao.atual;
   /** O gatilho cruza a tela do Player e some, para nada ficar por cima do vídeo. */
-  protected readonly sobreOVideo = sobreOVideo(() =>
-    this.gatilho().nativeElement.getBoundingClientRect(),
+  private caixaDoGatilho?: DOMRect;
+  protected readonly sobreOVideo = sobreOVideo(
+    () => (this.caixaDoGatilho ??= this.gatilho().nativeElement.getBoundingClientRect()),
   );
 
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
   private readonly gatilho = viewChild.required<ElementRef<HTMLButtonElement>>('gatilho');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const atualizarCaixa = () => {
+        this.caixaDoGatilho = this.gatilho().nativeElement.getBoundingClientRect();
+      };
+      atualizarCaixa();
+      addEventListener('resize', atualizarCaixa, { passive: true });
+      destroyRef.onDestroy(() => removeEventListener('resize', atualizarCaixa));
+    });
+  }
 
   protected abrir(): void {
     const dialogo = this.dialogo().nativeElement;
