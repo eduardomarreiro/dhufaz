@@ -183,6 +183,12 @@ export const conteudo: Conteudo = {
           'Vista do banco de trás de um carro: alguém ao volante, com a rua clara pela janela',
         data: '2026-10-03',
       },
+      {
+        id: 'ilustracao-a-dois',
+        origem: '/mural/ilustracao-a-dois.jpg',
+        descricao:
+          'Ilustração de um casal sorrindo abraçado, com camisas brancas de detalhes vermelhos e azuis, corações e brilhos sobre fundo rosado',
+      },
     ],
     textos: {
       visor: 'Visor da câmera',
