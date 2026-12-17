@@ -60,7 +60,7 @@
   --crepusculo-roxo: #4a1f8c;
   --crepusculo-malva: #b0558f;
   --crepusculo-ambar: #f0a35e;
-  /* O roxo do alto do Céu, usado no fundo da Contagem Regressiva e do Convite. */
+  /* O roxo do alto do Céu, usado no fundo da Contagem Regressiva. */
   --crepusculo: var(--crepusculo-roxo);
 
   /* Acentos cromados e holográficos, para bordas, adesivos e detalhes. */

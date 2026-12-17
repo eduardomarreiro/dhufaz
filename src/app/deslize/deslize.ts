@@ -4,7 +4,7 @@ import { Directive, output } from '@angular/core';
 const DESLIZE_MINIMO_PX = 40;
 
 /**
- * O gesto de deslizar o dedo para o lado, num só lugar para a Agenda e o visor do Mural.
+ * O gesto de deslizar o dedo para o lado, para o visor do Mural.
  * Quem usa só decide o que fazer com a próxima (1) ou a anterior (-1). O elemento
  * precisa de `touch-action: pan-y` no CSS, para o navegador deixar o gesto horizontal
  * com a gente e continuar rolando a página na vertical.

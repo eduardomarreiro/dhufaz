@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { conteudo as conteudoDeExemplo } from '../src/app/conteudo/conteudo.exemplo';
-import { depoimentosCongelados as depoimentosCongeladosDeExemplo } from '../src/app/conteudo/depoimentos-congelados.exemplo';
 import { FUSO_DO_SITE } from '../src/app/relogio/calendario';
 
 /** Instante no fuso fixo do site (America/Sao_Paulo, UTC−3). */
@@ -24,9 +23,6 @@ export function tituloDoPerfil(page: Page): Locator {
  * copiar os textos. Não serve para os testes do build real.
  */
 export const exemplo = conteudoDeExemplo;
-
-/** Os Depoimentos congelados de exemplo, que o build de teste mostra na agenda. */
-export const depoimentosDeExemplo = depoimentosCongeladosDeExemplo;
 
 export const SEGREDO_DE_EXEMPLO = exemplo.previa.segredo;
 

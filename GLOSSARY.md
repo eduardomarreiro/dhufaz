@@ -12,10 +12,6 @@ _Avoid_: usuária, visitante
 O namorado da Dhu, que dá o presente e escreve todos os textos pessoais do site.
 _Avoid_: admin, dono
 
-**Convidado**:
-Amigo ou familiar da Dhu convidado pelo Autor a escrever um Depoimento antes do aniversário.
-_Avoid_: autor do depoimento, visitante, comentarista
-
 ## Experiência
 
 **Perfil**:
@@ -57,7 +53,7 @@ Uma surpresa escondida que a Dhu descobre ao interagir; cada uma existe por um m
 _Avoid_: segredo, surpresa
 
 **Placar**:
-A contagem discreta "segredos encontrados: X/7" no cartão de Regras; cada Easter egg só conta uma vez, e a contagem fica salva no aparelho.
+A contagem discreta "segredos encontrados: X/6" no cartão de Regras; cada Easter egg só conta uma vez, e a contagem fica salva no aparelho.
 
 **Lumos**:
 O Easter egg da varinha: segurar o dedo no Céu acende uma luz que revela uma frase escondida do Autor.
@@ -67,9 +63,6 @@ O meteoro maior e mais lento que cruza o Céu de vez em quando; tocar nele mostr
 
 **Muitas horas depois…**:
 O Easter egg do Bob Esponja: um cartão de passagem de tempo quando a Dhu volta ao site depois de um tempo mínimo fora.
-
-**Ohana**:
-O Easter egg de Lilo & Stitch: "Ohana quer dizer família", escondido sob a ponta dobrada da capa da agenda dos Depoimentos.
 
 **Por que roxo?**:
 O Easter egg da amostra roxa do "Quem sou eu": tocar nela conta que roxo é a cor favorita do Justin Bieber também.
@@ -104,22 +97,6 @@ Uma música da Playlist.
 
 **Playlist**:
 A lista ordenada de Faixas do Player.
-
-**Depoimento**:
-Uma mensagem de um Convidado para a Dhu, assinada com nome e, opcionalmente, foto; aparece sem aprovação, mas o Autor pode escondê-la.
-_Avoid_: comentário, mensagem, guestbook
-
-**Convite**:
-A página, separada do Perfil, onde os Convidados escrevem seus Depoimentos antes do aniversário.
-_Avoid_: formulário
-
-**Congelamento**:
-O momento, antes do aniversário, em que os Depoimentos coletados passam a fazer parte do próprio site e deixam de depender de qualquer serviço externo.
-_Avoid_: export, backup, sync
-
-**Agenda**:
-A seção do Perfil onde a Dhu lê os Depoimentos congelados, como páginas de uma agenda da escola: a capa com o adesivo do sofá e uma página por Depoimento, com a 3×4 do Convidado (ou a inicial dele) e o nome assinado.
-_Avoid_: mural de recados, livro de visitas
 
 **Regras**:
 O cartão no tom de Meninas Malvadas ("Regra nº 3: …") que dá à Dhu dicas para encontrar os Easter eggs.

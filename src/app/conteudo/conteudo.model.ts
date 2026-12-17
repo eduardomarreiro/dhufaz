@@ -9,21 +9,6 @@ export interface Conteudo {
     /** Frase acima dos dígitos, por exemplo "Dhuzinha faz…". */
     titulo: string;
   };
-  /** A página onde os Convidados escrevem os Depoimentos. */
-  convite: {
-    titulo: string;
-    /** Parágrafos de abertura: para quem é, o prazo e que é surpresa. */
-    apresentacao: string[];
-    rotulos: { nome: string; texto: string; foto: string; opcional: string; tirarFoto: string };
-    botao: { enviar: string; enviando: string; enviado: string; tentarDeNovo: string };
-    faltaNome: string;
-    faltaTexto: string;
-    fotoIlegivel: string;
-    /** O que o Convidado lê depois que o Depoimento foi salvo. */
-    confirmacao: { titulo: string; texto: string };
-    /** Mensagem amigável quando o envio falha. */
-    falhaNoEnvio: string;
-  };
   perfil: {
     /** O título da aba do navegador quando o Perfil está aberto. */
     tituloDaPagina: string;
@@ -46,7 +31,6 @@ export interface Conteudo {
   quemSouEu: ConteudoDoQuemSouEu;
   mural: ConteudoDoMural;
   player: ConteudoDoPlayer;
-  depoimentos: ConteudoDosDepoimentos;
   recado: ConteudoDoRecado;
   creditos: ConteudoDosCreditos;
   /** O Mapa do Maroto, que navega entre as seções do Perfil. */
@@ -74,7 +58,7 @@ export interface Conteudo {
 
 /** Os Easter eggs: o placar, o cartão de Regras e os limiares de cada um. */
 export interface ConteudoDosEasterEggs {
-  /** Antes do placar: "segredos encontrados" (o site completa com o placar, ": X/7"). */
+  /** Antes do placar: "segredos encontrados" (o site completa com o placar, ": X/6"). */
   placar: string;
   /** O anúncio verde do Acerto quando a Dhu encontra um Easter egg. */
   encontrado: string;
@@ -128,13 +112,6 @@ export interface ConteudoDosEasterEggs {
   };
   /** O que a amostra roxa do "Quem sou eu" conta quando a Dhu toca nela. */
   porQueRoxo: string;
-  /** O "Ohana", escondido sob a ponta dobrada da capa da agenda dos Depoimentos. */
-  ohana: {
-    /** O nome da ponta dobrada, para leitores de tela. */
-    dobra: string;
-    /** O que está escrito embaixo dela: "Ohana quer dizer família". */
-    frase: string;
-  };
 }
 
 /** Um texto por seção do Perfil. A ordem das seções fica em `perfil/secoes.ts`. */
@@ -144,7 +121,6 @@ export interface CartoesDeTitulo {
   quemSouEu: string;
   mural: string;
   player: string;
-  depoimentos: string;
   recado: string;
   creditos: string;
 }
@@ -168,34 +144,6 @@ export interface ConteudoDoQuemSouEu {
   rotulos: Record<CampoDoQuemSouEu, string>;
   /** O nome da amostra da cor roxa, ao lado do "Quem sou eu". */
   amostra: string;
-}
-
-/**
- * Os textos da agenda da escola onde a Dhu lê os Depoimentos. Os Depoimentos em si não
- * ficam aqui: o Congelamento os gera em `depoimentos-congelados.ts`.
- */
-export interface ConteudoDosDepoimentos {
-  /** O nome da agenda, para leitores de tela. */
-  agenda: string;
-  /** O que vem escrito na capa. */
-  capa: string;
-  /** O nome do adesivo do sofá laranja, para leitores de tela. */
-  adesivo: string;
-  /** A capa avisa isto enquanto nenhum Depoimento foi congelado. */
-  emBranco: string;
-  anterior: string;
-  proxima: string;
-  /** Antes do nome, no texto alternativo da 3×4: "Foto de". */
-  fotoDe: string;
-}
-
-/** Um Depoimento como o Congelamento o grava dentro do site. */
-export interface DepoimentoCongelado {
-  id: string;
-  nome: string;
-  texto: string;
-  /** O endereço da 3×4 dentro do site. Sem foto, a agenda mostra a inicial do nome. */
-  foto?: string;
 }
 
 /** O Recado do Autor para a Dhu, no fim do Perfil. Existe exatamente um. */

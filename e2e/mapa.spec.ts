@@ -9,7 +9,6 @@ const LUGARES = [
   cartoesDeTitulo.quemSouEu,
   cartoesDeTitulo.mural,
   cartoesDeTitulo.player,
-  cartoesDeTitulo.depoimentos,
   cartoesDeTitulo.recado,
   cartoesDeTitulo.creditos,
 ];
@@ -56,7 +55,7 @@ test.describe('Mapa', () => {
     await rolarAte(page, 'recado');
     await gatilho(page).click();
 
-    await expect(lugarAtual(page)).toHaveText(new RegExp(LUGARES[5]));
+    await expect(lugarAtual(page)).toHaveText(new RegExp(LUGARES[4]));
     await expect(pegadas(page)).toHaveCount(1);
   });
 
@@ -65,8 +64,8 @@ test.describe('Mapa', () => {
 
     await mapa(page).getByRole('link', { name: LUGARES[4] }).click();
 
-    const depoimentos = page.getByRole('region', { name: LUGARES[4] });
-    await expect(depoimentos).toBeInViewport();
+    const recado = page.getByRole('region', { name: LUGARES[4] });
+    await expect(recado).toBeInViewport();
     if (isMobile) {
       await expect(mapa(page)).toBeHidden();
     } else {

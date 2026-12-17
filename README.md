@@ -31,9 +31,8 @@ npm test                        # Playwright: gera os builds e roda tudo
 - **build real** (`npm run build`, em `dist/dhufaz`): só os testes de fumaça (`e2e/fumaca.spec.ts`,
   projeto `fumaca`), para garantir que o conteúdo real renderiza.
 
-O projeto `comandos` testa, sem navegador, o `npm run faixas` contra um oEmbed falso e o
-`npm run congelar` contra um Supabase falso, e a Sequência do Contador com uma animação
-instantânea e um relógio de mentira.
+O projeto `comandos` testa, sem navegador, o `npm run faixas` contra um oEmbed falso e a
+Sequência do Contador com uma animação instantânea e um relógio de mentira.
 
 O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja `e2e/apoio.ts`.
 
@@ -41,8 +40,7 @@ O relógio é controlado pela API de relógio do Playwright (`page.clock`). Veja
 
 Todo texto e valor que o Autor personaliza fica em **`src/app/conteudo/conteudo.ts`**, com o tipo
 definido em `conteudo.model.ts`. Os componentes leem o conteúdo pelo token `CONTEUDO`, nunca
-direto do arquivo. A exceção são os Depoimentos congelados, que o Congelamento gera em
-`depoimentos-congelados.ts`: eles chegam pelo token `DEPOIMENTOS_CONGELADOS`.
+direto do arquivo.
 
 Os dois arquivos de conteúdo só podem ter importações de tipo (`import type`): o `npm run faixas`
 os lê direto no Node.
@@ -87,7 +85,6 @@ Easter egg.
 - `porQueRoxo`: o que a amostra roxa do "Quem sou eu" conta quando a Dhu toca nela.
 - `muitasHorasDepois`: o texto do `cartao` e o `minimoFora` (segundos fora do site, em segundo
   plano) para ele aparecer na volta.
-- `ohana`: o nome da ponta dobrada da capa da agenda e a `frase` escondida embaixo dela.
 
 O meteoro, a luz do Lumos, os cartões e o anúncio do Acerto desviam do vídeo do Player pelo módulo
 `src/app/perfil/por-cima-do-perfil.ts`, como manda o ADR-0001: quem aparece só diz o gatilho e o
@@ -123,58 +120,6 @@ npm run faixas     # pergunta ao YouTube se cada vídeo pode ser incorporado
 
 Algumas gravadoras só bloqueiam na hora de tocar (erros 101/150). O Player pula essas Faixas
 sozinho, mas vale ouvir a Playlist inteira no Player antes de publicar.
-
-## Convite e Supabase
-
-Os Convidados escrevem em **`/convite`**, que fica aberto mesmo durante a Contagem Regressiva.
-Os Depoimentos são salvos no Supabase (ver `docs/adr/0002`), e todo o acesso passa por
-`src/app/depoimentos/depoimentos-no-supabase.ts`.
-
-Para montar o Supabase (uma vez):
-
-1. Crie um projeto no plano gratuito em [supabase.com](https://supabase.com).
-2. No **SQL Editor**, rode o arquivo `supabase/migrations/20261202000000_depoimentos.sql`. Ele cria
-   a tabela, o balde de fotos e as regras de acesso: o público só insere; ler, editar e apagar
-   exigem a chave privada.
-3. Informe na Vercel (**Settings → Environment Variables**) e publique de novo:
-
-   | Variável | Valor (em **Settings → API** no Supabase) |
-   |---|---|
-   | `SUPABASE_URL` | a URL do projeto, `https://xxxx.supabase.co` |
-   | `SUPABASE_CHAVE_PUBLICA` | a chave **publishable** (ou a `anon`) |
-
-Para usar o Convite nesta máquina, ponha as mesmas duas variáveis num `.env.local` (fora do git).
-Elas são gravadas no site durante o build (`scripts/ng-com-supabase.mjs`), que recusa a chave
-privada. **A chave privada nunca vai para o repositório nem para essas variáveis.**
-
-Para esconder um Depoimento, desmarque `visivel` na tabela `depoimentos`, no painel do Supabase.
-
-## Congelamento e publicação
-
-O Perfil nunca consulta o Supabase: ele só mostra os Depoimentos **congelados** dentro do site.
-Antes do aniversário (e de novo se chegar um Depoimento atrasado):
-
-1. No `.env.local`, ao lado das variáveis do Convite, ponha a chave privada:
-
-   | Variável | Valor (em **Settings → API** no Supabase) |
-   |---|---|
-   | `SUPABASE_CHAVE_PRIVADA` | a chave **secret** (ou a `service_role`) |
-
-   Ela fica só nesta máquina: nunca no git, nunca na Vercel.
-2. Rode:
-
-   ```sh
-   npm run congelar
-   ```
-
-   O comando lê só os Depoimentos com `visivel` marcado, na ordem em que chegaram, baixa as fotos
-   para `public/depoimentos/` e gera `src/app/conteudo/depoimentos-congelados.ts` (não edite à
-   mão). Rodar de novo substitui os dois por inteiro: um Depoimento escondido depois sai, e nada se
-   duplica. Tudo é baixado antes de gravar: se algum pedido ao Supabase falhar, nada muda.
-3. Confira a agenda com `npm start` e publique com um push na `main`, com os arquivos gerados.
-
-Os textos da agenda (capa, botões, adesivo do sofá) ficam em `depoimentos`, no conteúdo. O build
-de teste troca os Depoimentos congelados pelos de `depoimentos-congelados.exemplo.ts`.
 
 ## Peças compartilhadas
 

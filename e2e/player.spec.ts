@@ -268,8 +268,8 @@ test.describe('Player', () => {
     const { player } = await abrirPlayer(page);
     const tocar = botao(player, textos.tocar);
 
-    const { mural, depoimentos, recado } = exemplo.perfil.cartoesDeTitulo;
-    for (const secao of [mural, depoimentos, recado]) {
+    const { mural, recado } = exemplo.perfil.cartoesDeTitulo;
+    for (const secao of [mural, recado]) {
       await page.getByRole('heading', { name: secao }).scrollIntoViewIfNeeded();
       await expect(player.getByTestId('tela-do-player')).toBeInViewport({ ratio: 1 });
       await expect(tocar).toBeInViewport({ ratio: 1 });

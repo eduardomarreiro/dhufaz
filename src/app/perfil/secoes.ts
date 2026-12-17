@@ -1,5 +1,4 @@
 import { Type } from '@angular/core';
-import { Agenda } from '../agenda/agenda';
 import { CartoesDeTitulo } from '../conteudo/conteudo.model';
 import { Contador } from '../contador/contador';
 import { Creditos } from '../creditos/creditos';
@@ -37,7 +36,6 @@ const CADASTRO: readonly CadastroDeSecao[] = [
   { id: 'quem-sou-eu', cartao: 'quemSouEu', componentes: [QuemSouEu] },
   { id: 'mural', cartao: 'mural', componentes: [Mural] },
   { id: 'player', cartao: 'player', componentes: [Player], lateral: true },
-  { id: 'depoimentos', cartao: 'depoimentos', componentes: [Agenda] },
   { id: 'recado', cartao: 'recado', componentes: [Recado] },
   { id: 'creditos', cartao: 'creditos', componentes: [Creditos] },
 ];

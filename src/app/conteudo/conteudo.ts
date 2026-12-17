@@ -5,35 +5,6 @@ export const conteudo: Conteudo = {
   contagemRegressiva: {
     titulo: 'Dhuzinha faz…',
   },
-  convite: {
-    titulo: 'Escreva para a Dhu',
-    apresentacao: [
-      'Este é um presente de aniversário da Dhu, e o seu depoimento vai fazer parte dele.',
-      'Escreva até 26/12.',
-      'É surpresa: não conte nada para ela.',
-    ],
-    rotulos: {
-      nome: 'Seu nome',
-      texto: 'Seu depoimento',
-      foto: 'Sua foto',
-      opcional: '(opcional)',
-      tirarFoto: 'Tirar a foto',
-    },
-    botao: {
-      enviar: 'Enviar',
-      enviando: 'Enviando…',
-      enviado: 'Enviado',
-      tentarDeNovo: 'Tentar de novo',
-    },
-    faltaNome: 'Escreva o seu nome.',
-    faltaTexto: 'Escreva o seu depoimento.',
-    fotoIlegivel: 'Não consegui abrir essa foto. Escolha outra ou envie sem foto.',
-    confirmacao: {
-      titulo: 'Depoimento salvo!',
-      texto: 'Já está guardado, não precisa enviar de novo. E segredo, hein?',
-    },
-    falhaNoEnvio: 'Não consegui enviar agora. Confira a internet e tente de novo.',
-  },
   perfil: {
     tituloDaPagina: 'Aquele em que a Dhu faz quase 23',
     cartoesDeTitulo: {
@@ -42,7 +13,6 @@ export const conteudo: Conteudo = {
       quemSouEu: 'Aquele em que a Dhu se apresenta',
       mural: 'Aquele em que as fotos viram polaroides',
       player: 'Aquele em que a trilha sonora toca',
-      depoimentos: 'Aquele em que todo mundo escreve na agenda',
       recado: 'Aquele em que fica um recado',
       creditos: 'Aquele em que sobem os créditos',
     },
@@ -262,16 +232,6 @@ export const conteudo: Conteudo = {
       adesivoDoSpotify: 'ouvir a playlist “Dhu Faz” no Spotify',
     },
   },
-  depoimentos: {
-    // Os Depoimentos vêm do Congelamento (`npm run congelar`). Aqui ficam só os textos da agenda.
-    agenda: 'Agenda dos Depoimentos',
-    capa: 'Agenda 2026',
-    adesivo: 'Adesivo de um sofá laranja',
-    emBranco: 'Ainda em branco.',
-    anterior: 'Folhear para trás',
-    proxima: 'Folhear para a frente',
-    fotoDe: 'Foto de',
-  },
   recado: {
     // Escreva o Recado aqui, um item por parágrafo, e apague `provisorio`.
     paragrafos: ['É um privilégio ter te conhecido. Você foi e sempre será a minha maior realização e fico muito feliz de poder comemorar o seu aniversário ao seu lado. Espero que a gente celebre essa data por muitos e muitos anos, até ficarmos bem velhinhos e cumprirmos aquela promessa que fizemos um ao outro. Você é a garota da minha vida, a pessoa que me trouxe os dias mais felizes e deu um novo propósito a tudo. Feliz vida, meu amor!'],
@@ -282,7 +242,7 @@ export const conteudo: Conteudo = {
     // Provisório: o Autor confere estas linhas (função e nomes) antes do dia.
     linhas: [
       { funcao: 'Estrelando', nomes: ['Dhu'] },
-      { funcao: 'Com a participação de', nomes: ['Mãe', 'Pai', 'Veny', 'Dhulya',  'Taty', 'Julia'] },
+      { funcao: '', nomes: [''] },
     ],
     fim: 'Isso é tudo.',
   },
@@ -305,7 +265,6 @@ export const conteudo: Conteudo = {
         meteoro: 'se alguma coisa cruzar o céu, toque antes que ela vá embora.',
         porQueRoxo: 'toda cor favorita tem um porquê. Pergunte ao roxo.',
         muitasHorasDepois: 'sair do site também faz parte. Volte depois de um tempo.',
-        ohana: 'leia a agenda com atenção: a família sempre deixa um recado.',
       },
     },
     teimosia: { repeticoes: 2, frase: 'tá bom, 27… mas fica entre nós', duracao: 3.5 },
@@ -319,7 +278,6 @@ export const conteudo: Conteudo = {
     quartaRosa: { adesivo: 'nas quartas usamos rosa', duracao: 8 },
     muitasHorasDepois: { cartao: 'Muitas horas depois…', minimoFora: 20 * 60 },
     porQueRoxo: 'roxo também é a cor favorita do Justin Bieber.',
-    ohana: { dobra: 'Uma ponta dobrada da capa', frase: 'Ohana quer dizer família.' },
   },
   som: { ligar: 'Ligar os sons', desligar: 'Desligar os sons' },
   previa: {

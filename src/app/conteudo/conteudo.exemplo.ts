@@ -4,41 +4,12 @@ import type { Conteudo } from './conteudo.model';
  * Conteúdo de exemplo usado pelo build de teste (`npm run build:teste`), que o
  * coloca no lugar de `conteudo.ts`. Os testes em `e2e/` leem este arquivo (por `exemplo`, em
  * `e2e/apoio.ts`) em vez de copiar os textos. Só o que os testes assumem de fato precisa
- * continuar como está: a quantidade e a ordem das fotos, Faixas e Depoimentos, as datas, os
+ * continuar como está: a quantidade e a ordem das fotos e Faixas, as datas, os
  * tempos e as repetições.
  */
 export const conteudo: Conteudo = {
   contagemRegressiva: {
     titulo: 'Dhuzinha faz…',
-  },
-  convite: {
-    titulo: 'Escreva para a Dhu',
-    apresentacao: [
-      'Este é um presente de aniversário da Dhu, e o seu depoimento vai fazer parte dele.',
-      'Escreva até 20/12.',
-      'É surpresa: não conte nada para ela.',
-    ],
-    rotulos: {
-      nome: 'Seu nome',
-      texto: 'Seu depoimento',
-      foto: 'Sua foto',
-      opcional: '(opcional)',
-      tirarFoto: 'Tirar a foto',
-    },
-    botao: {
-      enviar: 'Enviar',
-      enviando: 'Enviando…',
-      enviado: 'Enviado',
-      tentarDeNovo: 'Tentar de novo',
-    },
-    faltaNome: 'Escreva o seu nome.',
-    faltaTexto: 'Escreva o seu depoimento.',
-    fotoIlegivel: 'Não consegui abrir essa foto. Escolha outra ou envie sem foto.',
-    confirmacao: {
-      titulo: 'Depoimento salvo!',
-      texto: 'Já está guardado, não precisa enviar de novo. E segredo, hein?',
-    },
-    falhaNoEnvio: 'Não consegui enviar agora. Confira a internet e tente de novo.',
   },
   perfil: {
     tituloDaPagina: 'Aquele em que a Dhu faz quase 23',
@@ -48,7 +19,6 @@ export const conteudo: Conteudo = {
       quemSouEu: 'Aquele em que o Quem sou eu de exemplo aparece',
       mural: 'Aquele em que o Mural de exemplo é colado',
       player: 'Aquele em que o Player de exemplo toca',
-      depoimentos: 'Aquele em que os Depoimentos de exemplo chegam',
       recado: 'Aquele em que o Recado de exemplo é lido',
       creditos: 'Aquele em que os créditos de exemplo sobem',
     },
@@ -198,15 +168,6 @@ export const conteudo: Conteudo = {
       adesivoDoSpotify: 'Playlist de exemplo no Spotify',
     },
   },
-  depoimentos: {
-    agenda: 'Agenda de exemplo',
-    capa: 'Capa de exemplo',
-    adesivo: 'Adesivo de exemplo do sofá',
-    emBranco: 'Agenda de exemplo em branco.',
-    anterior: 'Página de exemplo anterior',
-    proxima: 'Próxima página de exemplo',
-    fotoDe: 'Foto de exemplo de',
-  },
   recado: {
     paragrafos: ['Primeiro parágrafo de exemplo do Recado.', 'Segundo parágrafo de exemplo.'],
     assinatura: 'Assinatura de exemplo',
@@ -238,7 +199,6 @@ export const conteudo: Conteudo = {
         meteoro: 'dica de exemplo do Meteoro',
         porQueRoxo: 'dica de exemplo do roxo',
         muitasHorasDepois: 'dica de exemplo de Muitas horas depois',
-        ohana: 'dica de exemplo do Ohana',
       },
     },
     teimosia: { repeticoes: 2, frase: 'tá bom, 27… confissão de exemplo', duracao: 3.5 },
@@ -251,7 +211,6 @@ export const conteudo: Conteudo = {
     quartaRosa: { adesivo: 'adesivo de exemplo da quarta', duracao: 4 },
     muitasHorasDepois: { cartao: 'muitas horas de exemplo depois…', minimoFora: 60 },
     porQueRoxo: 'porquê de exemplo do roxo',
-    ohana: { dobra: 'ponta dobrada de exemplo', frase: 'ohana de exemplo' },
   },
   som: { ligar: 'Ligar os sons de exemplo', desligar: 'Desligar os sons de exemplo' },
   previa: {

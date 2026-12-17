@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "6e84207c-4753-433a-8bc7-986eeca2dbae"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -28,11 +29,7 @@
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "static",
-            "define": {
-              "SUPABASE_URL": "''",
-              "SUPABASE_CHAVE_PUBLICA": "''"
-            }
+            "outputMode": "static"
           },
           "configurations": {
             "production": {
@@ -57,18 +54,10 @@
             },
             "teste": {
               "outputPath": "dist/teste",
-              "define": {
-                "SUPABASE_URL": "'https://supabase.exemplo.test'",
-                "SUPABASE_CHAVE_PUBLICA": "'chave-publica-de-exemplo'"
-              },
               "fileReplacements": [
                 {
                   "replace": "src/app/conteudo/conteudo.ts",
                   "with": "src/app/conteudo/conteudo.exemplo.ts"
-                },
-                {
-                  "replace": "src/app/conteudo/depoimentos-congelados.ts",
-                  "with": "src/app/conteudo/depoimentos-congelados.exemplo.ts"
                 }
               ]
             }

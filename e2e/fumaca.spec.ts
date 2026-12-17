@@ -19,13 +19,6 @@ test.describe('Fumaça com o conteúdo real', () => {
     await expect(tituloDoPerfil(page)).toBeVisible();
   });
 
-  test('o Convite renderiza antes da data', async ({ page }) => {
-    await abrirEm(page, emBrasilia('2026-12-06T10:00:00'), '/convite');
-
-    await expect(page.getByRole('heading', { name: conteudo.convite.titulo })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Enviar' })).toBeEnabled();
-  });
-
   test('o Perfil renderiza no dia', async ({ page }) => {
     await abrirEm(page, emBrasilia('2026-12-27T00:00:00'));
 

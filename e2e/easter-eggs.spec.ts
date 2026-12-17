@@ -183,7 +183,7 @@ test.describe('Teimosia', () => {
 });
 
 test.describe('Easter eggs', () => {
-  test('o cartão de Regras dá uma dica por Easter egg, e o placar começa em 0/7', async ({
+  test('o cartão de Regras dá uma dica por Easter egg, e o placar começa em 0/6', async ({
     page,
   }) => {
     await abrirParado(page, NO_DIA);
@@ -197,7 +197,7 @@ test.describe('Easter eggs', () => {
     await expect(placar(page)).toHaveText(textoDoPlacar(0));
   });
 
-  test('a Teimosia é um Acerto: verde, som e 1/7 no placar', async ({ page }) => {
+  test('a Teimosia é um Acerto: verde, som e 1/6 no placar', async ({ page }) => {
     const audio = await simularAudio(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await abrirParado(page, NO_DIA);
@@ -296,20 +296,6 @@ test.describe('Anúncio do Acerto', () => {
       selo.y < video.y + video.height &&
       video.y < selo.y + selo.height;
     expect(seCruzam).toBe(false);
-  });
-});
-
-test.describe('Ohana', () => {
-  test('a ponta dobrada na capa da agenda esconde o "Ohana" e é um Acerto', async ({ page }) => {
-    await abrirParado(page, NO_DIA);
-    await entrarPelaIntro(page);
-    const agenda = page.getByRole('region', { name: exemplo.depoimentos.agenda });
-    await expect(agenda.getByText(exemplo.easterEggs.ohana.frase)).toHaveCount(0);
-
-    await tocar(agenda.getByRole('button', { name: exemplo.easterEggs.ohana.dobra }));
-
-    await expect(agenda.getByText(exemplo.easterEggs.ohana.frase)).toBeVisible();
-    await expect(placar(page)).toHaveText(textoDoPlacar(1));
   });
 });
 
@@ -694,7 +680,7 @@ test.describe('Lumos', () => {
 test.describe('Placar completo', () => {
   test.slow();
 
-  test('os sete Easter eggs numa visita levam o placar a 7/7', async ({ page }) => {
+  test('os seis Easter eggs numa visita levam o placar a 6/6', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // Numa quarta: o rosa já conta ao entrar.
     await abrirParado(page, emBrasilia('2026-12-30T10:00:00'));
@@ -705,7 +691,6 @@ test.describe('Placar completo', () => {
     await tocarNoMeteoro(page);
     await teimar(page);
     await tocar(page.getByRole('button', AMOSTRA));
-    await tocar(page.getByRole('button', { name: exemplo.easterEggs.ohana.dobra }));
     await segurarNoCeu(page, 900);
     await page.mouse.up();
     await ficarFora(page, 61_000);

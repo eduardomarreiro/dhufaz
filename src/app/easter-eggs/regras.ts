@@ -7,7 +7,7 @@ import { Sons } from '../som/sons';
 
 /**
  * O cartão de Regras, no tom de Meninas Malvadas: uma dica por Easter egg e o placar
- * discreto "segredos encontrados: X/7". A regra de um Easter egg já encontrado ganha
+ * discreto "segredos encontrados: X/6". A regra de um Easter egg já encontrado ganha
  * o visto verde do Acerto. No canto, o adesivo "nas quartas usamos rosa" deixa o site
  * rosa por um momento (a Quarta rosa).
  */
