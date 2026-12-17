@@ -86,4 +86,29 @@ test.describe('Fumaça com o conteúdo real', () => {
     }
     await expect(page.getByText(conteudo.creditos.fim, { exact: true })).toBeAttached();
   });
+
+  test('o favicon da aba e o ícone de toque estão declarados e acessíveis', async ({ request }) => {
+    const pagina = await request.get('/');
+    expect(pagina.status()).toBe(200);
+    const html = await pagina.text();
+    expect(html).toContain('href="favicon.ico"');
+    expect(html).toContain('href="favicon-32x32.png"');
+    expect(html).toContain('href="apple-touch-icon.png"');
+
+    const ico = await request.get('/favicon.ico');
+    expect(ico.status()).toBe(200);
+    const corpoIco = await ico.body();
+    expect(corpoIco.length).toBeGreaterThan(0);
+    expect(corpoIco.subarray(0, 4)).toEqual(Buffer.from([0x00, 0x00, 0x01, 0x00]));
+
+    for (const caminho of ['/favicon-32x32.png', '/apple-touch-icon.png']) {
+      const resposta = await request.get(caminho);
+      expect(resposta.status(), caminho).toBe(200);
+      const corpo = await resposta.body();
+      expect(corpo.length, caminho).toBeGreaterThan(0);
+      expect(corpo.subarray(0, 8), caminho).toEqual(
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      );
+    }
+  });
 });
