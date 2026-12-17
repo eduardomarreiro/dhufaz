@@ -1,0 +1,327 @@
+@if (autorizado() && relatorio(); as dados) {
+  <main class="painel">
+    <header class="topo">
+      <div>
+        <p class="eyebrow">dhufaz · uso privado</p>
+        <h1 class="titulo">Painel de acessos</h1>
+        <p class="subtitulo">
+          Horários em Brasília (UTC−3) · atualizado em {{ formatarDataHora(dados.geradoEm) }}
+        </p>
+      </div>
+
+      <div class="acoes-topo">
+        <button
+          type="button"
+          class="botao"
+          [class.botao-ativo]="aparelhoIgnorado()"
+          (click)="alternarIgnorarEsteAparelho()"
+        >
+          {{ aparelhoIgnorado() ? 'Voltar a contar este aparelho' : 'Ignorar este aparelho' }}
+        </button>
+        <button type="button" class="botao" (click)="carregarRelatorio()" [disabled]="carregando()">
+          {{ carregando() ? 'Atualizando…' : 'Atualizar' }}
+        </button>
+        <button type="button" class="botao botao-discreto" (click)="sair()">Sair</button>
+      </div>
+    </header>
+
+    <section class="controles" aria-label="Filtros do relatório">
+      <div class="grupo-periodos" role="group" aria-label="Período">
+        @for (item of periodos; track item.valor) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip-ativo]="periodo() === item.valor"
+            (click)="selecionarPeriodo(item.valor)"
+          >
+            {{ item.rotulo }}
+          </button>
+        }
+      </div>
+
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" [checked]="incluirPrevias()" (change)="alternarPrevias()" />
+          <span>Mostrar prévias</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" [checked]="incluirIgnorados()" (change)="alternarIgnorados()" />
+          <span>Mostrar ignorados</span>
+        </label>
+      </div>
+    </section>
+
+    @if (erro(); as mensagem) {
+      <div class="alerta" role="alert">
+        <span>{{ mensagem }}</span>
+        <button type="button" class="botao botao-pequeno" (click)="carregarRelatorio()">
+          Tentar novamente
+        </button>
+      </div>
+    }
+
+    <section class="resumo" aria-label="Resumo">
+      <article class="cartao-resumo">
+        <span class="rotulo-resumo">Total de acessos</span>
+        <strong class="valor-resumo">{{ dados.resumo.totalAcessos }}</strong>
+      </article>
+      <article class="cartao-resumo">
+        <span class="rotulo-resumo">Pessoas / aparelhos</span>
+        <strong class="valor-resumo">{{ dados.resumo.pessoasUnicas }}</strong>
+      </article>
+      <article class="cartao-resumo">
+        <span class="rotulo-resumo">Regiões</span>
+        <strong class="valor-resumo">{{ dados.resumo.regioesUnicas }}</strong>
+      </article>
+      <article class="cartao-resumo">
+        <span class="rotulo-resumo">Último acesso</span>
+        <strong class="valor-resumo valor-data">{{
+          formatarDataHora(dados.resumo.ultimoAcessoEm)
+        }}</strong>
+      </article>
+    </section>
+
+    <div class="grade-dupla">
+      <section class="bloco" aria-labelledby="titulo-regioes">
+        <div class="cabecalho-bloco">
+          <h2 id="titulo-regioes">Por região</h2>
+          <span class="contagem">{{ dados.porRegiao.length }}</span>
+        </div>
+
+        @if (dados.porRegiao.length === 0) {
+          <p class="vazio">Nenhum acesso neste recorte.</p>
+        } @else {
+          <ul class="lista-grupos">
+            @for (grupo of dados.porRegiao; track grupo.chave) {
+              <li class="item-grupo" [class.item-selecionado]="filtroRegiao() === grupo.chave">
+                <button
+                  type="button"
+                  class="botao-grupo"
+                  (click)="alternarFiltroRegiao(grupo.chave)"
+                >
+                  <div class="linha-principal">
+                    <strong>{{ grupo.rotulo }}</strong>
+                    <span class="pill"
+                      >{{ grupo.acessos }} {{ grupo.acessos === 1 ? 'acesso' : 'acessos' }}</span
+                    >
+                  </div>
+                  <div class="linha-meta">
+                    <span>
+                      {{ grupo.pessoasUnicas }}
+                      {{ grupo.pessoasUnicas === 1 ? 'pessoa' : 'pessoas' }}
+                    </span>
+                    <span>último: {{ formatarDataHora(grupo.ultimoAcessoEm) }}</span>
+                  </div>
+                </button>
+
+                <ul class="sublista">
+                  @for (pessoa of grupo.visitantes; track pessoa.visitanteId) {
+                    <li class="subitem">
+                      <button
+                        type="button"
+                        class="link-inline"
+                        (click)="alternarFiltroVisitante(pessoa.visitanteId)"
+                      >
+                        {{ pessoa.nome }}
+                        @if (pessoa.ignorado) {
+                          <em class="tag-ignorado">ignorado</em>
+                        }
+                      </button>
+                      <span class="subcontagem"> {{ pessoa.acessos }}× </span>
+                    </li>
+                  }
+                </ul>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="bloco" aria-labelledby="titulo-visitantes">
+        <div class="cabecalho-bloco">
+          <h2 id="titulo-visitantes">Por pessoa / aparelho</h2>
+          <span class="contagem">{{ dados.porVisitante.length }}</span>
+        </div>
+
+        @if (dados.porVisitante.length === 0) {
+          <p class="vazio">Nenhuma pessoa neste recorte.</p>
+        } @else {
+          <ul class="lista-grupos">
+            @for (pessoa of dados.porVisitante; track pessoa.visitanteId) {
+              <li
+                class="item-grupo"
+                [class.item-selecionado]="filtroVisitante() === pessoa.visitanteId"
+              >
+                <button
+                  type="button"
+                  class="botao-grupo"
+                  (click)="alternarFiltroVisitante(pessoa.visitanteId)"
+                >
+                  <div class="linha-principal">
+                    <span>
+                      <strong>{{ pessoa.nome }}</strong>
+                      @if (pessoa.ignorado) {
+                        <em class="tag-ignorado">ignorado</em>
+                      }
+                    </span>
+                    <span class="pill"
+                      >{{ pessoa.acessos }} {{ pessoa.acessos === 1 ? 'acesso' : 'acessos' }}</span
+                    >
+                  </div>
+                  <div class="linha-meta">
+                    <span>{{ pessoa.dispositivos.join(', ') || 'Dispositivo desconhecido' }}</span>
+                    <span>último: {{ formatarDataHora(pessoa.ultimoAcessoEm) }}</span>
+                  </div>
+                </button>
+
+                <ul class="sublista">
+                  @for (regiao of pessoa.regioes; track regiao.chave) {
+                    <li class="subitem">
+                      <button
+                        type="button"
+                        class="link-inline"
+                        (click)="alternarFiltroRegiao(regiao.chave)"
+                      >
+                        {{ regiao.rotulo }}
+                      </button>
+                      <span class="subcontagem">{{ regiao.acessos }}×</span>
+                    </li>
+                  }
+                </ul>
+
+                <div class="acoes-visitante">
+                  @if (editandoVisitanteId() === pessoa.visitanteId) {
+                    <form class="form-apelido" (ngSubmit)="salvarApelido(pessoa.visitanteId)">
+                      <input
+                        type="text"
+                        class="campo"
+                        name="apelido"
+                        maxlength="60"
+                        placeholder="Apelido (ex.: Dhu)"
+                        [ngModel]="rascunhoApelido()"
+                        (ngModelChange)="rascunhoApelido.set($event)"
+                      />
+                      <button
+                        type="submit"
+                        class="botao botao-pequeno"
+                        [disabled]="salvandoVisitanteId() === pessoa.visitanteId"
+                      >
+                        Salvar
+                      </button>
+                      <button
+                        type="button"
+                        class="botao botao-pequeno botao-discreto"
+                        (click)="cancelarEdicaoApelido()"
+                      >
+                        Cancelar
+                      </button>
+                    </form>
+                  } @else {
+                    <button
+                      type="button"
+                      class="botao botao-pequeno botao-discreto"
+                      (click)="abrirEdicaoApelido(pessoa)"
+                    >
+                      Renomear
+                    </button>
+                    <button
+                      type="button"
+                      class="botao botao-pequeno botao-discreto"
+                      [disabled]="salvandoVisitanteId() === pessoa.visitanteId"
+                      (click)="alternarIgnorarVisitante(pessoa)"
+                    >
+                      {{ pessoa.ignorado ? 'Restaurar' : 'Ignorar' }}
+                    </button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    <section class="bloco" aria-labelledby="titulo-horarios">
+      <div class="cabecalho-bloco">
+        <h2 id="titulo-horarios">Horários de acesso</h2>
+        <span class="contagem">{{ acessosFiltrados().length }}</span>
+      </div>
+
+      @if (rotuloFiltroRegiao() || rotuloFiltroVisitante()) {
+        <div class="barra-filtro">
+          <span>
+            Filtrando por:
+            @if (rotuloFiltroRegiao(); as r) {
+              <strong class="tag-filtro">{{ r }}</strong>
+            }
+            @if (rotuloFiltroVisitante(); as v) {
+              <strong class="tag-filtro">{{ v }}</strong>
+            }
+          </span>
+          <button
+            type="button"
+            class="botao botao-pequeno botao-discreto"
+            (click)="limparFiltros()"
+          >
+            Limpar filtro
+          </button>
+        </div>
+      }
+
+      @if (acessosFiltrados().length === 0) {
+        <p class="vazio">Nenhum horário encontrado para este filtro.</p>
+      } @else {
+        <div class="tabela-wrapper">
+          <table class="tabela-acessos">
+            <thead>
+              <tr>
+                <th>Data e hora</th>
+                <th>Pessoa / aparelho</th>
+                <th>Região</th>
+                <th>Tela</th>
+                <th>Dispositivo</th>
+                <th>Origem</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of acessosFiltrados(); track item.id) {
+                <tr>
+                  <td class="celula-data">{{ formatarDataHora(item.acessadoEm) }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="link-inline"
+                      (click)="alternarFiltroVisitante(item.visitanteId)"
+                    >
+                      {{ item.nomeVisitante }}
+                    </button>
+                    @if (item.ignorado) {
+                      <em class="tag-ignorado">ignorado</em>
+                    }
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="link-inline"
+                      (click)="alternarFiltroRegiao(item.chaveRegiao)"
+                    >
+                      {{ item.rotuloRegiao }}
+                    </button>
+                  </td>
+                  <td>
+                    {{ rotuloTela(item.tela) }}
+                    @if (item.previa) {
+                      <em class="tag-previa">prévia</em>
+                    }
+                  </td>
+                  <td>{{ item.dispositivo || '—' }}</td>
+                  <td>{{ item.origem || 'direto' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </main>
+}

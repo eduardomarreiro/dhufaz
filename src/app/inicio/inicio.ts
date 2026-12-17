@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { RastreadorDeAcessos } from '../acessos/rastreador';
 import { ContagemRegressiva } from '../contagem-regressiva/contagem-regressiva';
 import { Perfil } from '../perfil/perfil';
 import { PARAMETRO_DA_PREVIA, Previa } from '../previa/previa';
@@ -40,6 +41,7 @@ import { ABERTURA_DO_PERFIL, Relogio } from '../relogio/relogio';
 export class Inicio {
   private readonly relogio = inject(Relogio);
   private readonly previa = inject(Previa);
+  private readonly rastreador = inject(RastreadorDeAcessos);
   private readonly rota = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -52,6 +54,10 @@ export class Inicio {
     afterNextRender(() => {
       this.verificarPrevia();
       this.noNavegador.set(true);
+      this.rastreador.registrar(
+        this.perfilAberto() ? 'perfil' : 'contagem-regressiva',
+        this.previa.liberada(),
+      );
     });
   }
 
