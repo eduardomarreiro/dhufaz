@@ -277,7 +277,7 @@ export const conteudo: Conteudo = {
     lumos: {
       // Escreva aqui a frase escondida do Lumos e apague `provisorio`.
       frase: 'Lumos!',
-      provisorio: 'Definitivamente 2027 será o seu ano, todos os seus sonhos vão se realizar 💍',
+      provisorio: 'Definitivamente 2027 será o seu ano, nessa noite de ano novo, todos os seus sonhos vão se realizar 💍',
       toqueLongo: 0.8,
     },
     meteoro: { pedido: 'faça um pedido' },
