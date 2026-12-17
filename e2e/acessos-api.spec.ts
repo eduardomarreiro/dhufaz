@@ -9,7 +9,11 @@ import {
   validarAutorizacao,
 } from '../api/_lib/acesso';
 import { agregarRelatorio, normalizarPeriodo } from '../api/_lib/agregacao';
-import type { RegistroAcesso, RegistroVisitante } from '../api/_lib/supabase';
+import {
+  cabecalhosSupabase,
+  type RegistroAcesso,
+  type RegistroVisitante,
+} from '../api/_lib/supabase';
 
 function criarAcesso(
   parcial: Partial<RegistroAcesso> & Pick<RegistroAcesso, 'id'>,
@@ -122,6 +126,24 @@ test.describe('Helpers de acesso', () => {
     );
     expect(validarAutorizacao(new Headers(), 'segredo-123')).toBe(false);
     expect(validarAutorizacao(new Headers({ authorization: 'Bearer ' }), '')).toBe(false);
+  });
+
+  test('cabecalhosSupabase omite Authorization para chaves opacas sb_ e mantém para JWT legado', () => {
+    const cabecalhosNova = cabecalhosSupabase('sb_secret_teste', { Prefer: 'return=minimal' });
+    expect(cabecalhosNova).toEqual({
+      apikey: 'sb_secret_teste',
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    });
+    expect('Authorization' in cabecalhosNova).toBe(false);
+
+    const jwtLegado = 'eyJhbGciOiJIUzI1NiJ9.legado.jwt';
+    const cabecalhosLegada = cabecalhosSupabase(jwtLegado);
+    expect(cabecalhosLegada).toEqual({
+      apikey: jwtLegado,
+      Authorization: `Bearer ${jwtLegado}`,
+      'Content-Type': 'application/json',
+    });
   });
 });
 

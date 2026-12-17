@@ -35,11 +35,20 @@ function obterConfiguracao(): { urlBase: string; chave: string } {
   };
 }
 
-function cabecalhosSupabase(chave: string, extras: Record<string, string> = {}): HeadersInit {
-  return {
+export function cabecalhosSupabase(
+  chave: string,
+  extras: Record<string, string> = {},
+): Record<string, string> {
+  const cabecalhos: Record<string, string> = {
     apikey: chave,
-    Authorization: `Bearer ${chave}`,
     'Content-Type': 'application/json',
+  };
+  // Chaves novas (sb_secret_ / sb_publishable_) não são JWT e devem ir apenas no header apikey.
+  if (!chave.startsWith('sb_')) {
+    cabecalhos['Authorization'] = `Bearer ${chave}`;
+  }
+  return {
+    ...cabecalhos,
     ...extras,
   };
 }
