@@ -4,39 +4,43 @@
 
 /* Uma folha pautada clara sobre a noite. */
 .folha {
+  --pauta: 1.85rem;
   position: relative;
   max-width: 36rem;
-  padding: 2rem 1.5rem 1.75rem;
+  padding: calc(var(--pauta) * 1.15) 1.5rem var(--pauta);
   border-radius: 0.25rem;
   background:
     repeating-linear-gradient(
       to bottom,
       transparent 0,
-      transparent calc(1.75rem - 1px),
-      rgb(74 31 140 / 0.12) calc(1.75rem - 1px),
-      rgb(74 31 140 / 0.12) 1.75rem
+      transparent calc(var(--pauta) - 1px),
+      rgb(74 31 140 / 0.12) calc(var(--pauta) - 1px),
+      rgb(74 31 140 / 0.12) var(--pauta)
     ),
     var(--cromo-claro);
+  background-position: 0 calc(var(--pauta) * 0.15);
   color: var(--noite-1);
   box-shadow: 0 1.75rem 3.5rem -1.5rem rgb(0 0 0 / 0.7);
   transform: rotate(-0.6deg);
 }
 
 .paragrafo {
-  margin: 0 0 1.75rem;
-  font-family: var(--fonte-display);
-  font-size: 1.3rem;
-  line-height: 1.75rem;
+  margin: 0 0 var(--pauta);
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: var(--pauta);
   text-wrap: pretty;
 }
 
 .assinatura {
   margin: 0;
   text-align: right;
-  font-family: var(--fonte-display);
-  font-style: italic;
-  font-size: 1.5rem;
-  line-height: 1.75rem;
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: var(--pauta);
+  color: var(--crepusculo-roxo);
 }
 
 /* A marca de provisório: um carimbo que ninguém confunde com o Recado de verdade. */
@@ -60,6 +64,15 @@
 @media (min-width: 64rem) {
   .folha {
     margin-left: 12%;
-    padding: 2.75rem 2.5rem 2.25rem;
+    padding: calc(var(--pauta) * 1.45) 2.5rem calc(var(--pauta) * 1.15);
+    background-position: 0 calc(var(--pauta) * 0.45);
+  }
+
+  .paragrafo {
+    font-size: 1.5rem;
+  }
+
+  .assinatura {
+    font-size: 1.8rem;
   }
 }
